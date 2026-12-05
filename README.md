@@ -1,5 +1,12 @@
 # MunkiMail
 
+The active desktop base is now [native/](native/), a MunkiMail fork of Mailcraft.
+Run `./run-munkimail` (real app, no sample data). The Tauri and GPUI implementations
+below remain for reference; existing mailboxes have not been migrated or replaced.
+See [native/MUNKIMAIL.md](native/MUNKIMAIL.md) for the new base and vault editor.
+
+## Previous implementation
+
 A local-first desktop mail, calendar, and contacts client built with Rust,
 Tauri 2, and SolidJS. No MunkiMail account or hosted backend is required.
 Mail providers, DAV servers, and explicitly enabled AI providers still receive
