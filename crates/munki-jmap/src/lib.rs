@@ -60,6 +60,8 @@ impl Client {
         let origin = Url::parse(user_url)?;
         safe_url(&origin)?;
         let discovery = origin.join("/.well-known/jmap")?;
+        // reqwest rustls-no-provider path: install aws-lc-rs so HTTPS can offer X25519MLKEM768.
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let http = reqwest::Client::builder()
             .redirect(Policy::none())
             .timeout(std::time::Duration::from_secs(60))
@@ -829,6 +831,7 @@ mod tests {
             }
             stream.write_all(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n5\r\n12345\r\n5\r\n67890\r\n0\r\n\r\n").unwrap();
         });
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let response = reqwest::get(endpoint).await.unwrap();
         assert!(bounded(response, 8)
             .await

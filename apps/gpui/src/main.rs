@@ -1144,6 +1144,8 @@ impl MailApp {
 }
 
 fn main() -> Result<()> {
+    // Prefer hybrid TLS 1.3 KEX (X25519MLKEM768) via aws-lc-rs for IMAP/SMTP/HTTPS.
+    munki_net::tls::install_default_crypto_provider();
     let args: Vec<String> = std::env::args().collect();
     let demo = args.iter().any(|a| a == "--demo");
     ensure!(!demo || cfg!(feature = "ui-check"), "Synthetic data is available only in the ui-check build. Launch without --demo to use real accounts.");

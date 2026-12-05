@@ -6,5 +6,6 @@ pub mod render;
 
 pub mod compose;
 pub mod smtp;
+pub mod tls;
 
 pub mod state;

@@ -45,13 +45,17 @@ pub enum Auth<'a> {
 
 /// Connect with implicit TLS (port 993), verified against the Mozilla
 /// root set. There is no "accept invalid certs" switch, on purpose.
+///
+/// Uses the `aws-lc-rs` rustls provider so TLS 1.3 can negotiate hybrid
+/// `X25519MLKEM768` key exchange when the peer supports it.
 pub async fn connect_tls(host: &str, port: u16) -> Result<Client<impl Stream>> {
+    crate::tls::install_default_crypto_provider();
     let tcp = TcpStream::connect((host, port))
         .await
         .with_context(|| format!("connecting to {host}:{port}"))?;
     let roots = RootCertStore::from_iter(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
     let config = ClientConfig::builder_with_provider(Arc::new(
-        tokio_rustls::rustls::crypto::ring::default_provider(),
+        tokio_rustls::rustls::crypto::aws_lc_rs::default_provider(),
     ))
     .with_safe_default_protocol_versions()?
     .with_root_certificates(roots)

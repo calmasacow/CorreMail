@@ -27,6 +27,8 @@ async fn dispatch(
 }
 
 fn main() {
+    // Prefer hybrid TLS 1.3 KEX (X25519MLKEM768) via aws-lc-rs for IMAP/SMTP/HTTPS.
+    munki_net::tls::install_default_crypto_provider();
     #[cfg(target_os = "linux")]
     {
         // Match WaveSink: avoid WebKitGTK's DMA-BUF protocol crash on Wayland.

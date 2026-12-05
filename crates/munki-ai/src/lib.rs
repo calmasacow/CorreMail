@@ -123,6 +123,8 @@ impl AiClient {
         if config.provider == Provider::Anthropic && credential.is_none() {
             return Err(Error::InvalidConfig);
         }
+        // reqwest rustls-no-provider path: install aws-lc-rs so HTTPS can offer X25519MLKEM768.
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let http = reqwest::Client::builder()
             .timeout(config.timeout)
             .redirect(reqwest::redirect::Policy::none())
