@@ -193,6 +193,7 @@ impl MailApp {
         let worker = self.worker.clone();
         let task = cx.background_executor().spawn(async move {
             worker.runtime.block_on(async move {
+                let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
                 let client = reqwest::Client::builder()
                     .timeout(std::time::Duration::from_secs(15))
                     .build()?;

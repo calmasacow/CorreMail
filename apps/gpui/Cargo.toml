@@ -32,12 +32,13 @@ dirs = "6"
 tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
 munki-ai = { path = "../../crates/munki-ai" }
 munki-jmap = { path = "../../crates/munki-jmap" }
-mail-send = { version = "0.7.0", default-features = false, features = ["ring", "tls12"] }
+mail-send = { version = "0.7.0", default-features = false, features = ["aws_lc_rs", "tls12"] }
 open = "5"
 notify-rust = "4"
 tempfile = "3"
 ely-calendar = { git = "https://github.com/ELY-Open-Source/Ely-GPUI-Components", rev = "9efab23a1db2f54c327a150e6870db65e3a8adfd" }
 html5ever = "0.40"
 markup5ever_rcdom = "0.40"
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots-no-provider", "stream"] }
+rustls = { version = "0.23.48", default-features = false, features = ["std", "tls12", "aws_lc_rs"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }

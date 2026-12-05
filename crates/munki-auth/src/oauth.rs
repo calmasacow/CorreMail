@@ -210,6 +210,8 @@ impl Pending {
 }
 
 fn http_client() -> Result<reqwest::Client> {
+    // reqwest rustls-no-provider path: install aws-lc-rs so HTTPS can offer X25519MLKEM768.
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     reqwest::Client::builder()
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(30))

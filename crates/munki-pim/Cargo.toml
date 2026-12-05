@@ -9,7 +9,8 @@ description = "Local-first calendar and contacts storage with conditional DAV sy
 anyhow = { workspace = true }
 serde = { workspace = true }
 rusqlite = "0.37.0"
-reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls-webpki-roots-no-provider"] }
+rustls = { version = "0.23.48", default-features = false, features = ["std", "tls12", "aws_lc_rs"] }
 quick-xml = "0.38"
 ical = "0.11"
 chrono = "0.4"
