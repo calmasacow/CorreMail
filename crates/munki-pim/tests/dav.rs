@@ -76,6 +76,9 @@ fn escape(s: &str) -> String {
         .replace('<', "&lt;")
 }
 fn serve(mut stream: TcpStream, state: &Mutex<State>) {
+    // Accepted sockets can inherit non-blocking mode from the listener (notably on
+    // Windows), which makes BufRead::read_line fail with WouldBlock.
+    stream.set_nonblocking(false).unwrap();
     stream
         .set_read_timeout(Some(Duration::from_secs(5)))
         .unwrap();
