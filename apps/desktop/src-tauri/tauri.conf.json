@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MunkiMail",
+  "productName": "Corre",
   "version": "0.1.0",
-  "identifier": "com.munkimail.desktop",
+  "identifier": "com.corre.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "MunkiMail",
+        "title": "Corre",
         "width": 1440,
         "height": 940,
         "minWidth": 880,

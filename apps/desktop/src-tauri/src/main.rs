@@ -28,7 +28,7 @@ async fn dispatch(
 
 fn main() {
     // Prefer hybrid TLS 1.3 KEX (X25519MLKEM768) via aws-lc-rs for IMAP/SMTP/HTTPS.
-    munki_net::tls::install_default_crypto_provider();
+    corre_net::tls::install_default_crypto_provider();
     #[cfg(target_os = "linux")]
     {
         // Match WaveSink: avoid WebKitGTK's DMA-BUF protocol crash on Wayland.
@@ -99,7 +99,7 @@ fn main() {
                                     let _ = handle
                                         .notification()
                                         .builder()
-                                        .title("MunkiMail")
+                                        .title("Corre")
                                         .body("New mail is ready when you are.")
                                         .show();
                                 }
@@ -120,11 +120,11 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![dispatch, theme::get_omarchy_theme])
         .run(tauri::generate_context!())
-        .expect("MunkiMail could not start");
+        .expect("Corre could not start");
 }
 
 fn self_check() -> Result<()> {
-    let directory = std::env::temp_dir().join(format!("munkimail-check-{}", std::process::id()));
+    let directory = std::env::temp_dir().join(format!("corre-check-{}", std::process::id()));
     std::fs::create_dir_all(&directory)?;
     let result = (|| {
         let mut backend = Backend::open(directory.join("demo.db"), true)?;
@@ -168,6 +168,6 @@ fn self_check() -> Result<()> {
     })();
     std::fs::remove_dir_all(directory)?;
     result?;
-    println!("MunkiMail self-check passed: message reader, triage search, calendar, contacts.");
+    println!("Corre self-check passed: message reader, triage search, calendar, contacts.");
     Ok(())
 }

@@ -73,7 +73,7 @@ mod tests {
     use super::*;
     #[test]
     fn active_palette_reloads_and_rejects_invalid_colors() {
-        let root = std::env::temp_dir().join(format!("munki-theme-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("corre-theme-test-{}", std::process::id()));
         std::fs::create_dir_all(root.join("theme")).unwrap();
         std::fs::write(root.join("theme.name"), "tokyo-night\n").unwrap();
         let colors = "accent = \"#7aa2f7\"\nbackground = \"#1a1b26\"\nforeground = \"#a9b1d6\"\nbright_foreground = \"#c0caf5\"\nred = \"#f7768e\"\nyellow = \"#e0af68\"\ngreen = \"#9ece6a\"";

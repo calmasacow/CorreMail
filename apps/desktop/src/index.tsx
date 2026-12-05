@@ -539,7 +539,7 @@ function App() {
           <div class="brand">
             m<span>•</span>
           </div>
-          <h1>MunkiMail</h1>
+          <h1>Corre</h1>
           <p>{bootError() || "Opening your space…"}</p>
           <Show when={bootError()}>
             <button onClick={bootstrap}>Retry</button>
@@ -556,7 +556,7 @@ function App() {
             <span class="brand">
               m<span>•</span>
             </span>{" "}
-            munki<span>mail</span>
+            corre<span>mail</span>
           </div>
           <button class="compose primary" onClick={() => compose()}>
             ＋ New message <kbd>C</kbd>
@@ -1643,7 +1643,7 @@ function App() {
                   <h3>Accounts</h3>
                   <Show when={!accounts().length}>
                     <p>
-                      Welcome to MunkiMail. Connect your first account to get
+                      Welcome to Corre. Connect your first account to get
                       started. Your inbox begins empty; only your mail belongs
                       here.
                     </p>
@@ -2504,7 +2504,7 @@ function AccountForm(props: {
             </label>
           </div>
         </Show>
-        <Show when={auth()==="oauth2"}><p class="quiet">Use your registered native/public OAuth client ID. Yahoo mail access requires provider approval. MunkiMail views stay local; read/unread syncs across devices.</p></Show>
+        <Show when={auth()==="oauth2"}><p class="quiet">Use your registered native/public OAuth client ID. Yahoo mail access requires provider approval. Corre views stay local; read/unread syncs across devices.</p></Show>
         <button type="submit">
           {auth() === "oauth2"
             ? "Connect & sign in"

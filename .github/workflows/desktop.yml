@@ -78,7 +78,7 @@ jobs:
       - name: Rust lint
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Native demo smoke check
-        run: cargo run --locked -p munkimail -- --self-check
+        run: cargo run --locked -p corre -- --self-check
       # Packages stay unsigned until release signing is wired. Prefer ML-DSA via
       # platform tooling; RSA-3072 or P-384 only as stopgaps. Do not hand-roll.
       - name: Package encrypted desktop
@@ -86,11 +86,11 @@ jobs:
         run: npm run tauri -- build --ci --no-sign --bundles ${{ matrix.bundles }} -- --locked
       - name: Archive macOS app preserving permissions and symlinks
         if: runner.os == 'macOS'
-        run: tar -czf target/release/bundle/macos/MunkiMail.app.tar.gz -C target/release/bundle/macos MunkiMail.app
+        run: tar -czf target/release/bundle/macos/Corre.app.tar.gz -C target/release/bundle/macos Corre.app
       - name: Upload native packages
         uses: actions/upload-artifact@v4
         with:
-          name: MunkiMail-${{ matrix.os }}-${{ github.sha }}
+          name: Corre-${{ matrix.os }}-${{ github.sha }}
           if-no-files-found: error
           retention-days: 14
           path: |
