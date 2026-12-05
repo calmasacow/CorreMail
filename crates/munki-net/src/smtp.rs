@@ -20,7 +20,8 @@ pub async fn connect(
         _ => implicit_tls,
     };
     // mail-send builds rustls with aws-lc-rs; install the process default so
-    // ClientConfig::builder() can select hybrid X25519MLKEM768-capable KEX.
+    // ClientConfig::builder() gets hybrid X25519MLKEM768 KEX and ML-DSA-first
+    // signature preferences (classical peers still negotiate).
     crate::tls::install_default_crypto_provider();
     let builder = SmtpClientBuilder::new(host.to_string(), port).map_err(anyhow::Error::msg)?;
     builder

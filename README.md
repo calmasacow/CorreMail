@@ -260,6 +260,15 @@ Packages are unsigned and macOS builds are not notarized. Platform trust prompts
 are expected; signing/notarization and install/upgrade testing remain release work.
 No signing secrets or provider credentials are needed by CI.
 
+**Release signing policy (when CI drops `--no-sign`):** prefer **ML-DSA** for
+code and artifact signing via platform tooling (signtool, codesign/notary, Linux
+package signing)—never hand-rolled signers. Where a platform or store still
+lacks ML-DSA, use **RSA-3072** or **NIST P-384** only as a stopgap. The app does
+not mint CA/leaf keys or SSH host/user keys today; if those appear later, use the
+same ML-DSA-first rule. TLS clients already verify ML-DSA peer certificates
+through rustls/`aws-lc-rs` and prefer ML-DSA in advertised signature schemes;
+Web PKI roots and most mail hosts remain classical until CAs/providers move.
+
 Optional local-server and performance checks:
 
 ```sh

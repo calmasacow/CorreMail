@@ -60,7 +60,8 @@ impl Client {
         let origin = Url::parse(user_url)?;
         safe_url(&origin)?;
         let discovery = origin.join("/.well-known/jmap")?;
-        // reqwest rustls-no-provider path: install aws-lc-rs so HTTPS can offer X25519MLKEM768.
+        // reqwest rustls-no-provider: aws-lc-rs enables X25519MLKEM768 + ML-DSA verify.
+        // Prefer munki_net::tls::install_default_crypto_provider() at process start.
         let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let http = reqwest::Client::builder()
             .redirect(Policy::none())
