@@ -79,6 +79,8 @@ jobs:
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Native demo smoke check
         run: cargo run --locked -p munkimail -- --self-check
+      # Packages stay unsigned until release signing is wired. Prefer ML-DSA via
+      # platform tooling; RSA-3072 or P-384 only as stopgaps. Do not hand-roll.
       - name: Package encrypted desktop
         working-directory: apps/desktop
         run: npm run tauri -- build --ci --no-sign --bundles ${{ matrix.bundles }} -- --locked

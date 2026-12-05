@@ -31,7 +31,8 @@ enum Auth {
 }
 impl DavClient {
     pub fn new() -> Result<Self> {
-        // reqwest rustls-no-provider path: install aws-lc-rs so HTTPS can offer X25519MLKEM768.
+        // reqwest rustls-no-provider: aws-lc-rs enables X25519MLKEM768 + ML-DSA verify.
+        // Prefer munki_net::tls::install_default_crypto_provider() at process start.
         let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         Ok(Self {
             client: Client::builder()
