@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Names: the people, folders, categories, calendars, accounts, signatures and rules that come
-//! into MunkiMail from messages, servers, files and what the owner types (#454).
+//! into Corre from messages, servers, files and what the owner types (#454).
 //!
 //! [`is_format`] is the one list of Unicode's format characters (general category Cf, Unicode
 //! 17.0): bidirectional marks, embeddings, overrides and isolates, zero-width marks and joiners,
@@ -178,4 +178,24 @@ fn clean(text: &str, max: usize) -> (String, bool) {
         }
     }
     (out, false)
+}
+
+/// The start of the name of every note this program keeps on a message itself, as it writes it.
+pub const OWN_HEADER_PREFIX: &str = "X-Corre-";
+
+/// Earlier names of those notes (this program was MailCraft, then MunkiMail): read, never written.
+/// ponytail: keep while mail written by those builds may still be around; drop a name once none is.
+pub const LEGACY_HEADER_PREFIXES: [&str; 2] = ["X-MunkiMail-", "X-MailCraft-"];
+
+/// The part of a header `name` after one of this program's own prefixes, current or earlier,
+/// matched ignoring case (`"X-Corre-Flag"` → `"Flag"`); `None` for anyone else's header.
+pub fn own_header_suffix(name: &str) -> Option<&str> {
+    std::iter::once(OWN_HEADER_PREFIX)
+        .chain(LEGACY_HEADER_PREFIXES)
+        .find_map(|p| name.get(..p.len()).filter(|start| start.eq_ignore_ascii_case(p)).and_then(|_| name.get(p.len()..)))
+}
+
+/// Whether header `name` is this program's own note `suffix` under any of its names, ignoring case.
+pub fn is_own_header(name: &str, suffix: &str) -> bool {
+    own_header_suffix(name).is_some_and(|s| s.eq_ignore_ascii_case(suffix))
 }

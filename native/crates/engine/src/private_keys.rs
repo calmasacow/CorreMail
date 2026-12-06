@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! The rules for a private key the owner imports into MunkiMail (#30 R13), each in one place so
+//! The rules for a private key the owner imports into Corre (#30 R13), each in one place so
 //! that it can be changed in one place:
 //!
 //! - [`passphrase_rule`]: an OpenPGP private key without a passphrase (or with an empty one) is
 //!   refused, and nothing of it is kept; the owner is told to add one in GnuPG and import it
-//!   again. [`encrypted_key_rule`] is the same for a `.p12` MunkiMail keeps: its private key must
+//!   again. [`encrypted_key_rule`] is the same for a `.p12` Corre keeps: its private key must
 //!   be encrypted in the file, not merely vouched for by its MAC.
 //! - [`in_process_openpgp`] and [`in_process_smime`]: an RSA private-key operation never runs
-//!   inside MunkiMail. RSA keys sign and decrypt through gpg-agent or the system's own stores
-//!   (the Windows certificate store, the macOS keychain, a PKCS#11 token); a key MunkiMail keeps
+//!   inside Corre. RSA keys sign and decrypt through gpg-agent or the system's own stores
+//!   (the Windows certificate store, the macOS keychain, a PKCS#11 token); a key Corre keeps
 //!   itself and uses in-process must be Ed25519 or ECDSA (OpenPGP: every part of it, the
 //!   subkeys for encryption too), or ECDSA on P-256 or P-384 (S/MIME, by the private key's own
 //!   algorithm). An import into the Windows store or the macOS keychain is the system's, and RSA
@@ -27,60 +27,53 @@ use mailcraft_smime::pkcs12::{self, KeyKind, Opened};
 use crate::CmdError;
 use crate::cmd::fail;
 
-/// Rule 1 (Martin, 2026-11-11): an OpenPGP private key MunkiMail keeps has a passphrase, and
+/// Rule 1 (Martin, 2026-11-11): an OpenPGP private key Corre keeps has a passphrase, and
 /// not an empty one.
 pub fn passphrase_rule(protected: bool) -> Result<(), CmdError> {
     if protected {
         Ok(())
     } else {
-        Err(fail(
-            "This key has no passphrase, so MunkiMail doesn't keep it. Add one in GnuPG (gpg --edit-key <key>, then passwd) and import it again.",
-        ))
+        Err(fail("This key has no passphrase, so Corre doesn't keep it. Add one in GnuPG (gpg --edit-key <key>, then passwd) and import it again."))
     }
 }
 
-/// Rule 1 for a `.p12` MunkiMail keeps: the private key is encrypted in the file (a shrouded
+/// Rule 1 for a `.p12` Corre keeps: the private key is encrypted in the file (a shrouded
 /// key bag, or a bag in an encrypted safe), so that the file kept is protected by its passphrase.
 pub fn encrypted_key_rule(encrypted: bool) -> Result<(), CmdError> {
     if encrypted {
         Ok(())
     } else {
         Err(fail(
-            "The private key in this file isn't encrypted, so MunkiMail doesn't keep it: export it again with its key encrypted (AES), protected by a passphrase.",
+            "The private key in this file isn't encrypted, so Corre doesn't keep it: export it again with its key encrypted (AES), protected by a passphrase.",
         ))
     }
 }
 
-/// Rule 2 for OpenPGP: a key MunkiMail keeps signs with EdDSA or ECDSA, never RSA, and has no
+/// Rule 2 for OpenPGP: a key Corre keeps signs with EdDSA or ECDSA, never RSA, and has no
 /// RSA part at all (`any_rsa`: a subkey for encryption too).
 pub fn in_process_openpgp(kind: Option<SigningKind>, any_rsa: bool) -> Result<(), CmdError> {
-    let rsa = || {
-        fail(
-            "This is an RSA key, which MunkiMail doesn't use by itself: keep it in GnuPG, whose agent MunkiMail signs with, and leave it out of here.",
-        )
-    };
+    let rsa =
+        || fail("This is an RSA key, which Corre doesn't use by itself: keep it in GnuPG, whose agent Corre signs with, and leave it out of here.");
     match kind {
         Some(SigningKind::Rsa) => Err(rsa()),
         _ if any_rsa => Err(fail(
-            "A part of this key is RSA (a subkey for encryption, perhaps), which MunkiMail doesn't use by itself: keep the key in GnuPG, whose agent MunkiMail signs with, and leave it out of here.",
+            "A part of this key is RSA (a subkey for encryption, perhaps), which Corre doesn't use by itself: keep the key in GnuPG, whose agent Corre signs with, and leave it out of here.",
         )),
         Some(SigningKind::EdDsa | SigningKind::Ecdsa) => Ok(()),
-        Some(SigningKind::Other) => {
-            Err(fail("This key signs with an algorithm MunkiMail doesn't use: only Ed25519 and ECDSA keys are imported here."))
-        }
+        Some(SigningKind::Other) => Err(fail("This key signs with an algorithm Corre doesn't use: only Ed25519 and ECDSA keys are imported here.")),
         None => Err(fail("This key can't make Digital signatures: none of its keys may sign, or its secret parts aren't in the file.")),
     }
 }
 
-/// Rule 2 for S/MIME: a private key MunkiMail keeps (where the system has no store of its own
+/// Rule 2 for S/MIME: a private key Corre keeps (where the system has no store of its own
 /// for it) is ECDSA on P-256 or P-384, never RSA: its kind as its own PKCS #8 algorithm says.
 pub fn in_process_smime(kind: KeyKind) -> Result<(), CmdError> {
     match kind {
         KeyKind::P256 | KeyKind::P384 => Ok(()),
         KeyKind::Rsa { .. } => Err(fail(
-            "This is an RSA certificate, which MunkiMail doesn't use by itself on this system: put it on a smartcard or token (PKCS#11), where MunkiMail finds it.",
+            "This is an RSA certificate, which Corre doesn't use by itself on this system: put it on a smartcard or token (PKCS#11), where Corre finds it.",
         )),
-        KeyKind::Other => Err(fail("This certificate's key is of a kind MunkiMail doesn't use: only ECDSA on P-256 or P-384 is imported here.")),
+        KeyKind::Other => Err(fail("This certificate's key is of a kind Corre doesn't use: only ECDSA on P-256 or P-384 is imported here.")),
     }
 }
 
@@ -103,7 +96,7 @@ pub fn openpgp_import(bytes: &[u8]) -> Result<SecretKeyInfo, CmdError> {
     Ok(info)
 }
 
-/// A `.p12` opened with its passphrase, to be kept by MunkiMail: the file's own refusals in
+/// A `.p12` opened with its passphrase, to be kept by Corre: the file's own refusals in
 /// words, [`encrypted_key_rule`] and [`in_process_smime`]. The private key in what it gives is
 /// wiped when let go of: the caller lets go of it at once.
 pub fn smime_import(p12: &[u8], passphrase: &str) -> Result<Opened, CmdError> {
@@ -116,7 +109,7 @@ pub fn smime_import(p12: &[u8], passphrase: &str) -> Result<Opened, CmdError> {
             pkcs12::Error::WeakEncryption => {
                 "The file is encrypted in a way that is no longer safe (RC2, RC4, DES or 40-bit keys): export it again with AES."
             }
-            pkcs12::Error::UnknownAlgorithm => "The file uses an algorithm MunkiMail doesn't know.",
+            pkcs12::Error::UnknownAlgorithm => "The file uses an algorithm Corre doesn't know.",
             pkcs12::Error::Unreasonable => "The file asks for more work than a certificate file needs.",
             pkcs12::Error::NoPrivateKey => "The file holds no private key, or more than one.",
             pkcs12::Error::NoCertificate => "The file holds no certificate for its private key.",

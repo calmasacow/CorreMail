@@ -46,7 +46,7 @@ const AHEAD_DAYS: i64 = 3_660;
 /// The header a message keeps the owner's answer in, with when it was given and a mark of this
 /// mailbox's own: `accepted 1791993600 9f2c…`. It is noted here and read back here only. A
 /// sender can write the header into a message, and can't make the mark ([`answer_mark`]).
-const ANSWER_HEADER: &str = "X-MunkiMail-Meeting-Response";
+const ANSWER_HEADER: &str = "X-Corre-Meeting-Response";
 
 pub(super) fn specs() -> Vec<CommandSpec> {
     vec![
@@ -1209,7 +1209,7 @@ mod tests {
         waiting.into_iter().map(|(_, subject, part)| (subject, part)).collect()
     }
 
-    /// An account a newer MunkiMail added: no answer is mailed from it, as nothing here sends its
+    /// An account a newer Corre added: no answer is mailed from it, as nothing here sends its
     /// mail; answered without one, the meeting goes into a calendar here, as for a local account.
     #[test]
     fn an_invitation_to_an_account_a_newer_version_added_is_answered_without_mail() {
@@ -1226,7 +1226,7 @@ mod tests {
         assert_eq!((said["answerable"].as_bool(), said["canSend"].as_bool()), (Some(true), Some(false)));
         let events = s.mailbox.events.len();
         let why = refused(&mut s, "calendar.respond", json!({"message": request, "response": "accept", "send": true}));
-        assert!(why.contains("was added by a newer version of MunkiMail, which sends its mail"), "{why}");
+        assert!(why.contains("was added by a newer version of Corre, which sends its mail"), "{why}");
         assert_eq!((s.mailbox.events.len(), outbox(&s, account).len()), (events, 0));
         let answered = run(&mut s, "calendar.respond", json!({"message": request, "response": "accept"}));
         assert!(answered["event"].is_u64(), "{answered}");

@@ -230,7 +230,7 @@ impl<E: HttpExchange> Run<'_, E> {
 }
 
 /// The distinguished folders a run asks the ids of, with the kind each is. The server's Outbox is
-/// no kind of MunkiMail's (AU2-V2: mail goes from MunkiMail's own Outbox): it is asked for to be
+/// no kind of Corre's (AU2-V2: mail goes from Corre's own Outbox): it is asked for to be
 /// left out of the folder list while it is empty ([`server_outbox`]).
 const KNOWN: [(DistinguishedFolder, Option<FolderKind>); 7] = [
     (DistinguishedFolder::MessageRoot, None),
@@ -242,7 +242,7 @@ const KNOWN: [(DistinguishedFolder, Option<FolderKind>); 7] = [
     (DistinguishedFolder::Outbox, None),
 ];
 
-/// The server's own folders that are no kind of MunkiMail's (#779), and its Outbox, which isn't
+/// The server's own folders that are no kind of Corre's (#779), and its Outbox, which isn't
 /// either (AU2-V2): asked for in a request of their own, so that a server that doesn't know one of
 /// the names loses nothing else. They are never renamed, moved or deleted (the server refuses it,
 /// or should). These are the mail folders among the schema's `DistinguishedFolderIdNameType` names
@@ -274,7 +274,7 @@ struct Specials {
 
 /// The server's Outbox is left out of the folder list while it holds nothing and has no folder in
 /// it, as an Exchange mailbox's is over IMAP and a Microsoft account's (#743), so that the account
-/// shows one Outbox, MunkiMail's own, not two (#747). A list that had it loses it (its id is among
+/// shows one Outbox, Corre's own, not two (#747). A list that had it loses it (its id is among
 /// the deleted). While it holds mail it is listed like any other folder, so nothing is hidden: a
 /// delta that doesn't bring it has it as the server says it is now, at the top of the mail, where
 /// every server keeps it. Never sent from, either way. The id it left out, if it did.

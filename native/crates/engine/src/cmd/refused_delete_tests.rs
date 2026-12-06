@@ -122,7 +122,7 @@ fn refused_delete_after_a_reopen_puts_the_message_back_to_be_fetched_whole_and_a
     let mut s = reopen(&path);
     assert!(s.mailbox.message(id).unwrap().attachments[0].data.is_empty(), "kept outside memory");
     assert!(whole(&s, id));
-    // Deleted for good while offline, and MunkiMail closed.
+    // Deleted for good while offline, and Corre closed.
     s.run("mail.deletePermanently", &json!({"ids": [id]})).unwrap();
     s.run("file.save", &json!({"path": path})).unwrap();
     // Later the server refuses the delete.

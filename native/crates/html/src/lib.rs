@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail HTML for mail.
+//! Corre HTML for mail.
 //!
 //! Mail HTML is hostile: it comes from strangers, it is often broken, and it may try to run
 //! scripts or load trackers. This crate never renders it. [`parse`] turns it into display

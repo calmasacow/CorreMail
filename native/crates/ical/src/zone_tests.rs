@@ -441,7 +441,7 @@ fn a_skipped_occurrence_on_a_day_the_zone_skipped_is_that_occurrence() {
     let back = read_in(&text, here);
     assert!(back.notes.is_empty(), "{:?}", back.notes);
     assert_eq!(back.events, vec![event.clone()], "{text}");
-    // Another program (and MunkiMail before) writes the time the clock shows: the same instant,
+    // Another program (and Corre before) writes the time the clock shows: the same instant,
     // and the day the rule names at it is the one skipped.
     let shown = text.replace("EXDATE;TZID=Pacific/Apia:20111230T000000", "EXDATE;TZID=Pacific/Apia:20111231T000000");
     assert_eq!(read_in(&shown, here).events, vec![event.clone()], "{shown}");

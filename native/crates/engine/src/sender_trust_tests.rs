@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! What a sender (or a file's giver, or MunkiMail itself) writes of a message is never its
+//! What a sender (or a file's giver, or Corre itself) writes of a message is never its
 //! server's word (R7). One set of messages, each one whose verdict was written by somebody other
 //! than the account's server, run through every use of the server's word: `vouched` (which the
 //! reading pane's pictures, its offer to remember a sender and sender images all go by, and of

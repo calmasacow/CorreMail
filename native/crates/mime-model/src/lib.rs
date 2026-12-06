@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail's messages ([`mailcraft_model::Message`]) as Internet messages: the reader and the
+//! Corre's messages ([`mailcraft_model::Message`]) as Internet messages: the reader and the
 //! writer of `mailcraft-mime`, which work on that crate's own types and are reusable outside the
 //! client (#1235), with the conversion to and from the mailbox's model, and [`rich`] text to HTML
 //! and back. Nothing here does I/O.

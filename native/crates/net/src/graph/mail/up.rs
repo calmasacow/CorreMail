@@ -12,7 +12,7 @@
 //!   added in Outlook meanwhile stays (S17).
 //! - **Moves** (`POST /me/messages/{id}/move`). A move whose answer was lost is looked for by the
 //!   message's immutable id, which a move keeps, before it is asked again (S21).
-//! - **Copies**: the source is given MunkiMail's invisible marker (a single-value extended
+//! - **Copies**: the source is given Corre's invisible marker (a single-value extended
 //!   property, of a value used once), the destination is searched for that value, and only when
 //!   nothing there has it is the copy asked for (`POST /me/messages/{id}/copy`), which carries
 //!   the marker: a copy whose answer was lost, in this run or an earlier one, is found and not
@@ -49,8 +49,9 @@ use super::id_of;
 use crate::NetError;
 use crate::http;
 
-/// MunkiMail's marker: a named string property of a property set of MunkiMail's own, which
-/// nothing but MunkiMail reads.
+/// Corre's marker: a named string property of a property set of its own, which nothing else
+/// reads. Its name keeps the MunkiMail spelling on purpose: copies and drafts already on servers
+/// are found by it, so renaming it would lose track of them. Never shown.
 pub(crate) const MARKER: &str = "String {6d1c4e3a-8f2b-4c5d-9e0a-1b2c3d4e5f60} Name MunkiMailMarker";
 /// Most categories taken from the server's answer, and longest name.
 const MAX_CATEGORIES: usize = 25;

@@ -148,7 +148,7 @@ fn a_reply_carries_nothing_that_runs_tracks_or_was_hidden() {
 fn a_draft_carrying_an_original_as_it_came_reopens_without_its_scripts() {
     let mut s = session();
     let id = newsletter(&mut s);
-    // A draft from an older MunkiMail, or from anywhere: the original below the mark as it came.
+    // A draft from an older Corre, or from anywhere: the original below the mark as it came.
     let drafts = s.mailbox.folder_of_kind(s.mailbox.accounts[0].id, FolderKind::Drafts).unwrap();
     let mut draft = s.mailbox.message(id).unwrap().clone();
     draft.folder = drafts;

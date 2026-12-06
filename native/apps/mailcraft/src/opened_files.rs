@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Attachments the owner opened (#126): written into a folder of MunkiMail's own, then opened
+//! Attachments the owner opened (#126): written into a folder of Corre's own, then opened
 //! with the system's program for their kind.
 //!
 //! ```text
-//! <cache>/MunkiMail/Attachments/      this user's cache folder (Windows %LOCALAPPDATA%,
+//! <cache>/Corre/Attachments/      this user's cache folder (Windows %LOCALAPPDATA%,
 //!                                     macOS ~/Library/Caches, elsewhere $XDG_CACHE_HOME or ~/.cache);
 //!                                     only this user may read it
-//!     <process>-<time>/               one per run of MunkiMail, removed when it quits
+//!     <process>-<time>/               one per run of Corre, removed when it quits
 //!         1/report.pdf                one folder per file opened, so two files of one name
 //!         2/report.pdf                never meet; the file read-only, as a copy is
 //! ```
@@ -25,7 +25,7 @@
 //! - **Opened without a shell:** the system's own opener started as a program (Explorer on
 //!   Windows, `open` on macOS, `xdg-open` and the like elsewhere; `file_launcher.rs`), with the
 //!   file's whole absolute path as the one argument.
-//! - **Tidied:** the run's folder goes when MunkiMail quits; what an earlier run left (it was
+//! - **Tidied:** the run's folder goes when Corre quits; what an earlier run left (it was
 //!   killed, the file was still open) goes at the next start once it is a day old.
 
 use std::fs;
@@ -43,6 +43,10 @@ pub const MAX_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 /// How deep the folders go below the one for all runs (run, file's folder, file).
 const DEPTH: usize = 3;
 
+/// The program's folder in the user's cache folder. Temporary (cleared on exit), so an earlier
+/// version's is not moved.
+pub const CACHE_NAME: &str = "Corre";
+
 /// The folder for all runs: in this user's cache folder.
 pub fn base() -> Option<PathBuf> {
     let cache = if cfg!(windows) {
@@ -55,7 +59,7 @@ pub fn base() -> Option<PathBuf> {
             .filter(|p| p.is_absolute())
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))
     }?;
-    cache.is_absolute().then(|| cache.join("MunkiMail").join("Attachments"))
+    cache.is_absolute().then(|| cache.join(CACHE_NAME).join("Attachments"))
 }
 
 /// The files opened in this run: where they go, and how many there have been.
@@ -129,7 +133,7 @@ impl Opened {
         Err(last)
     }
 
-    /// Remove this run's folder (when MunkiMail quits). A file another program still holds
+    /// Remove this run's folder (when Corre quits). A file another program still holds
     /// (Windows) stays, for the next start to tidy.
     pub fn clear(&self) {
         let run = self.run.lock().unwrap_or_else(|poisoned| poisoned.into_inner()).take();
@@ -242,7 +246,7 @@ mod tests {
     fn scratch(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("mailcraft-opened-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
-        dir.join("MunkiMail").join("Attachments")
+        dir.join(CACHE_NAME).join("Attachments")
     }
 
     #[test]

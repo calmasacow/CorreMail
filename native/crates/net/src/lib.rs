@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail's network side, for the desktop app and the CLI.
+//! Corre's network side, for the desktop app and the CLI.
 //!
 //! Sockets and TLS under the protocol clients of `mailcraft-proto`: [`test_account`] checks a
 //! sign-in, [`send`] sends one message through SMTP, and [`sync`] synchronises with the account's
@@ -130,7 +130,7 @@ mod native {
     /// Whether this build can talk to mail servers.
     pub const AVAILABLE: bool = true;
 
-    /// What went wrong. The reasons that are MunkiMail's own words are texts the window says in
+    /// What went wrong. The reasons that are Corre's own words are texts the window says in
     /// its language ([`Text`], made with `said!`); what a server or the system said is kept as it
     /// said it. The English ([`Display`](std::fmt::Display)) is what the CLI, MCP and the log read
     /// (#872).

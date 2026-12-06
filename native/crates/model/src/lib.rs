@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail's data model: everything a mailbox holds, and the primitives that edit it.
+//! Corre's data model: everything a mailbox holds, and the primitives that edit it.
 //!
 //! A [`Mailbox`] owns accounts, folders, messages, contacts, calendars, events, tasks, categories,
 //! rules and signatures. Items are `Arc`-shared, so a clone of the mailbox (an undo snapshot) is
@@ -56,6 +56,9 @@ pub mod subscription;
 pub mod sync;
 mod task;
 pub mod thread_index;
+pub mod triage;
+#[cfg(test)]
+mod triage_tests;
 pub mod unsubscribe;
 pub mod update;
 pub mod words;

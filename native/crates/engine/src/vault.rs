@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// SPDX-FileCopyrightText: MunkiMail contributors
+// SPDX-FileCopyrightText: Corre contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Obsidian-compatible folders of Markdown. Never reads plugins or changes .obsidian.
 use std::fs;
@@ -125,9 +125,7 @@ impl Vault {
         }
         let path = self.checked(relative, false)?;
         if self.read(relative)? != expected {
-            return Err(
-                "This note changed outside MunkiMail. Your edits are kept here. Save them as a new note or copy them before reloading.".into()
-            );
+            return Err("This note changed outside Corre. Your edits are kept here. Save them as a new note or copy them before reloading.".into());
         }
         crate::store::write_atomic(&path, text.as_bytes()).map_err(|e| e.to_string())
     }

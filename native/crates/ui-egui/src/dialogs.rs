@@ -139,7 +139,7 @@ pub enum Dialog {
         params: Value,
         ask: Question,
     },
-    /// About MunkiMail, on one of its tabs: [`AboutTab`].
+    /// About Corre, on one of its tabs: [`AboutTab`].
     About(AboutTab),
     /// The page that offers a Microsoft account kept in step by IMAP the switch to Microsoft
     /// Graph ([`crate::graph_switch`]).
@@ -466,7 +466,7 @@ pub fn confirmation(app: &MailApp, id: &str, params: &Value) -> Option<Question>
     let server_too = |yes: bool| if yes { format!(" {}", tl!("They are removed from the mail server too.")) } else { String::new() };
     let question = |title: &str, text: String, action: &str| Some(Question::new(title, text, action, Value::Null));
     match id {
-        // Everything MunkiMail keeps on this computer (#177).
+        // Everything Corre keeps on this computer (#177).
         "ui.removeAllData" if app.services.data_wipe.is_some() && !app.data_removed => Some(crate::data_removal::question()),
         // A mailbox from a file: where its accounts connect to.
         "ui.confirmServers" if app.unconfirmed => Some(app.confirm_servers_question()),
@@ -622,7 +622,7 @@ pub fn confirmation(app: &MailApp, id: &str, params: &Value) -> Option<Question>
                     "Its messages, attachments, settings and remembered sign-in go with it, and so do the calendar, contacts, tasks and working hours that came from its server."
                 ),
                 tl!(
-                    "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove MunkiMail's data from this computer clears them."
+                    "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove Corre's data from this computer clears them."
                 )
             );
             // (The shared mailboxes opened through it go with it, #70.)
@@ -649,7 +649,7 @@ pub fn confirmation(app: &MailApp, id: &str, params: &Value) -> Option<Question>
             };
             // The only account leaves an empty mailbox, as at a first start (#313).
             let text = if mb.accounts.iter().all(|x| x.id == a.id || x.shared_of == Some(a.id)) {
-                format!("{text} {}", tl!("MunkiMail will have no account afterwards: File › Add Account sets one up again."))
+                format!("{text} {}", tl!("Corre will have no account afterwards: File › Add Account sets one up again."))
             } else {
                 text
             };
@@ -727,7 +727,7 @@ pub fn confirmation(app: &MailApp, id: &str, params: &Value) -> Option<Question>
             let whose = if account.email.trim().is_empty() { account.name.as_str() } else { account.email.as_str() };
             let text = crate::i18n::fmt(
                 tl!(
-                    "MunkiMail will make one appointment called \"MunkiMail connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
+                    "Corre will make one appointment called \"Corre connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
                 ),
                 &[("account", whose)],
             );
@@ -1730,7 +1730,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 }
                 ui.label(
                     egui::RichText::new(crate::i18n::fmt(
-                        tl!("Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let MunkiMail read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."),
+                        tl!("Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let Corre read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."),
                         &[("owner", &owner)],
                     ))
                     .color(t.text_dim)
@@ -1788,7 +1788,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 }
                 ui.label(
                     egui::RichText::new(crate::i18n::fmt(
-                        tl!("Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let MunkiMail read other people's calendars."),
+                        tl!("Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let Corre read other people's calendars."),
                         &[("owner", &owner)],
                     ))
                     .color(t.text_dim)
@@ -1832,7 +1832,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 crate::text_menu::field(ui.add(field));
                 ui.label(
                     egui::RichText::new(tl!(
-                        "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let MunkiMail remember sign-ins, and otherwise until you quit."
+                        "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let Corre remember sign-ins, and otherwise until you quit."
                     ))
                     .color(t.text_dim)
                     .size(11.0),
@@ -1994,7 +1994,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 let resp = crate::secret_field::field(ui, password, shown, watch, room, |edit| edit);
                 crate::text_menu::hold(&resp);
                 ui.label(
-                    egui::RichText::new(tl!("MunkiMail keeps it in memory until you close the app. It is never written to disk."))
+                    egui::RichText::new(tl!("Corre keeps it in memory until you close the app. It is never written to disk."))
                         .color(t.text_dim)
                         .size(11.0),
                 );
@@ -2043,7 +2043,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
             close |= !open;
         }
         Dialog::Refused { text } => {
-            let open = window(ctx, "MunkiMail", 420.0, |ui| {
+            let open = window(ctx, "Corre", 420.0, |ui| {
                 ui.horizontal_top(|ui| {
                     // A warning mark drawn here: a round red dot with a white bar.
                     let (mark, _) = ui.allocate_exact_size(vec2(28.0, 28.0), egui::Sense::hover());
@@ -2163,7 +2163,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 AboutTab::Contributors => 720.0,
                 AboutTab::Testers => 520.0,
             };
-            let open = window(ctx, tl!("About MunkiMail"), width, |ui| {
+            let open = window(ctx, tl!("About Corre"), width, |ui| {
                 ui.horizontal(|ui| {
                     for (which, label) in [(AboutTab::About, "About"), (AboutTab::Contributors, "Contributors"), (AboutTab::Testers, "Testers")] {
                         if ui.selectable_label(*tab == which, tl!(label)).clicked() {
@@ -2186,7 +2186,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                     });
                     return;
                 }
-                ui.label(egui::RichText::new("MunkiMail").font(semibold(20.0)).color(t.accent_text));
+                ui.label(egui::RichText::new("Corre").font(semibold(20.0)).color(t.accent_text));
                 ui.label(
                     egui::RichText::new(crate::i18n::fmt(tl!("Version {version}"), &[("version", env!("CARGO_PKG_VERSION"))])).color(t.text_dim),
                 );

@@ -7,7 +7,7 @@
 //! ([`mailcraft_engine::opening::verdict`]): programs, scripts, shortcuts, installers, disk
 //! images and files of no kind are not opened (the owner can save them); Office files with macros
 //! and web pages are asked about first ([`question`]). The host writes the file into a folder of
-//! MunkiMail's own, under a name made safe, and asks the system to open it
+//! Corre's own, under a name made safe, and asks the system to open it
 //! ([`Services::open_file`](crate::Services::open_file)). The browser has no such thing: there the
 //! file is downloaded instead. Agents can't ask for any of it (`agent::access`).
 

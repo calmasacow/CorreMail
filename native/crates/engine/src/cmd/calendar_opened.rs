@@ -3,7 +3,7 @@
 //! Open Shared Calendar (#70): another person's calendar, opened by their address.
 //!
 //! Microsoft Graph can't add somebody's calendar to the owner's list on the server (accepting a
-//! sharing invitation is done in an Outlook client), so MunkiMail keeps its own list of the
+//! sharing invitation is done in an Outlook client), so Corre keeps its own list of the
 //! calendars the owner opened by address, on this computer only: [`Account::opened_calendars`],
 //! under the owner's work or school account, until the owner removes one. Each is read, and
 //! written when the server lets the owner edit it, at `/users/{address}/calendar/…` with the

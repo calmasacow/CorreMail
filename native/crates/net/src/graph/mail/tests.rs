@@ -83,7 +83,7 @@ fn every_folder_is_listed_whole_under_its_parent() {
 
 #[test]
 fn the_servers_outbox_is_left_out_while_it_holds_nothing() {
-    // MunkiMail's own Outbox is the one shown: an empty one of the server's beside it made the
+    // Corre's own Outbox is the one shown: an empty one of the server's beside it made the
     // folder pane show two Outboxes.
     let server = StandIn::start().unwrap();
     let outbox = server.state().well_known("outbox");

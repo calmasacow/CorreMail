@@ -71,7 +71,7 @@ impl Backend {
         if let Ok(result) = self.arriving.try_recv() {
             match result {
                 Ok(handle) => self.handle = Some(handle),
-                Err(e) => log::warn!("system tray unavailable; closing will exit MunkiMail: {e}"),
+                Err(e) => log::warn!("system tray unavailable; closing will exit Corre: {e}"),
             }
         }
         if self.lang != i18n::current() {
@@ -114,7 +114,7 @@ pub(super) struct Item {
 }
 
 fn make_item(signals: Arc<Signals>) -> Result<Item, String> {
-    let icon = crate::app_icon().ok_or("MunkiMail icon couldn't be read")?;
+    let icon = crate::app_icon().ok_or("Corre icon couldn't be read")?;
     let mut argb = Vec::with_capacity(icon.rgba.len());
     for &[r, g, b, a] in icon.rgba.as_chunks::<4>().0 {
         // StatusNotifierItem uses network-order ARGB, unlike egui's RGBA.
@@ -135,7 +135,7 @@ impl ksni::Tray for Item {
         crate::APP_ID.into()
     }
     fn title(&self) -> String {
-        "MunkiMail".into()
+        "Corre".into()
     }
     fn icon_pixmap(&self) -> Vec<ksni::Icon> {
         vec![self.icon.clone()]

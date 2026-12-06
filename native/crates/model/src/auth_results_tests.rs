@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Whose `Authentication-Results` is believed: on Exchange Online only the one it writes with its
 //! own id above the hop where it took the mail in from the internet, for mail it says came in
-//! (AU3-V5); and none that MunkiMail itself carried onto a server (AU3-11).
+//! (AU3-V5); and none that Corre itself carried onto a server (AU3-11).
 //!
 //! The headers are shaped as Exchange Online writes them, with invented hosts, addresses and ids.
 

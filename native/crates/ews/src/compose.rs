@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Drafts and sending (#252, E6): `CreateItem` with `SaveOnly` into the server's Drafts, `FindItem`
-//! by MunkiMail's marker (a draft whose make was not answered is found, not made twice),
+//! by Corre's marker (a draft whose make was not answered is found, not made twice),
 //! `CreateAttachment` and `DeleteAttachment`, and `CreateItem` with `SendAndSaveCopy` for every
 //! message sent (a saved draft too: `SendItem` of a draft files no copy on some servers) ([MS-OXWSCORE], [MS-OXWSMSG], [MS-OXWSATT]).
 //!
@@ -21,7 +21,8 @@ use crate::reply::Reply;
 use crate::soap::{Element, MESSAGES, TYPES};
 use crate::xml::Node;
 
-/// The name of the marker property.
+/// The name of the marker property. Keeps the MunkiMail spelling on purpose: drafts already on
+/// servers are found by it, so renaming it would lose track of them. Never shown.
 const MARKER: &str = "MunkiMailMarker";
 /// The longest message sent as one MIME document (Exchange takes less by default).
 const MAX_MIME: usize = 64 * 1024 * 1024;
@@ -92,7 +93,7 @@ pub struct DraftContent {
     pub read_receipt: bool,
     /// The files.
     pub attachments: Vec<AttachmentUp>,
-    /// MunkiMail's marker, a value used once.
+    /// Corre's marker, a value used once.
     pub marker: String,
 }
 

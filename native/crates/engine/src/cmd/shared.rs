@@ -15,7 +15,7 @@
 //! own folders and its own entry of `folder.list`, never added to its owner's; a search of All
 //! Mailboxes takes in its mail (but its Deleted Items and Junk E-mail, as for every account),
 //! and its conversations are its own. Its folders can be put among the Favorites, kept in
-//! MunkiMail whatever its owner's come from (Outlook's list for the owner's own folders is
+//! Corre whatever its owner's come from (Outlook's list for the owner's own folders is
 //! unchanged): nothing is read from or written to any server for that.
 //!
 //! What is changed in it goes up as for its owner's own mail (R3.3), at its own address with its

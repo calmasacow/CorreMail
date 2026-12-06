@@ -10,7 +10,7 @@
 //! in a [`Passphrase`] for that one call (overwritten when it is let go of, never shown by
 //! `Debug`), and the file's bytes likewise; neither is kept, logged or put in a command's params.
 //!
-//! What MunkiMail keeps of an imported key in the window's settings (`ui.json`, which is this
+//! What Corre keeps of an imported key in the window's settings (`ui.json`, which is this
 //! computer's, as the credential store holding the key is) is [`ImportedKey`]: its format,
 //! fingerprint, name, addresses, end date and the name it is kept under in the credential store,
 //! never the key or a passphrase. The browser build has no such host: nothing of this is offered
@@ -217,7 +217,7 @@ pub enum OwnKeysJob {
 pub enum Imported {
     /// Into the system's own store (Windows, macOS): the system holds it, and lists it.
     System,
-    /// Kept by MunkiMail in the credential store; for an OpenPGP key, its public half too
+    /// Kept by Corre in the credential store; for an OpenPGP key, its public half too
     /// (binary packets), to keep for the owner's own addresses so that their own Digital
     /// signatures check.
     Kept { key: ImportedKey, public: Option<Vec<u8>> },

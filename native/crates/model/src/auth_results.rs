@@ -7,7 +7,7 @@
 //! whoever, and a sender can write any of them. So only the topmost one is read, and only when
 //! the server of the account the message is in wrote it ([`from_own_server`]); on Exchange
 //! Online, which writes more of its own above it, the one with its id above the hop at which it
-//! took the mail in from the internet ([`exchange_online_results`]). MunkiMail makes
+//! took the mail in from the internet ([`exchange_online_results`]). Corre makes
 //! no checks of its own (no DNS, no DKIM, no SPF): a server that says nothing says nothing.
 //!
 //! Two answers come of it:
@@ -36,9 +36,9 @@ pub const AUTH_AS: &str = "X-MS-Exchange-Organization-AuthAs";
 /// many may have had more.
 pub const MAX_AUTH_AS: usize = 16;
 /// Forget `m`'s [`AUTH_AS`] stamps and its `Authentication-Results` (and
-/// `ARC-Authentication-Results`) as it goes onto another account's server by MunkiMail's own
+/// `ARC-Authentication-Results`) as it goes onto another account's server by Corre's own
 /// hand: they are the word of the server it came from, or a sender's own where no server removed
-/// them, and no receiving server stamps a copy MunkiMail puts there itself, so the copy would be
+/// them, and no receiving server stamps a copy Corre puts there itself, so the copy would be
 /// vouched for by them ([`internal`], [`vouched`]).
 pub fn forget_stamps(m: &mut Message) {
     m.remove_header(AUTH_AS);

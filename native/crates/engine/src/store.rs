@@ -1687,7 +1687,7 @@ fn starts_like_json(file: &Path) -> Result<bool, String> {
 }
 
 /// Whether the file at `path` begins as a mailbox file in this form does. A file that begins as
-/// one of a form a newer MunkiMail writes is an error that says so.
+/// one of a form a newer Corre writes is an error that says so.
 fn is_index(file: &Path) -> Result<bool, String> {
     let mut head = [0u8; 16];
     // (Without waiting, and only a regular file: a pipe put where a mailbox was named can't hold
@@ -1896,7 +1896,7 @@ fn open_locked(st: &mut State, path: &Path, progress: &OpenProgress, launch: Lau
     // Only a file that starts like JSON is a mailbox of the forms before this one: anything else
     // (zeros left by a write the system cut short, another program's file) is not "too large".
     if !starts_like_json(&file).map_err(|e| format!("{show}: {e}"))? {
-        return Err(format!("{show} isn't a MunkiMail mailbox (it doesn't start like one; it may be damaged, and it is left as it is)"));
+        return Err(format!("{show} isn't a Corre mailbox (it doesn't start like one; it may be damaged, and it is left as it is)"));
     }
     // A file that would not fit in memory whole (or is more than is read whole) is read as a
     // stream, its content going to the content folder as it is read (#649).
@@ -1916,7 +1916,7 @@ fn open_locked(st: &mut State, path: &Path, progress: &OpenProgress, launch: Lau
             format!("{show} is too large for this computer's memory ({} MB)", len >> 20)
         } else {
             format!(
-                "{show} is {} MB, more than MunkiMail opens as one file on a computer whose free memory it can't measure ({} MB)",
+                "{show} is {} MB, more than Corre opens as one file on a computer whose free memory it can't measure ({} MB)",
                 len >> 20,
                 UNMEASURED_JSON_MAX >> 20
             )
@@ -1936,7 +1936,7 @@ fn open_locked(st: &mut State, path: &Path, progress: &OpenProgress, launch: Lau
     // (What parsing builds is charged while it is built, every list element at any depth: a file
     // that would cost more memory than it may is refused before it does, `load_limit`.)
     let budget = open_budget();
-    let mut mailbox: Mailbox = load_limit::read_json(&bytes, &budget).map_err(|e| refused(&show, "this isn't a MunkiMail mailbox", &e, &budget))?;
+    let mut mailbox: Mailbox = load_limit::read_json(&bytes, &budget).map_err(|e| refused(&show, "this isn't a Corre mailbox", &e, &budget))?;
     let version = mailbox.version;
     let (split, filled) = match version {
         0 | 1 => (false, Filled::default()),
@@ -1944,7 +1944,7 @@ fn open_locked(st: &mut State, path: &Path, progress: &OpenProgress, launch: Lau
             let head: Head = load_limit::read_json(&bytes, &budget).map_err(|e| refused(&show, "this mailbox file is damaged", &e, &budget))?;
             (true, fill(st, &blob_dir(&file), &mut mailbox, head, None, Launch::default()))
         }
-        newer => return Err(format!("{show}: this mailbox was written by a newer MunkiMail (format {newer})")),
+        newer => return Err(format!("{show}: this mailbox was written by a newer Corre (format {newer})")),
     };
     // In memory a mailbox is whole, whichever form it came from.
     mailbox.version = 1;
@@ -3813,7 +3813,7 @@ fn keep_aside(path: &Path, what: &str) -> std::io::Result<PathBuf> {
 
 /// Why a save wasn't written: the file would be one a later open refuses.
 fn too_big_to_open(len: u64) -> String {
-    format!("the mailbox file would be {} MB, more than MunkiMail opens ({} GB); nothing was written", len >> 20, MAX_INDEX >> 30)
+    format!("the mailbox file would be {} MB, more than Corre opens ({} GB); nothing was written", len >> 20, MAX_INDEX >> 30)
 }
 
 fn write_index(st: &mut State, path: &Path, mailbox: &Mailbox, held: &[Ref], progress: &Progress) -> Result<Saved, String> {
@@ -4132,7 +4132,7 @@ fn compact_with(
     // before the file names them.
     pack.sync().map_err(|e| format!("{}: the header lines couldn't be written ({e})", dir.display()))?;
     // Before a newer format than the file's is first written over it: the file as it was, for
-    // the MunkiMail before this one (`store_before`).
+    // the Corre before this one (`store_before`).
     if !legacy {
         crate::store_before::keep_before_newer_format(path, INDEX_VERSION, env!("CARGO_PKG_VERSION"))
             .map_err(|e| format!("the mailbox file couldn't be kept before its format changes ({e})"))?;
@@ -4151,7 +4151,7 @@ fn compact_with(
     let (given_up, moved) = pack.done();
 
     // What the pack took the place of goes, unless a file kept aside (after damage, another
-    // writer's changes, or for an earlier MunkiMail) names it, or one can't be read through: then
+    // writer's changes, or for an earlier Corre) names it, or one can't be read through: then
     // a sweep takes it once those are gone.
     let aside = if given_up.is_some() || !moved.is_empty() { named_by_kept_aside(path) } else { None };
     if let (Some(n), Some((_, packs))) = (given_up, &aside)
@@ -4364,7 +4364,7 @@ fn pack_after(bytes: &[u8]) -> Option<u32> {
 
 /// What the mailbox files kept aside beside `file` name (damaged, changed by somebody else, or of
 /// an earlier form), by the look of every byte of them: they may name content the mailbox no
-/// longer does, which someone may want back, or an older MunkiMail may open. `None` when one of
+/// longer does, which someone may want back, or an older Corre may open. `None` when one of
 /// them can't be read through (or there are too many): then nothing is swept. With the content
 /// names, the packs of header blocks they name.
 fn named_by_kept_aside(file: &Path) -> Option<(HashSet<Digest>, HashSet<u32>)> {
@@ -4570,7 +4570,7 @@ pub fn sweep(path: &Path, grace: Duration) -> Result<Swept, String> {
     }
     // Packs of header blocks nothing names (#1376): one a whole rewrite gave up, or that one cut
     // short left. Not one a file kept aside names (after damage, another writer's changes, or for
-    // an earlier MunkiMail).
+    // an earlier Corre).
     packs.extend(aside_packs);
     for (n, stale) in pack::on_disk(&dir) {
         let Ok(meta) = fs::symlink_metadata(&stale) else { continue };

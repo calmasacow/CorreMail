@@ -124,7 +124,7 @@ pub(super) fn bar(app: &mut MailApp, ui: &mut Ui, m: &Message, place: Place, t: 
             let label = if failed { tl!("Try again") } else { tl!("Unsubscribe") };
             let link = ui
                 .add(egui::Link::new(egui::RichText::new(label).font(semibold(11.5))))
-                .on_hover_text(tl!("Ask the list to stop sending you its mail. MunkiMail asks first and says how."));
+                .on_hover_text(tl!("Ask the list to stop sending you its mail. Corre asks first and says how."));
             if place == Place::Pane {
                 app.hit.add("unsubscribe", m.id, link.rect);
             }
@@ -154,7 +154,7 @@ pub(crate) fn question(app: &MailApp, p: &Value) -> Option<crate::dialogs::Quest
         Way::OneClick { url } => (
             crate::i18n::fmt(
                 tl!(
-                    "MunkiMail sends {host} the address this list gave for unsubscribing, which may identify you to it, and nothing else: no cookies, no sign-in. Like any connection, it also shows your internet address."
+                    "Corre sends {host} the address this list gave for unsubscribing, which may identify you to it, and nothing else: no cookies, no sign-in. Like any connection, it also shows your internet address."
                 ),
                 &[("host", &host(&url))],
             ),

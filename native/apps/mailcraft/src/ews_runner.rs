@@ -57,9 +57,9 @@ const NO_SECURE_LINE: &str = "Couldn't set up a secure connection with the serve
 /// Why the sign-in could not be had, in words for the run's last line.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum AuthProblem {
-    /// The server offers Kerberos (Negotiate) and nothing MunkiMail speaks.
+    /// The server offers Kerberos (Negotiate) and nothing Corre speaks.
     NegotiateOnly,
-    /// The server offers no way of signing in that MunkiMail speaks.
+    /// The server offers no way of signing in that Corre speaks.
     NothingSupported,
     /// The NTLM sign-in could not be completed (the server's challenge was not one, or the user
     /// name or the password cannot be sent that way).
@@ -70,8 +70,8 @@ impl AuthProblem {
     /// The line the run ends with. Names neither the server nor the user.
     pub(crate) fn words(self) -> &'static str {
         match self {
-            Self::NegotiateOnly => "The server only signs in with Kerberos (Negotiate), which MunkiMail does not speak yet",
-            Self::NothingSupported => "The server offers no way of signing in that MunkiMail speaks (NTLM or Basic)",
+            Self::NegotiateOnly => "The server only signs in with Kerberos (Negotiate), which Corre does not speak yet",
+            Self::NothingSupported => "The server offers no way of signing in that Corre speaks (NTLM or Basic)",
             Self::NtlmFailed => "The NTLM sign-in with the server could not be completed",
         }
     }

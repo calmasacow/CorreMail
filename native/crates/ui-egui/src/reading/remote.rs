@@ -486,7 +486,7 @@ pub fn line(app: &mut MailApp, ui: &mut Ui, m: &Message, doc: &Doc, access: Acce
                 }
                 let label = crate::i18n::fmt(tl!("Always download pictures from {sender}"), &[("sender", &short(&from, 60))]);
                 let why = crate::i18n::fmt(
-                    tl!("Your mail server didn't confirm that this message came from {sender}, so MunkiMail won't remember them: a sender's address can be faked."),
+                    tl!("Your mail server didn't confirm that this message came from {sender}, so Corre won't remember them: a sender's address can be faked."),
                     &[("sender", &short(&from, 60))],
                 );
                 // Not registered with `app.hit`: there is nothing to click. Greyed, with a few

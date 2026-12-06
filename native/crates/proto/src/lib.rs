@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail mail protocols without sockets.
+//! Corre mail protocols without sockets.
 //!
 //! [`smtp::Smtp`] and [`imap::Imap`] speak SMTP (RFC 5321, 3207, 4954) and IMAP4rev1 (RFC 3501,
 //! 4315, 4959, 6154, 6851) over any `Read + Write` stream: a TLS socket on the desktop (`mailcraft-net`), a scripted
@@ -29,7 +29,7 @@ pub const MAX_LITERAL: usize = 64 * 1024 * 1024;
 /// Longest user name and access token, together, that one sign-in may carry.
 const MAX_XOAUTH2: usize = 32 * 1024;
 
-/// What went wrong. Each holds the reason as a [`Text`]: MunkiMail's own words are a template
+/// What went wrong. Each holds the reason as a [`Text`]: Corre's own words are a template
 /// the window says in its language ([`said!`]), and what a server or the system said is kept as
 /// it said it ([`Text::verbatim`]). The English ([`Display`](fmt::Display)) is what the CLI, MCP
 /// and the log read, and it is the same either way (#872).

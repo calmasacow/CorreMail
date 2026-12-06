@@ -156,7 +156,7 @@ fn a_delayed_message_survives_a_restart_and_goes_late_at_the_next_run() {
     let mut back = Session::at(opened.mailbox, T0 + 30, 0);
     assert_eq!(back.mailbox.message(id).unwrap().send_at, Some(T0 + 600));
     assert!(to_send(&back, a).is_empty(), "still waiting after the restart");
-    // MunkiMail wasn't running at the time: the next run takes it, and the status bar says late.
+    // Corre wasn't running at the time: the next run takes it, and the status bar says late.
     assert_eq!(back.send_later_note().unwrap(), SendLaterNote { next: Some(T0 + 600), waiting: 1, late: 0, late_account: None });
     at(&mut back, T0 + 600 + 3 * 3600);
     assert_eq!(to_send(&back, a), vec![id]);

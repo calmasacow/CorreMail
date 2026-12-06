@@ -254,5 +254,6 @@ Generated-in-code art is original and has no file to list: the UI icon set (`cra
 | `apps/mailcraft-android/app/src/test/snapshots/images/work.mailcraft.android_ComposerShareScreenshotTest_severalFiles_composer_share_several_files_phone_dark_200.png` | MailCraft contributors | Drawn by Paparazzi (`cargo xtask mobile`, `recordPaparazziDebug`) from the app's own screens with invented example.org mail | MIT OR Apache-2.0 | Golden screenshot of the Android composer started from a share: one file, several, and a file refused (MB3.10) |
 | `apps/mailcraft-android/app/src/test/snapshots/images/work.mailcraft.android_ComposerShareScreenshotTest_severalFiles_composer_share_several_files_phone_light_100.png` | MailCraft contributors | Drawn by Paparazzi (`cargo xtask mobile`, `recordPaparazziDebug`) from the app's own screens with invented example.org mail | MIT OR Apache-2.0 | Golden screenshot of the Android composer started from a share: one file, several, and a file refused (MB3.10) |
 
-| `assets/munkimail.png` | MunkiMail contributors | Existing MunkiMail app icon (../apps/desktop/src-tauri/icons/icon.png) | MIT |
-| `assets/munkimail.ico` | MunkiMail contributors | Existing MunkiMail app icon (../apps/desktop/src-tauri/icons/icon.ico) | MIT |
+| `assets/corre.png` | Corre contributors | Corre app icon (formerly MunkiMail's) (originally the Tauri client's icon) | MIT |
+| `assets/corre.ico` | Corre contributors | Corre app icon (formerly MunkiMail's) (originally the Tauri client's icon) | MIT |
+| `assets/corre.icns` | Corre contributors | Corre app icon for macOS, made from `assets/corre.png` with `iconutil` | MIT |

@@ -171,7 +171,7 @@ impl Core {
             Err(SignInOutcome::Cancelled) => return Err(CoreError::Cancelled),
             Err(SignInOutcome::NoBrowser) => return Err(fail(lang, words("The sign-in page couldn't be opened."))),
             Err(SignInOutcome::NeedsApproval) => {
-                return Err(fail(lang, words("Your organisation has to approve MunkiMail before you can sign in. Ask an administrator.")));
+                return Err(fail(lang, words("Your organisation has to approve Corre before you can sign in. Ask an administrator.")));
             }
             Err(SignInOutcome::Declined | SignInOutcome::OrganisationBlocks) => return Err(fail(lang, words("The sign-in was declined."))),
             Err(SignInOutcome::TimedOut) => return Err(fail(lang, words("Nothing came back from the sign-in page in time."))),

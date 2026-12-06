@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail's own notes in a message's kept headers stay in the mailbox (#505): what was
+//! Corre's own notes in a message's kept headers stay in the mailbox (#505): what was
 //! answered to a meeting and the file a message was opened from are never written into a file,
 //! an mbox, a server's copy or what is sent, and a message can't bring the second in. What tells
-//! another program a message is only its header (`X-MunkiMail-Not-Downloaded`) still goes, and the
+//! another program a message is only its header (`X-Corre-Not-Downloaded`) still goes, and the
 //! flag's own field is written from the flag.
 
 use crate::{Address, FlagStatus, Message};
@@ -16,10 +16,10 @@ fn message() -> Message {
         subject: "Notes".into(),
         flag: FlagStatus::Complete,
         headers: vec![
-            ("X-MunkiMail-Meeting-Response".into(), "accepted 1791993600 9f2c0000aaaa1111".into()),
+            ("X-Corre-Meeting-Response".into(), "accepted 1791993600 9f2c0000aaaa1111".into()),
             (OPENED_FILE_HEADER.into(), "ab".repeat(32)),
             ("x-mailcraft-anything-else".into(), "kept here".into()),
-            ("X-MunkiMail-Not-Downloaded".into(), "123456789".into()),
+            ("X-Corre-Not-Downloaded".into(), "123456789".into()),
             ("X-Other".into(), "kept".into()),
         ],
         ..Default::default()
@@ -36,8 +36,8 @@ fn mailcrafts_own_notes_are_never_written_out() {
     ] {
         let lower = out.to_ascii_lowercase();
         assert!(!lower.contains("meeting-response") && !lower.contains("opened-file") && !lower.contains("anything-else"), "{out}");
-        assert!(out.contains("X-MunkiMail-Not-Downloaded: 123456789\r\n"), "{out}");
-        assert!(out.contains("X-MunkiMail-Flag: complete\r\n") && out.contains("X-Other: kept\r\n"), "{out}");
+        assert!(out.contains("X-Corre-Not-Downloaded: 123456789\r\n"), "{out}");
+        assert!(out.contains("X-Corre-Flag: complete\r\n") && out.contains("X-Other: kept\r\n"), "{out}");
     }
 }
 
@@ -76,19 +76,41 @@ fn a_copys_marker_is_written_into_that_copy_alone() {
         assert!(!out.to_ascii_lowercase().contains("x-mailcraft-place"), "{out}");
     }
     let placed = String::from_utf8(write_placed(&m, &WriteOptions::default(), "mailcraft-place-4-5-0000000000000006")).unwrap();
-    assert!(placed.starts_with("X-MunkiMail-Place: mailcraft-place-4-5-0000000000000006\r\n"), "{placed}");
-    assert_eq!(placed.matches("X-MunkiMail-Place").count(), 1, "{placed}");
+    assert!(placed.starts_with("X-Corre-Place: mailcraft-place-4-5-0000000000000006\r\n"), "{placed}");
+    assert_eq!(placed.matches("X-Corre-Place").count(), 1, "{placed}");
     assert!(!placed.contains("0000000000000003"), "{placed}");
     assert!(carries_place(placed.as_bytes(), "mailcraft-place-4-5-0000000000000006"));
 }
 
 #[test]
 fn a_copy_is_known_by_its_own_marker_alone() {
-    let header = b"From: a@lumen.example\r\nx-mailcraft-place:  m-1 \r\nSubject: Hi\r\n\r\nX-MunkiMail-Place: m-2\r\n";
+    let header = b"From: a@lumen.example\r\nx-mailcraft-place:  m-1 \r\nSubject: Hi\r\n\r\nX-Corre-Place: m-2\r\n";
     assert!(carries_place(header, "m-1"));
     // Another marker, one in the body, or none: not this copy.
     for marker in ["m-2", "m-", "M-1", ""] {
         assert!(!carries_place(header, marker), "{marker}");
     }
     assert!(!carries_place(b"From: a@lumen.example\r\n\r\n", "m-1"));
+}
+
+/// Mail written before the rename carries the notes under `X-Corre-` or `X-MailCraft-`: they are
+/// still Corre's own, so they stay private, the flag still reads, and a copy's marker is still found.
+#[test]
+fn notes_under_earlier_names_are_still_corres_own() {
+    let mut m = message();
+    m.headers = vec![
+        ("X-MailCraft-Meeting-Response".into(), "accepted 1 2".into()),
+        ("X-MunkiMail-Pst-Item".into(), "1:2".into()),
+        ("X-MunkiMail-Not-Downloaded".into(), "9".into()),
+    ];
+    let out = String::from_utf8(write(&m, &WriteOptions::default())).unwrap();
+    let lower = out.to_ascii_lowercase();
+    assert!(!lower.contains("meeting-response") && !lower.contains("pst-item"), "{out}");
+    assert!(out.contains("X-MunkiMail-Not-Downloaded: 9\r\n"), "{out}");
+    for flag in ["X-MunkiMail-Flag", "X-MailCraft-Flag"] {
+        let back = parse(format!("From: a@example.org\r\n{flag}: complete\r\n\r\nhi").as_bytes());
+        assert_eq!(back.flag, FlagStatus::Complete, "{flag}");
+    }
+    let old = b"X-MunkiMail-Place: m-1\r\nFrom: a@example.org\r\n\r\nhi";
+    assert!(carries_place(old, "m-1"));
 }

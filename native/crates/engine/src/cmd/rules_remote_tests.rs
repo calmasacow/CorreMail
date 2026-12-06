@@ -888,7 +888,7 @@ fn a_lost_answer_doesnt_make_a_rule_twice_and_a_rule_deleted_while_made_is_delet
     let (mut s, account, _, news) = session();
     let id = news_rule(&mut s, account, news);
     // Its creation goes out (the window marks it as the job starts) and no answer comes: the
-    // connection dropped, or MunkiMail was closed. It isn't sent again until the server's rules
+    // connection dropped, or Corre was closed. It isn't sent again until the server's rules
     // have been read whole, a download that isn't whole changing nothing of that.
     let upload = rule_upload(&s.mailbox, account).unwrap();
     mark_sent(&mut s, &upload);

@@ -55,7 +55,7 @@ pub const MAX_LEVEL: u8 = 7;
 pub const OBJECT: char = '\u{fffc}';
 
 /// A font the composer offers: widely installed families, written as their names with fallbacks.
-/// No font is shipped with MunkiMail.
+/// No font is shipped with Corre.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Font {

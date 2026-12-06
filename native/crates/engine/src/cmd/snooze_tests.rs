@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Snooze (#949) on a mailbox kept on this computer: snoozing, the return at the Return time (also
-//! after MunkiMail was closed past it), the early return on a reply, the snooze called off by a
+//! after Corre was closed past it), the early return on a reply, the snooze called off by a
 //! move, Return now, the undo steps, a source folder that is gone, and hostile parameters. The
 //! servers' side is in `snooze_servers_tests`.
 

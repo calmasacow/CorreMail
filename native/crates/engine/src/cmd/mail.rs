@@ -82,7 +82,7 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("mail.openAttachment", "Open Attachment", "Attachments › Actions", open_attachment)
             .pure()
             .params(
-                r#"{"index": number, "id"?: number} — opens the file with the computer's own program for it, in the MunkiMail window only (never for an agent). Programs, scripts, shortcuts, installers and disk images are refused: save them instead. Anywhere else answers why it opened nothing"#,
+                r#"{"index": number, "id"?: number} — opens the file with the computer's own program for it, in the Corre window only (never for an agent). Programs, scripts, shortcuts, installers and disk images are refused: save them instead. Anywhere else answers why it opened nothing"#,
             )
             .selection(needs_message),
         CommandSpec::new("mail.saveAttachment", "Save Attachment", "Attachments › Actions", save_attachment)
@@ -588,12 +588,12 @@ fn get(s: &mut Session, v: &Value) -> CmdResult {
     // Its text, from where the mailbox keeps it when it isn't in memory (a text that can't be
     // read says so in its place).
     let _ = s.load_where(id, |_| false);
-    // What checking its Digital signature found (#30): MunkiMail's own check, read only. (First:
+    // What checking its Digital signature found (#30): Corre's own check, read only. (First:
     // an opaque signed message read by an older build has its content read with it then.)
     let signature = signature_for_agent(s, id);
     let part = s.digital_signature_part(id);
     let m = s.mailbox.messages.get(&id).cloned().ok_or_else(|| failed!("no message with id {id}", id))?;
-    // What may not be what it seems about it (sender warnings): worked out by MunkiMail from the
+    // What may not be what it seems about it (sender warnings): worked out by Corre from the
     // account's server's verdict, the sender and the links, never from what the message asks.
     let warnings = s.sender_warnings(&m, true);
     let mut v = message_json(s, &m);
@@ -1004,7 +1004,7 @@ fn open_attachment(s: &mut Session, v: &Value) -> CmdResult {
     let name = s.mailbox.message(id).and_then(|m| m.attachments.get(index)).map(|a| a.name.clone()).ok_or_else(|| fail("no such attachment"))?;
     Err(match crate::opening::verdict(&name) {
         crate::opening::Verdict::Blocked => fail(crate::opening::blocked_message(&name)),
-        _ => crate::CmdError::Disabled("attachments are opened in the MunkiMail window; `mail.saveAttachment` gives the file".into()),
+        _ => crate::CmdError::Disabled("attachments are opened in the Corre window; `mail.saveAttachment` gives the file".into()),
     })
 }
 

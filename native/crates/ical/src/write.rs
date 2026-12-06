@@ -14,7 +14,7 @@ use crate::rrule;
 use crate::values::{escape_text, format_date, format_local, format_utc, valid_time};
 use crate::zones::{tzid, write_zone};
 
-/// Write a `VCALENDAR` (`VERSION:2.0`, `PRODID:-//MunkiMail//MunkiMail//EN`) with CRLF line endings
+/// Write a `VCALENDAR` (`VERSION:2.0`, `PRODID:-//Corre//Corre//EN`) with CRLF line endings
 /// and lines folded at 75 octets on char boundaries.
 ///
 /// Times are written floating (no zone), just as the events have them; all-day events as dates.
@@ -45,7 +45,7 @@ pub fn write_in(events: &[&Event], tasks: &[&Task], opts: &WriteOptions, zone: O
     let mut out = String::new();
     fold(&mut out, "BEGIN:VCALENDAR");
     fold(&mut out, "VERSION:2.0");
-    fold(&mut out, "PRODID:-//MunkiMail//MunkiMail//EN");
+    fold(&mut out, "PRODID:-//Corre//Corre//EN");
     let method: String = opts.method.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').map(|c| c.to_ascii_uppercase()).collect();
     if !method.is_empty() {
         fold(&mut out, &format!("METHOD:{method}"));
@@ -396,7 +396,7 @@ mod tests {
             [
                 "BEGIN:VCALENDAR",
                 "VERSION:2.0",
-                "PRODID:-//MunkiMail//MunkiMail//EN",
+                "PRODID:-//Corre//Corre//EN",
                 "BEGIN:VEVENT",
                 "UID:planning-2026@example.org",
                 "DTSTAMP:20261011T120000Z",
@@ -511,7 +511,7 @@ mod tests {
     #[test]
     fn the_method_is_a_clean_token() {
         let with = |method: &str| write(&[], &[], &WriteOptions { method: method.into(), now: 0 });
-        assert_eq!(with("request"), "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//MunkiMail//MunkiMail//EN\r\nMETHOD:REQUEST\r\nEND:VCALENDAR\r\n");
+        assert_eq!(with("request"), "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Corre//Corre//EN\r\nMETHOD:REQUEST\r\nEND:VCALENDAR\r\n");
         assert!(with(" REPLY\r\nBEGIN:VEVENT ").contains("METHOD:REPLYBEGINVEVENT\r\n"));
         assert!(!with("").contains("METHOD"));
         assert!(!with(" \r\n:;").contains("METHOD"));

@@ -9,10 +9,9 @@ fn from(error: Error) -> std::io::Error {
     std::io::Error::new(ErrorKind::InvalidData, error)
 }
 
-const PLAIN: &str =
-    "the server offers only older encryption (CBC suites) that MunkiMail doesn't use; its administrator can turn on the AES-GCM suites";
+const PLAIN: &str = "the server offers only older encryption (CBC suites) that Corre doesn't use; its administrator can turn on the AES-GCM suites";
 
-const LIKELY: &str = "the server and MunkiMail found no encryption in common; often the server offers only older encryption (CBC suites) that MunkiMail doesn't use, and its administrator can turn on the AES-GCM suites";
+const LIKELY: &str = "the server and Corre found no encryption in common; often the server offers only older encryption (CBC suites) that Corre doesn't use, and its administrator can turn on the AES-GCM suites";
 
 #[test]
 fn no_suite_in_common_is_said_as_fact() {

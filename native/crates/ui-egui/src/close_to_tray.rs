@@ -42,9 +42,9 @@ pub(crate) fn show(ctx: &Context, app: &mut MailApp) {
     let mut cancel = false;
     let modal = egui::Modal::new(pending()).show(ctx, |ui| {
         ui.set_max_width(420.0);
-        ui.heading(tl!("MunkiMail will keep running"));
+        ui.heading(tl!("Corre will keep running"));
         ui.label(tl!(
-            "Mail and reminders will keep running. To bring the window back, click MunkiMail's system tray icon and choose Show MunkiMail. On Windows, the icon may be under the arrow for hidden icons beside the clock. On macOS, use the menu-bar icon or click MunkiMail in the Dock. Choose Quit MunkiMail from the icon's menu to exit."
+            "Mail and reminders will keep running. To bring the window back, click Corre's system tray icon and choose Show Corre. On Windows, the icon may be under the arrow for hidden icons beside the clock. On macOS, use the menu-bar icon or click Corre in the Dock. Choose Quit Corre from the icon's menu to exit."
         ));
         ui.add_space(8.0);
         ui.horizontal(|ui| {

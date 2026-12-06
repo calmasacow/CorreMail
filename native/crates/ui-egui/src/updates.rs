@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Telling the owner when a new version of MunkiMail is out (File › About, the
+//! Telling the owner when a new version of Corre is out (File › About, the
 //! status bar), and, for a copy that updates itself, downloading it and having the host install
 //! it. Any other copy's owner is told, with a link to the release's page.
 //!
@@ -28,7 +28,7 @@
 //!   update**" (`ui.restartToUpdate`, the owner's click alone). Pressed, the window closes as it
 //!   does at quit and the host installs the new version and starts it ([`MailApp::update_on_exit`]);
 //!   not pressed, the host installs it when the owner quits. It never restarts by itself. The
-//!   first time, a line above the status bar says that MunkiMail now installs its updates itself.
+//!   first time, a line above the status bar says that Corre now installs its updates itself.
 //! - The host says at the start what came of the last update ([`UpdateStart`]): one that wasn't
 //!   installed after all is said once; a newly installed version that didn't start twice running
 //!   offers to go back to the one it replaced (`ui.goBackVersion`), and the version gone back from
@@ -67,13 +67,13 @@ pub const GO_BACK: &str = "ui.goBackVersion";
 /// The refusal of either by an agent or a script.
 pub const OWNERS_CLICK: &str = "Restart to update is the owner's click.";
 /// Said once, the first time a new version is ready to install.
-pub const INSTALLS_ITSELF: &str = "MunkiMail now installs its updates itself. Turn this off in File › About.";
+pub const INSTALLS_ITSELF: &str = "Corre now installs its updates itself. Turn this off in File › About.";
 
 /// What the host found at this start about the last update it installed (versions as text,
 /// `0.5.1`; the host's own record, made safe here).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct UpdateStart {
-    /// This version was to be installed when MunkiMail last closed, and wasn't: the system's
+    /// This version was to be installed when Corre last closed, and wasn't: the system's
     /// question (Windows' administrator prompt) was answered no, or installing failed. The old
     /// version is still here.
     pub not_installed: Option<String>,
@@ -93,7 +93,7 @@ pub enum OnExit {
     GoBack { to: String },
 }
 
-/// Whether MunkiMail looks for new versions by itself.
+/// Whether Corre looks for new versions by itself.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum UpdateCheck {
@@ -182,8 +182,7 @@ fn page_of(version: &Version) -> String {
 
 /// What is said of a newer release, in the status bar and in About.
 fn notice(release: &Release) -> String {
-    let text =
-        if release.security { tl!("MunkiMail {version} is available and fixes a security problem") } else { tl!("MunkiMail {version} is available") };
+    let text = if release.security { tl!("Corre {version} is available and fixes a security problem") } else { tl!("Corre {version} is available") };
     crate::i18n::fmt(text, &[("version", &release.version.to_string())])
 }
 
@@ -229,11 +228,11 @@ impl MailApp {
         if !std::mem::replace(&mut self.updates.start_said, true) {
             let start = &self.services.update_start;
             let said = if let Some(version) = start.not_installed.as_deref().and_then(version_of) {
-                Some(crate::i18n::fmt(tl!("MunkiMail {version} wasn't installed: this version is still the one here."), &[("version", &version)]))
+                Some(crate::i18n::fmt(tl!("Corre {version} wasn't installed: this version is still the one here."), &[("version", &version)]))
             } else {
                 start.not_gone_back.as_deref().and_then(version_of).map(|version| {
                     crate::i18n::fmt(
-                        tl!("Going back to MunkiMail {version} didn't happen: this version is still the one here."),
+                        tl!("Going back to Corre {version} didn't happen: this version is still the one here."),
                         &[("version", &version)],
                     )
                 })
@@ -377,10 +376,10 @@ impl MailApp {
         // the notice and nothing more.
         match answer {
             Ok(_) => {
-                log::info!("MunkiMail {version} is downloaded and checked by its release signature");
+                log::info!("Corre {version} is downloaded and checked by its release signature");
                 self.updates.downloaded = Some(version);
             }
-            Err(why) => log::info!("MunkiMail {version} wasn't downloaded: {why}"),
+            Err(why) => log::info!("Corre {version} wasn't downloaded: {why}"),
         }
     }
 
@@ -414,7 +413,7 @@ impl MailApp {
                 } else {
                     self.updates.newer = None;
                     if pressed {
-                        let said = crate::i18n::fmt(tl!("MunkiMail is up to date ({version})."), &[("version", env!("CARGO_PKG_VERSION"))]);
+                        let said = crate::i18n::fmt(tl!("Corre is up to date ({version})."), &[("version", env!("CARGO_PKG_VERSION"))]);
                         self.status(said.clone());
                         self.updates.said = Some(said);
                     }
@@ -422,7 +421,7 @@ impl MailApp {
             }
             Err(why) => {
                 // (The host's words name no address.)
-                log::info!("couldn't find out whether a new version of MunkiMail is out: {why}");
+                log::info!("couldn't find out whether a new version of Corre is out: {why}");
                 self.updates.retry_at = now.saturating_add(AFTER_A_FAILURE);
                 if pressed {
                     let said = crate::i18n::fmt(tl!("Couldn't find out whether a new version is out: {why}."), &[("why", &why)]);
@@ -465,7 +464,7 @@ impl MailApp {
             return Err(tl!(TURNED_OFF).to_string());
         }
         if self.services.update_download.is_none() {
-            return Err(tl!("This copy of MunkiMail doesn't update itself.").to_string());
+            return Err(tl!("This copy of Corre doesn't update itself.").to_string());
         }
         let on = match p.get("value") {
             None | Some(Value::Null) => !self.ui.update_install,
@@ -518,11 +517,11 @@ fn update_state(app: &MailApp) -> Value {
 }
 
 /// What is put across the window above the status bar, one at a time: the offer to go back to
-/// the version before, the line that says MunkiMail now installs its updates itself, or the
+/// the version before, the line that says Corre now installs its updates itself, or the
 /// question about checking for new versions.
 pub(crate) fn question(app: &mut MailApp, ui: &mut Ui) {
     if let Some((this, kept)) = app.go_back_offer() {
-        let said = crate::i18n::fmt(tl!("MunkiMail {version} didn't start."), &[("version", &this)]);
+        let said = crate::i18n::fmt(tl!("Corre {version} didn't start."), &[("version", &this)]);
         let back = crate::i18n::fmt(tl!("Go back to version {version}"), &[("version", &kept)]);
         bar(app, ui, "update_go_back", &said, &[("goBack", &back, true), ("keepVersion", tl!("Keep this version"), false)], |app, which| {
             let _ = if which == "goBack" { app.run(GO_BACK, json!({})) } else { app.run("ui.dismissUpdateNotice", json!({"notice": "didntStart"})) };
@@ -533,7 +532,7 @@ pub(crate) fn question(app: &mut MailApp, ui: &mut Ui) {
         });
     } else if app.updates.asking {
         let said = tl!(
-            "Check daily for new versions of MunkiMail, and download and install them when you quit? Only GitHub is asked; nothing about you or your mail is sent."
+            "Check daily for new versions of Corre, and download and install them when you quit? Only GitHub is asked; nothing about you or your mail is sent."
         );
         bar(app, ui, "update_question", said, &[("updateYes", tl!("Yes"), true), ("updateNo", tl!("No"), false)], |app, which| {
             let _ = app.run("ui.updateCheck", json!({"value": which == "updateYes"}));
@@ -616,7 +615,7 @@ pub(crate) fn status_item(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     let size = crate::chrome::STATUS_TEXT;
     let link = ui.link(egui::RichText::new(tl!("Restart to update")).size(size).strong().color(t.accent_text));
     app.hit.add("restartToUpdate", 0, link.rect);
-    let link = link.on_hover_text(tl!("Close MunkiMail, install the new version and start it again. Otherwise it is installed when you quit."));
+    let link = link.on_hover_text(tl!("Close Corre, install the new version and start it again. Otherwise it is installed when you quit."));
     let said = ui.label(egui::RichText::new(ready_text(app, &version)).size(size).color(t.text_dim));
     app.hit.add("updateReady", 0, said.rect);
     ui.add_space(10.0);
@@ -650,7 +649,7 @@ pub(crate) fn about(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
                     let _ = app.run(RESTART, json!({}));
                 }
             });
-            ui.label(egui::RichText::new(tl!("Not now: it is installed when you quit MunkiMail.")).color(t.text_dim));
+            ui.label(egui::RichText::new(tl!("Not now: it is installed when you quit Corre.")).color(t.text_dim));
         }
     }
     if let Some(said) = app.updates.start_notice.clone() {
@@ -699,7 +698,7 @@ pub(crate) fn about(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
         "needsCheck" => (tl!("Needs Check for new versions."), t.text_dim),
         _ => (
             tl!(
-                "A new version is downloaded in the background, kept only when MunkiMail's own release signature says it is ours, and installed when you restart to update or quit."
+                "A new version is downloaded in the background, kept only when Corre's own release signature says it is ours, and installed when you restart to update or quit."
             ),
             t.text_dim,
         ),
@@ -839,7 +838,7 @@ mod tests {
         frame(&mut app);
         frame(&mut app);
         assert_eq!(host.asked.load(Ordering::Relaxed), 1);
-        assert_eq!(said(&app), Some(format!("MunkiMail {} is available", newer())));
+        assert_eq!(said(&app), Some(format!("Corre {} is available", newer())));
         assert_eq!(app.ui.update_told, newer());
         assert_eq!(app.ui.update_checked, NOW);
         assert_eq!(app.newer_release().unwrap().page, format!("https://github.com/UCS-Care-Group/mailcraft/releases/tag/v{}", newer()));
@@ -868,7 +867,7 @@ mod tests {
         app.ui.update_checked = 0;
         frame(&mut app);
         frame(&mut app);
-        assert_eq!(said(&app), Some(format!("MunkiMail {next} is available and fixes a security problem")));
+        assert_eq!(said(&app), Some(format!("Corre {next} is available and fixes a security problem")));
     }
 
     #[test]
@@ -885,7 +884,7 @@ mod tests {
         // Pressed: said.
         assert_eq!(app.run(CHECK, json!({})).unwrap()["pending"], "updateCheck");
         frame(&mut app);
-        assert_eq!(said(&app), Some(format!("MunkiMail is up to date ({here}).")));
+        assert_eq!(said(&app), Some(format!("Corre is up to date ({here}).")));
 
         // Failures: by itself, a line in the log and another try in an hour; pressed, said.
         *host.answer.lock().unwrap() = Err("GitHub couldn't be reached".into());
@@ -904,7 +903,7 @@ mod tests {
         *host.answer.lock().unwrap() = Ok(release("0.0.1", false));
         app.run(CHECK, json!({})).unwrap();
         frame(&mut app);
-        assert_eq!(said(&app), Some(format!("MunkiMail is up to date ({here}).")));
+        assert_eq!(said(&app), Some(format!("Corre is up to date ({here}).")));
         // What was told in an earlier run doesn't outlast an answer that has nothing newer.
         app.ui.update_told = newer();
         assert!(app.newer_release().is_none());
@@ -925,7 +924,7 @@ mod tests {
         app.run(CHECK, json!({})).unwrap();
         frame(&mut app);
         assert_eq!(host.asked.load(Ordering::Relaxed), 1);
-        assert_eq!(said(&app), Some(format!("MunkiMail {} is available", newer())));
+        assert_eq!(said(&app), Some(format!("Corre {} is available", newer())));
     }
 
     #[test]
@@ -1006,7 +1005,7 @@ mod tests {
         assert_eq!(*asked.lock().unwrap(), [newer()]);
         assert_eq!(app.updates.downloaded.as_ref().map(ToString::to_string), Some(newer()));
         // The owner is told the notice, as before.
-        assert_eq!(said(&app), Some(format!("MunkiMail {} is available", newer())));
+        assert_eq!(said(&app), Some(format!("Corre {} is available", newer())));
         // Not twice in a run.
         app.run(CHECK, json!({})).unwrap();
         frame(&mut app);
@@ -1277,13 +1276,13 @@ mod tests {
     #[test]
     fn an_update_that_wasnt_installed_is_said_at_the_next_start() {
         let mut app = ready_app(false, UpdateStart { not_installed: Some("9.0.0".into()), ..Default::default() });
-        let text = "MunkiMail 9.0.0 wasn't installed: this version is still the one here.";
+        let text = "Corre 9.0.0 wasn't installed: this version is still the one here.";
         assert_eq!(app.updates.start_notice.as_deref(), Some(text));
         app.status_msg = None;
         frame(&mut app);
         assert!(said(&app).is_none(), "once");
         let gone = ready_app(false, UpdateStart { not_gone_back: Some("0.1.0".into()), ..Default::default() });
-        assert!(gone.updates.start_notice.as_deref().is_some_and(|s| s.starts_with("Going back to MunkiMail 0.1.0 didn't happen")));
+        assert!(gone.updates.start_notice.as_deref().is_some_and(|s| s.starts_with("Going back to Corre 0.1.0 didn't happen")));
     }
 
     #[test]

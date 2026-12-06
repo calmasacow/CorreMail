@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! One MunkiMail per mailbox.
+//! One Corre per mailbox.
 //!
 //! Two windows on one mailbox file would each save over the other's work. So the first to start
 //! takes a lock beside the mailbox and listens on a loopback port; one started later (a second
@@ -16,8 +16,8 @@
 //! The hand-over is a trust boundary (`docs/threat-model.md`): only `127.0.0.1`, one line of
 //! JSON of at most [`MAX_LINE`] bytes that must carry the key (compared in constant time), at most
 //! [`MAX_ARGS`] things of at most [`MAX_ARG`] bytes each, and each of them checked as anything
-//! from outside is ([`checked`]): a `mailto:` link, or a file of a kind MunkiMail opens (a
-//! message, a calendar or contact file, a folder of mail, a MunkiMail mailbox) named by its whole
+//! from outside is ([`checked`]): a `mailto:` link, or a file of a kind Corre opens (a
+//! message, a calendar or contact file, a folder of mail, a Corre mailbox) named by its whole
 //! path, that is there, is a file and can be read. Everything else is dropped and counted.
 //!
 //! Which runs take part: one started on a mailbox file takes part, `--control` or not (a second
@@ -29,7 +29,7 @@
 //!
 //! Another mailbox in the same window (#517): a `.mailcraft` file the window opens later (File ›
 //! Open, a recent one, a drop, one handed over here) or saves to has its lock taken first
-//! ([`Claimer::claim`]); when another MunkiMail has it, the window refuses and its own mailbox
+//! ([`Claimer::claim`]); when another Corre has it, the window refuses and its own mailbox
 //! stays open and locked. Once the window has the other file open ([`Guard::follow`], once a
 //! frame), that file is the one later starts are told of (its `.instance`, with the same port and
 //! key), and then the lock of the one before is let go of, so a start on that one opens it. After
@@ -68,9 +68,9 @@ const REACH: Duration = Duration::from_secs(8);
 pub enum Start {
     /// Nobody else has this mailbox open: carry on, and keep the guard for as long as it is open.
     First(Guard),
-    /// Another MunkiMail has it open and took what this one was started with: exit.
+    /// Another Corre has it open and took what this one was started with: exit.
     Handed,
-    /// Another MunkiMail has it open and could not be reached: say so and exit.
+    /// Another Corre has it open and could not be reached: say so and exit.
     Unreachable(String),
 }
 
@@ -109,7 +109,7 @@ pub struct Claimer(Arc<Mutex<Held>>);
 
 impl Claimer {
     /// Take the lock of the mailbox file at `path` as well as what is held: `false` when another
-    /// MunkiMail has it. A file whose lock can't be had for want of locks is guarded as at the
+    /// Corre has it. A file whose lock can't be had for want of locks is guarded as at the
     /// start: not at all.
     pub fn claim(&self, path: &Path) -> bool {
         let path = whole_path(path);
@@ -127,7 +127,7 @@ impl Claimer {
     }
 }
 
-/// Another MunkiMail holds the lock.
+/// Another Corre holds the lock.
 struct Taken;
 
 /// `path` whole, as two spellings of one file are compared.
@@ -210,7 +210,7 @@ impl Guard {
             // Not asked for first: taken now if it can be (the window has it open already).
             None => {
                 let file = lock(&path).unwrap_or_else(|Taken| {
-                    log::warn!("another MunkiMail holds the lock of the mailbox this window now has open");
+                    log::warn!("another Corre holds the lock of the mailbox this window now has open");
                     None
                 });
                 (path, file)
@@ -224,7 +224,7 @@ impl Guard {
                 match write_key_file(&info, told) {
                     Ok(()) => Some(info),
                     Err(e) => {
-                        log::error!("a second MunkiMail won't be able to reach this one: {e}");
+                        log::error!("a second Corre won't be able to reach this one: {e}");
                         None
                     }
                 }
@@ -253,7 +253,7 @@ pub(crate) fn beside(mailbox: &Path, what: &str) -> PathBuf {
     mailbox.with_file_name(name)
 }
 
-/// Take the mailbox, or hand `args` (files, `mailto:` links) to the MunkiMail that has it.
+/// Take the mailbox, or hand `args` (files, `mailto:` links) to the Corre that has it.
 pub fn start(mailbox: &Path, args: &[String]) -> Start {
     start_within(mailbox, args, REACH)
 }
@@ -302,7 +302,7 @@ fn first(mailbox: &Path, lock: File, info_path: PathBuf) -> Guard {
     let (listener, port, key) = match listening.and_then(|(l, port)| random_key().map(|key| (l, port, key))) {
         Ok(ready) => ready,
         Err(e) => {
-            log::error!("a second MunkiMail won't be able to reach this one: {e}");
+            log::error!("a second Corre won't be able to reach this one: {e}");
             return guard;
         }
     };
@@ -310,7 +310,7 @@ fn first(mailbox: &Path, lock: File, info_path: PathBuf) -> Guard {
     // (Told again beside another mailbox the window opens later.)
     guard.held().told = Some(told.clone());
     if let Err(e) = write_key_file(&info_path, &told) {
-        log::error!("a second MunkiMail won't be able to reach this one: {e}");
+        log::error!("a second Corre won't be able to reach this one: {e}");
         return guard;
     }
     guard.held().info = Some(info_path);
@@ -346,7 +346,7 @@ fn serve(mut stream: TcpStream, tx: &Sender<Handed>, wake: &Mutex<Option<egui::C
     let handed = sorted(request.get("open"));
     if handed.refused > 0 {
         // (What was refused is not written down: a link can name people.)
-        log::warn!("a later start handed over {} things that aren't links or files MunkiMail opens", handed.refused);
+        log::warn!("a later start handed over {} things that aren't links or files Corre opens", handed.refused);
     }
     if tx.send(handed).is_err() {
         let _ = writeln!(stream, "{}", json!({"ok": false}));
@@ -389,9 +389,9 @@ fn is_message_file(what: &str) -> bool {
 }
 
 /// One thing a later start handed over, as the window is to open it, or `None` when it isn't
-/// something MunkiMail opens from outside: a `mailto:` link (the compose command reads it as RFC
+/// something Corre opens from outside: a `mailto:` link (the compose command reads it as RFC
 /// 6068 says, and takes nothing but the recipients, the subject and the body from it), or the
-/// whole path of a file of a kind MunkiMail opens (`file://` as desktops write one is read as
+/// whole path of a file of a kind Corre opens (`file://` as desktops write one is read as
 /// its path) that is there, is a file (not a folder, a device or a pipe) and can be read.
 /// Nothing with a control character in it passes, nor anything over [`MAX_ARG`] bytes.
 pub(crate) fn checked(arg: &str) -> Option<String> {

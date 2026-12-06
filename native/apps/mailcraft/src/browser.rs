@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Opening a page in the system's browser, with the browser brought in front of the window.
 //!
-//! Every page MunkiMail opens comes through here: Microsoft's sign-in, consent and approval
+//! Every page Corre opens comes through here: Microsoft's sign-in, consent and approval
 //! pages ([`open_page`]) and every link the window follows (egui's `OpenUrl` output, which
 //! [`take_links`] takes out of a frame before eframe would open it behind our back).
 //!
