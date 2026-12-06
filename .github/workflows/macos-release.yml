@@ -57,7 +57,9 @@ jobs:
           key_id=$(printf '%s' "$KEY_ID" | tr -d '[:space:]')
           ok=1
           if ! printf '%s' "$issuer" | grep -Eqi '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; then
-            echo "::error::APPLE_API_ISSUER must be the Issuer ID UUID from App Store Connect > Users and Access > Integrations (got ${#issuer} chars; a UUID is 36)"
+            # Shape only: hex digit -> x, ASCII dash -> -, anything else -> ?
+            shape=$(printf '%s' "$issuer" | LC_ALL=C sed 's/[0-9A-Fa-f]/x/g; s/[^x-]/?/g')
+            echo "::error::APPLE_API_ISSUER must be the Issuer ID UUID from App Store Connect > Users and Access > Integrations. Shape: $shape (want xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)"
             ok=0
           fi
           if ! printf '%s' "$key_id" | grep -Eq '^[A-Z0-9]{10}$'; then
