@@ -10,7 +10,7 @@ let pim = corre_pim::Store::new(backend.store.conn())?;
 
 `Store<'a>` borrows the application's **already-keyed** `rusqlite::Connection`. All PIM tables, indexes, email identities and conflict bodies live in that same SQLite/SQLCipher database. It never issues `PRAGMA key`, opens another database, or changes journal or busy-handler settings. Initialization enables foreign keys and creates namespaced `pim_*` tables. Parent retains connection locking and encryption ownership. Call commands outside an existing transaction: mutating multi-table operations create their own transactions. Exception: `save_raw_in_transaction` requires an active caller-owned transaction. Initialize PIM before starting that transaction. Roll back the entire caller transaction on any failure.
 
-Use rusqlite **0.37.0**, matching corre-store. No new root workspace dependency entries are required. Root registration already supplied by parent. This crate inherits workspace anyhow/serde; dependencies otherwise remain crate-local: reqwest 0.12 (blocking, rustls), quick-xml 0.38, ical 0.11, chrono 0.4, chrono-tz 0.10, uuid 1. Dev dependency: tempfile 3.24. No independent SQLite bundling/encryption feature; parent selects SQLite/SQLCipher build features.
+Use the same rusqlite version as corre-store. No independent SQLite bundling/encryption feature; the app selects SQLite/SQLCipher build features.
 
 ## Public types
 

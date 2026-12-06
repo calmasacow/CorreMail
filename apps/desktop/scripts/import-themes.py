@@ -1,6 +1,6 @@
 """Snapshot installed Omarchy palettes; Python 3.11+, no build-time OS dependency.
 
-Uses the same named-role / terminal-color mapping as WaveSink. Reads colors only;
+Uses a named-role / terminal-color mapping. Reads colors only;
 never executes theme code or copies backgrounds, fonts, or terminal configuration.
 """
 import argparse
