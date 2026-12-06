@@ -30,7 +30,8 @@ fn main() {
     // Prefer hybrid TLS 1.3 KEX (X25519MLKEM768) via aws-lc-rs for IMAP/SMTP/HTTPS.
     corre_net::tls::install_default_crypto_provider();
     #[cfg(target_os = "linux")]
-    {
+    // SAFETY: first thing in main, before any other thread exists.
+    unsafe {
         // Match WaveSink: avoid WebKitGTK's DMA-BUF protocol crash on Wayland.
         if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
             std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
