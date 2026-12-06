@@ -2,7 +2,7 @@
 
 Optional suggestion-only AI for Corre. No sending, routing, storage, or automatic actions.
 
-Parent integration: add `crates/corre-ai` to root workspace members. App dependency should be optional, behind an opt-in Cargo feature. Runtime defaults remain disabled, without consent.
+Runtime defaults remain disabled without consent.
 
 ```rust,no_run
 use corre_ai::{AiClient, Config, Provider};
@@ -30,4 +30,4 @@ All methods require enablement plus consent, including search translation. `set_
 
 Classifier sends sender, subject, and first 200 Unicode characters of preview only. Query results reject unknown fields, invalid destinations/types, malformed sender addresses, empty searches, excessive terms, unreasonable timestamps, and inverted date ranges. Results remain untrusted suggestions; render text escaped. Activity records include only Unix time, provider enum, action enum, success. Drain periodically to bound memory; persistence is caller-owned.
 
-Tests: `cargo test -p corre-ai` after workspace registration. HTTP tests use loopback mocks; no real credentials or provider calls.
+Tests: `cargo test -p corre-ai`. HTTP tests use loopback mocks; no real credentials or provider calls.

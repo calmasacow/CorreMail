@@ -865,7 +865,6 @@ dependencies = [
  "anyhow",
  "corre-core",
  "rusqlite",
- "serde",
  "serde_json",
  "tempfile",
 ]

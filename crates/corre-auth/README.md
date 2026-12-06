@@ -72,7 +72,5 @@ if tokens.refresh_if_needed(&config).await? {
 # }
 ```
 
-Parent integration: add `crates/corre-auth` to workspace members and add a path
-dependency where needed. This crate intentionally does not edit the root manifest.
 Tests use loopback sockets and a mock HTTP token server, never external providers
 or the real keychain. Native keyring integration requires testing on each OS.

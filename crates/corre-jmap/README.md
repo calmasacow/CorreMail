@@ -1,6 +1,6 @@
 # corre-jmap
 
-No UI, settings configuration, secret persistence, or workspace registration.
+No UI, settings configuration, or secret persistence.
 Parent supplies a Tokio runtime and serializes sync per Store account.
 
 ```rust,ignore
@@ -73,7 +73,7 @@ messages; parent owns snapshot retention/compaction. SMTP remains parent-owned.
 Provider binding includes API URL and remote account ID; switching either needs
 a separate local account. Mapping tombstones retain stable UIDs.
 
-Validation: `cargo test -p corre-jmap` after parent registers the workspace member.
+Validation: `cargo test -p corre-jmap`.
 Mock HTTP tests assert auth, discovery path, JMAP request bodies, incremental
 cursor replay, stable IDs/no duplicates, pending edits/deletions, MIME fallback,
 original download caching, keyword patching, redirect/cross-origin rejection,

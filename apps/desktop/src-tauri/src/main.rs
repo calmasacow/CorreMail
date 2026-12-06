@@ -32,7 +32,7 @@ fn main() {
     #[cfg(target_os = "linux")]
     // SAFETY: first thing in main, before any other thread exists.
     unsafe {
-        // Match WaveSink: avoid WebKitGTK's DMA-BUF protocol crash on Wayland.
+        // Avoid WebKitGTK's DMA-BUF protocol crash on Wayland.
         if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
             std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
         }

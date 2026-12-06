@@ -40,7 +40,8 @@ requests. This is an implementation in progress, not a production security certi
 
 ## Setup
 
-Install stable Rust, Node.js 22/npm, and the native Tauri prerequisites:
+Install Rust via rustup (the pinned toolchain in `rust-toolchain.toml` installs
+automatically), Node.js 22/npm, and the native Tauri prerequisites:
 
 | OS | Build prerequisites | Credential storage |
 |---|---|---|
@@ -139,7 +140,7 @@ desktop sync path.
 
 ## Themes and native Wayland
 
-Theme behavior matches WaveSink: **Follow Omarchy** on Omarchy installations,
+Theme behavior: **Follow Omarchy** on Omarchy installations,
 **Original** elsewhere, plus portable snapshots of this machine's **22 stock and
 15 custom themes**. Explicit choices persist immediately per device. The swatch
 picker appears under Settings → Look & feel → Appearance. Existing light-mode
@@ -150,7 +151,7 @@ Normal builds include every palette; non-Omarchy Linux, Windows and macOS need n
 Omarchy installation. [Theme inventory, source mapping and regeneration](apps/desktop/src/themes/README.md).
 
 On Linux with `WAYLAND_DISPLAY`, GTK uses Wayland directly. Startup applies the
-same WebKit DMA-BUF renderer workaround as WaveSink, preserving an explicit
+a WebKit DMA-BUF renderer workaround, preserving an explicit
 `WEBKIT_DISABLE_DMABUF_RENDERER` override. This avoids the observed compositor
 protocol crash without switching to X11/XWayland. Native operation was verified
 on this Hyprland session with `xwayland: false`.
@@ -173,14 +174,9 @@ a real keychain, or encrypted production database recovery. The separate SQLCiph
 test checks ciphertext and wrong-key rejection. OAuth/DAV/JMAP/AI unit tests use
 local mocks; they do not certify external-provider interoperability.
 
-Local Linux verification (2026-11-03): 88 workspace tests passed; the 11 additional
-mail-server integration tests passed against disposable GreenMail; eleven browser
-demo scenarios passed, including all 37 presets and live-theme IPC simulation. Rustfmt and strict Clippy passed. The 100,000-message
-release search benchmark measured worst p95 25 ms on this machine. Native and
-packaged AppImage self-checks passed; these cover backend operations without
-opening a native window. Native Wayland launch was additionally verified on Hyprland.
-Real provider sign-in, broader native window interactions,
-macOS/Windows builds and clean-machine installation remain unverified locally.
+CI runs these checks plus the browser smoke tests on Linux, macOS and Windows.
+Real provider sign-in, broader native window interactions and clean-machine
+installation remain unverified.
 
 Frontend checks:
 
