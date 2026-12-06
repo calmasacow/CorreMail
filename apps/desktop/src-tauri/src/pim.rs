@@ -1,8 +1,8 @@
-use crate::backend::{Backend, field};
-use anyhow::{Context, Result, bail, ensure};
-use corre_pim::{Collection, Contact, Event, EventTime, Kind, Record, Store};
+use crate::backend::{field, Backend};
+use anyhow::{bail, ensure, Context, Result};
+use munki_pim::{Collection, Contact, Event, EventTime, Kind, Record, Store};
 use rusqlite::OptionalExtension;
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 
 pub fn initialize(backend: &Backend) -> Result<()> {
     let store = Store::new(backend.store.conn())?;
@@ -25,7 +25,7 @@ fn collection(store: &Store<'_>, kind: Kind) -> Result<Collection> {
 }
 fn uid(backend: &Backend) -> Result<String> {
     Ok(backend.store.conn().query_row(
-        "SELECT lower(hex(randomblob(16))) || '@corre.local'",
+        "SELECT lower(hex(randomblob(16))) || '@munkimail.local'",
         [],
         |r| r.get(0),
     )?)
@@ -110,9 +110,7 @@ pub fn dispatch(backend: &mut Backend, action: &str, p: Value) -> Result<Value> 
                             return Ok(prior);
                         }
                     }
-                    bail!(
-                        "All-day edits require start_date/end_date YYYY-MM-DD; end date is exclusive"
-                    )
+                    bail!("All-day edits require start_date/end_date YYYY-MM-DD; end date is exclusive")
                 } else {
                     Ok(EventTime::Utc(value))
                 }
@@ -234,8 +232,8 @@ pub fn dispatch(backend: &mut Backend, action: &str, p: Value) -> Result<Value> 
             for account in accounts {
                 messages.extend(backend.store.search(
                     account,
-                    &corre_core::Query {
-                        from: Some(corre_core::Address::new(&email)),
+                    &munki_core::Query {
+                        from: Some(munki_core::Address::new(&email)),
                         ..Default::default()
                     },
                     100,
@@ -280,8 +278,8 @@ pub fn dispatch(backend: &mut Backend, action: &str, p: Value) -> Result<Value> 
         }
         "dav_resolve" => {
             let resolution = match p["resolution"].as_str() {
-                Some("local") => corre_pim::Resolution::KeepLocal,
-                Some("remote") => corre_pim::Resolution::AcceptRemote,
+                Some("local") => munki_pim::Resolution::KeepLocal,
+                Some("remote") => munki_pim::Resolution::AcceptRemote,
                 _ => bail!("Choose local or remote"),
             };
             store.resolve(
@@ -308,7 +306,7 @@ pub fn seed(backend: &Backend) -> Result<()> {
         None,
         None,
         &Event {
-            uid: "demo-review@corre.demo".into(),
+            uid: "demo-review@munkimail.demo".into(),
             summary: "Design review".into(),
             description: "A little room for good ideas.".into(),
             location: "Studio".into(),
@@ -324,7 +322,7 @@ pub fn seed(backend: &Backend) -> Result<()> {
         None,
         None,
         &Contact {
-            uid: "demo-maya@corre.demo".into(),
+            uid: "demo-maya@munkimail.demo".into(),
             name: "Maya Chen".into(),
             emails: vec!["maya@studio.example".into()],
             phones: vec!["+1 415 555 0128".into()],
@@ -367,7 +365,7 @@ pub(crate) fn invitation(message: &mail_parser::Message<'_>) -> Result<String> {
                 .any(|line| line.trim_end().eq_ignore_ascii_case("METHOD:REQUEST")),
             "Calendar is not METHOD:REQUEST"
         );
-        corre_pim::parse_event(&raw)?;
+        munki_pim::parse_event(&raw)?;
         candidates.push(raw);
     }
     ensure!(
@@ -386,14 +384,14 @@ fn respond(backend: &Backend, p: &Value) -> Result<Value> {
         [account],
         |r| r.get(0),
     )?;
-    let attendee = corre_pim::normalize_email(&email)?;
+    let attendee = munki_pim::normalize_email(&email)?;
     ensure!(
-        corre_pim::normalize_email(&config.email)? == attendee,
+        munki_pim::normalize_email(&config.email)? == attendee,
         "Account identity mismatch"
     );
     if let Some(requested) = p["attendee"].as_str() {
         ensure!(
-            corre_pim::normalize_email(requested)? == attendee,
+            munki_pim::normalize_email(requested)? == attendee,
             "Attendee must match selected account"
         );
     }
@@ -409,17 +407,17 @@ fn respond(backend: &Backend, p: &Value) -> Result<Value> {
         .parse(&raw)
         .context("Invalid cached MIME")?;
     let invite = invitation(&parsed)?;
-    let event = corre_pim::parse_event(&invite)?;
-    let reply = corre_pim::rsvp(&invite, &attendee, status)?;
+    let event = munki_pim::parse_event(&invite)?;
+    let reply = munki_pim::rsvp(&invite, &attendee, status)?;
     let organizer =
-        corre_pim::normalize_email(event.organizer.as_deref().context("Organizer required")?)?;
-    let draft = corre_core::compose::Draft {
+        munki_pim::normalize_email(event.organizer.as_deref().context("Organizer required")?)?;
+    let draft = munki_core::compose::Draft {
         from: attendee,
         to: vec![organizer],
         subject: format!("{}: {}", status.to_ascii_uppercase(), event.summary),
         text: format!("{}: {}", status.to_ascii_uppercase(), event.summary),
         in_reply_to: Some(message.message_id.trim_matches(['<', '>']).to_owned()),
-        attachments: vec![corre_core::compose::Attachment {
+        attachments: vec![munki_core::compose::Attachment {
             filename: "reply.ics".into(),
             content_type: "text/calendar; method=REPLY; charset=utf-8".into(),
             bytes: reply.as_bytes().to_vec(),
@@ -433,7 +431,7 @@ fn respond(backend: &Backend, p: &Value) -> Result<Value> {
     if let Some(draft_id) = duplicate {
         return Ok(json!({"queued":true,"draft_id":draft_id,"duplicate":true}));
     }
-    let (message_id, wire) = corre_net::compose::build(&draft)?;
+    let (message_id, wire) = munki_net::compose::build(&draft)?;
     let store = Store::new(backend.store.conn())?;
     let calendar = collection(&store, Kind::Calendar)?;
     let old = store
@@ -450,7 +448,7 @@ fn respond(backend: &Backend, p: &Value) -> Result<Value> {
         None
     };
     // Keep all attendees and alarms in the local event; only the reply narrows them.
-    let local = corre_pim::rsvp_local(&invite, &draft.from, status)?;
+    let local = munki_pim::rsvp_local(&invite, &draft.from, status)?;
     let tx = backend.store.conn().unchecked_transaction()?;
     let record = store.save_raw_in_transaction(
         &calendar.id,
@@ -464,7 +462,7 @@ fn respond(backend: &Backend, p: &Value) -> Result<Value> {
         "INSERT INTO outbox(account,kind,created_at) VALUES(?1,?2,unixepoch())",
         rusqlite::params![
             account,
-            serde_json::to_string(&corre_core::OpKind::Submit { draft_id })?
+            serde_json::to_string(&munki_core::OpKind::Submit { draft_id })?
         ],
     )?;
     tx.commit()?;
@@ -472,7 +470,7 @@ fn respond(backend: &Backend, p: &Value) -> Result<Value> {
 }
 
 pub(crate) fn invite_revision(backend: &Backend, raw: &str) -> Result<Option<i64>> {
-    let event = corre_pim::parse_event(raw)?;
+    let event = munki_pim::parse_event(raw)?;
     let store = Store::new(backend.store.conn())?;
     let calendar = collection(&store, Kind::Calendar)?;
     Ok(store
@@ -488,7 +486,7 @@ mod tests {
     #[test]
     fn invitation_response_is_atomic_and_stale_retries_do_not_send() -> Result<()> {
         let mut backend = Backend {
-            store: corre_store::Store::open_in_memory()?,
+            store: munki_store::Store::open_in_memory()?,
             path: Default::default(),
             key: None,
             demo: false,
@@ -505,23 +503,21 @@ mod tests {
             "INSERT INTO account_connections VALUES(?1,?2)",
             rusqlite::params![account, config.to_string()],
         )?;
-        let calendar = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Test//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:invite-test\r\nDTSTART:20261103T180000Z\r\nDTEND:20261103T190000Z\r\nSUMMARY:Review\r\nORGANIZER:mailto:owner@example.com\r\nATTENDEE:mailto:alice@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
-        let raw = format!(
-            "From: owner@example.com\r\nTo: alice@example.com\r\nMessage-ID: <invite@example.com>\r\nContent-Type: text/calendar; method=REQUEST; charset=utf-8\r\n\r\n{calendar}"
-        );
+        let calendar="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Test//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:invite-test\r\nDTSTART:20261103T180000Z\r\nDTEND:20261103T190000Z\r\nSUMMARY:Review\r\nORGANIZER:mailto:owner@example.com\r\nATTENDEE:mailto:alice@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+        let raw=format!("From: owner@example.com\r\nTo: alice@example.com\r\nMessage-ID: <invite@example.com>\r\nContent-Type: text/calendar; method=REQUEST; charset=utf-8\r\n\r\n{calendar}");
         let id = backend.store.upsert_message(
-            &corre_store::NewMessage {
+            &munki_store::NewMessage {
                 account,
                 folder: "INBOX",
                 uid: 1,
                 message_id: "invite@example.com",
                 thread_id: "invite@example.com",
-                from: corre_core::Address::new("owner@example.com"),
+                from: munki_core::Address::new("owner@example.com"),
                 subject: "Review",
                 date: 1,
                 seen: false,
                 has_attachment: true,
-                destination: corre_core::Destination::Imbox,
+                destination: munki_core::Destination::Imbox,
             },
             "Review",
             "",
@@ -539,23 +535,19 @@ mod tests {
         )?;
         let revision = result["event"]["revision"].as_i64().unwrap();
         assert_eq!(backend.store.pending_count(account)?, 1);
-        assert!(
-            respond(
-                &backend,
-                &json!({"account":account,"id":id,"response":"ACCEPTED"})
-            )?["duplicate"]
-                .as_bool()
-                .unwrap()
-        );
+        assert!(respond(
+            &backend,
+            &json!({"account":account,"id":id,"response":"ACCEPTED"})
+        )?["duplicate"]
+            .as_bool()
+            .unwrap());
         assert_eq!(backend.store.pending_count(account)?, 1);
         assert_eq!(invite_revision(&backend, calendar)?, Some(revision));
-        assert!(
-            respond(
-                &backend,
-                &json!({"account":account,"id":id,"response":"DECLINED","revision":revision-1})
-            )
-            .is_err()
-        );
+        assert!(respond(
+            &backend,
+            &json!({"account":account,"id":id,"response":"DECLINED","revision":revision-1})
+        )
+        .is_err());
         assert_eq!(backend.store.pending_count(account)?, 1);
         let count: i64 =
             backend
@@ -567,10 +559,9 @@ mod tests {
             .store
             .draft_wire(account, result["draft_id"].as_i64().unwrap())?;
         let parsed = mail_parser::MessageParser::new().parse(&wire).unwrap();
-        assert!(parsed.parts().any(|p| {
-            p.content_type()
-                .is_some_and(|c| c.attribute("method") == Some("REPLY"))
-        }));
+        assert!(parsed.parts().any(|p| p
+            .content_type()
+            .is_some_and(|c| c.attribute("method") == Some("REPLY"))));
         Ok(())
     }
 }

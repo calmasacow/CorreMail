@@ -9,7 +9,7 @@ export type ThemeOption = {
   description: string;
   swatch: string[];
 };
-export const THEME_STORAGE_KEY = "corre-theme";
+export const THEME_STORAGE_KEY = "munkimail-theme";
 const required = [
   "accent",
   "background",
@@ -56,8 +56,7 @@ export function resolveTheme(id: string | undefined, omarchy: Palette | null) {
 }
 export function cachedTheme(): string | undefined {
   try {
-    // ponytail: "munkimail-theme" fallback for pre-rebrand installs; drop with migrate_legacy.
-    return localStorage.getItem(THEME_STORAGE_KEY) || localStorage.getItem("munkimail-theme") || undefined;
+    return localStorage.getItem(THEME_STORAGE_KEY) || undefined;
   } catch {
     return undefined;
   }
@@ -83,7 +82,7 @@ export function themeOptions(omarchy: Palette | null): ThemeOption[] {
     {
       id: "original",
       label: "Original",
-      description: "Corre's warm ink palette with coral accents.",
+      description: "MunkiMail's warm ink palette with coral accents.",
       swatch: ["#191917", "#ee9b85", "#e8e5df"],
     },
     ...BUNDLED_THEMES.map((t) => ({

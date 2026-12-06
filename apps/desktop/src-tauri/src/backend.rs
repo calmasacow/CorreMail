@@ -1,67 +1,13 @@
-use anyhow::{Context, Result, bail, ensure};
+use anyhow::{bail, ensure, Context, Result};
 use base64::Engine;
-use corre_core::{Address, Destination, SenderVerdict, compose::Draft, query, triage::Stack};
-use corre_store::{NewMessage, Store};
-use rusqlite::{OptionalExtension, params};
-use serde::{Deserialize, Serialize, de::DeserializeOwned};
-use serde_json::{Value, json};
+use munki_core::{compose::Draft, query, triage::Stack, Address, Destination, SenderVerdict};
+use munki_store::{NewMessage, Store};
+use rusqlite::{params, OptionalExtension};
+use serde::{de::DeserializeOwned, Deserialize, Serialize};
+use serde_json::{json, Value};
 use std::path::PathBuf;
 
-pub const SERVICE: &str = "com.corre.desktop";
-const LEGACY_SERVICE: &str = "com.munkimail.desktop";
-
-/// One-shot MunkiMail -> Corre upgrade. Copies keyring secrets first, then
-/// moves the data dir; any failure leaves the MunkiMail install untouched.
-/// Legacy secrets are kept so the old build still works if needed.
-/// ponytail: delete once no MunkiMail installs remain.
-pub fn migrate_legacy(dir: &std::path::Path) -> Result<bool> {
-    let legacy = dir.with_file_name(LEGACY_SERVICE);
-    if dir.join("mail.db").exists() || !legacy.join("mail.db").exists() {
-        return Ok(false);
-    }
-    let db_key = |d: &std::path::Path| format!("database:{}", d.join("mail.db").display());
-    let key = corre_auth::secret::get(LEGACY_SERVICE, &db_key(&legacy))?
-        .context("MunkiMail database key missing; unlock your keychain and retry")?;
-    let bytes: Vec<u8> = serde_json::from_str(&key)?;
-    let conn = rusqlite::Connection::open(legacy.join("mail.db"))?;
-    conn.pragma_update(
-        None,
-        "key",
-        bytes.iter().map(|b| format!("{b:02x}")).collect::<String>(),
-    )?;
-    let accounts = conn
-        .prepare("SELECT account, config FROM account_connections")?
-        .query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))?
-        .collect::<rusqlite::Result<Vec<_>>>()
-        .context("Cannot read MunkiMail database")?;
-    drop(conn);
-    let oauth = (
-        format!("{LEGACY_SERVICE}.oauth"),
-        format!("{SERVICE}.oauth"),
-    );
-    let plain = (LEGACY_SERVICE.to_owned(), SERVICE.to_owned());
-    corre_auth::secret::set(SERVICE, &db_key(dir), &key)?;
-    let mut copies = vec![
-        (&plain, "ai-key".to_owned()),
-        (&plain, "dav-password".to_owned()),
-    ];
-    for (id, config) in accounts {
-        let provider = serde_json::from_str::<AccountConfig>(&config)?.oauth_provider;
-        copies.push((&plain, format!("account-{id}")));
-        copies.push((&oauth, format!("{provider}:{id}")));
-    }
-    for ((from, to), name) in copies {
-        if let Some(secret) = corre_auth::secret::get(from, &name)? {
-            corre_auth::secret::set(to, &name, &secret)?;
-        }
-    }
-    if dir.exists() {
-        // Corre ran before without mail (caches only): keep it aside, not deleted.
-        std::fs::rename(dir, dir.with_file_name(format!("{SERVICE}.pre-migration")))?;
-    }
-    std::fs::rename(&legacy, dir)?;
-    Ok(true)
-}
+pub const SERVICE: &str = "com.munkimail.desktop";
 
 #[derive(Clone, Serialize, Deserialize)]
 pub struct AccountConfig {
@@ -139,7 +85,7 @@ impl Backend {
         let key = if demo {
             None
         } else {
-            let bytes=corre_auth::secret::database_key(SERVICE,&format!("database:{}",path.display())).context("Unlock your OS keychain, then retry. An unlocked Secret Service is required on Linux.")?;
+            let bytes=munki_auth::secret::database_key(SERVICE,&format!("database:{}",path.display())).context("Unlock your OS keychain, then retry. An unlocked Secret Service is required on Linux.")?;
             Some(bytes.iter().map(|b| format!("{b:02x}")).collect::<String>())
         };
         let mut store = Store::open(&path, key.as_deref())?;
@@ -266,7 +212,7 @@ impl Backend {
                     .store
                     .raw_message(account, id)?
                     .context("Message has no cached MIME; sync the account first")?;
-                let parsed = corre_net::parse::parse(&raw, &m.message_id, m.date)
+                let parsed = munki_net::parse::parse(&raw, &m.message_id, m.date)
                     .context("Cannot parse this message")?;
                 let from: String = self.store.conn().query_row(
                     "SELECT email FROM accounts WHERE id=?1",
@@ -275,9 +221,9 @@ impl Backend {
                 )?;
                 Ok(serde_json::to_value(
                     if p["forward"].as_bool().unwrap_or(false) {
-                        corre_net::compose::forward(&from, &parsed)
+                        munki_net::compose::forward(&from, &parsed)
                     } else {
-                        corre_net::compose::reply(&from, &parsed)
+                        munki_net::compose::reply(&from, &parsed)
                     },
                 )?)
             }
@@ -311,7 +257,7 @@ impl Backend {
                 let account = account(&p)?;
                 ensure!(!self.demo, "Demo mode saves drafts but cannot send email");
                 let config = self.config(account)?;
-                corre_net::compose::queue(
+                munki_net::compose::queue(
                     &mut self.store,
                     account,
                     field(&p, "id")?,
@@ -369,7 +315,7 @@ impl Backend {
                 if !self.demo {
                     for (field, key) in [("ai_key", "ai-key"), ("dav_password", "dav-password")] {
                         if let Some(secret) = p[field].as_str().filter(|s| !s.is_empty()) {
-                            corre_auth::secret::set(SERVICE, key, secret)?;
+                            munki_auth::secret::set(SERVICE, key, secret)?;
                         }
                     }
                 }
@@ -411,14 +357,14 @@ impl Backend {
                         params![id, account],
                     )?;
                 } else if decision == "sent" {
-                    if let corre_core::OpKind::Submit { draft_id } = op.kind {
+                    if let munki_core::OpKind::Submit { draft_id } = op.kind {
                         self.store.delivered(account, id, draft_id)?;
                     } else {
                         bail!("Only a send can be marked delivered");
                     }
                 } else {
                     let tx = self.store.conn().unchecked_transaction()?;
-                    if let corre_core::OpKind::Submit { draft_id } = op.kind {
+                    if let munki_core::OpKind::Submit { draft_id } = op.kind {
                         ensure!(tx.execute("UPDATE drafts SET state='draft',wire=NULL,message_id=NULL,sent_folder=NULL,updated_at=unixepoch() WHERE id=?1 AND account=?2 AND state='queued'",params![draft_id,account])?==1,"Queued draft missing");
                     }
                     tx.execute(
@@ -463,7 +409,7 @@ impl Backend {
             params![id, serde_json::to_string(&config)?],
         )?;
         if !password.is_empty() {
-            corre_auth::secret::set(SERVICE, &format!("account-{id}"), password)?;
+            munki_auth::secret::set(SERVICE, &format!("account-{id}"), password)?;
         }
         tx.commit()?;
         Ok(json!({"id":id}))
@@ -482,12 +428,7 @@ impl Backend {
             config.transport == old.transport,
             "Changing transport requires a new account"
         );
-        ensure!(
-            config.auth_kind == old.auth_kind
-                && config.oauth_provider == old.oauth_provider
-                && config.oauth_client_id == old.oauth_client_id,
-            "Change authentication through provider sign-in; reconnect cannot replace OAuth identity settings"
-        );
+        ensure!(config.auth_kind==old.auth_kind && config.oauth_provider==old.oauth_provider && config.oauth_client_id==old.oauth_client_id,"Change authentication through provider sign-in; reconnect cannot replace OAuth identity settings");
         let password = p["password"].as_str().unwrap_or("");
         let tx = self.store.conn().unchecked_transaction()?;
         ensure!(
@@ -506,7 +447,7 @@ impl Backend {
         );
         // Empty password intentionally retains the existing keychain entry.
         if !password.is_empty() {
-            corre_auth::secret::set(SERVICE, &format!("account-{id}"), password)?;
+            munki_auth::secret::set(SERVICE, &format!("account-{id}"), password)?;
         }
         tx.commit()?;
         Ok(json!({"id":id,"updated":true}))
@@ -528,9 +469,7 @@ impl Backend {
             )
         } else {
             let filter=match view {"reply_later"=>"m.reply_later=1".to_string(),"set_aside"=>"m.set_aside=1".to_string(),"sent"=>"m.folder IN (SELECT json_extract(config,'$.sent_folder') FROM account_connections WHERE account=m.account)".to_string(),"all"=>"1=1".to_string(),"imbox"|"feed"|"paper_trail"|"screener"=>format!("m.folder='INBOX' AND m.destination='{view}'"),_=>bail!("Unknown mail view")};
-            let where_clause = format!(
-                "FROM messages m LEFT JOIN senders s ON s.account=m.account AND s.address=m.from_addr WHERE m.account=?1 AND {filter} AND (s.verdict IS NULL OR s.verdict<>'dismiss')"
-            );
+            let where_clause=format!("FROM messages m LEFT JOIN senders s ON s.account=m.account AND s.address=m.from_addr WHERE m.account=?1 AND {filter} AND (s.verdict IS NULL OR s.verdict<>'dismiss')");
             let total = self.store.conn().query_row(
                 &format!("SELECT COUNT(*) {where_clause}"),
                 params![account],
@@ -621,11 +560,11 @@ impl Backend {
             }
         }
         let remote = if p["remote"].as_bool().unwrap_or(false) {
-            corre_net::render::Remote::Allow
+            munki_net::render::Remote::Allow
         } else {
-            corre_net::render::Remote::Block
+            munki_net::render::Remote::Block
         };
-        let rendered = html.map(|h| corre_net::render::sanitize(&h, remote));
+        let rendered = html.map(|h| munki_net::render::sanitize(&h, remote));
         let invite = crate::pim::invitation(&parsed).ok();
         let invite_revision = invite
             .as_deref()
@@ -646,7 +585,7 @@ impl Backend {
         }
         let account = self
             .store
-            .add_account("alex@corre.demo", "Alex Morgan", "demo")?;
+            .add_account("alex@munkimail.demo", "Alex Morgan", "demo")?;
         let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)?
             .as_secs() as i64;
@@ -658,11 +597,11 @@ impl Backend {
             ("sam@northstar.example","An introduction from Maya","Maya suggested we connect about the autumn project. I'd love to hear what you're working on.\n\nSam",Destination::Screener),
             ("news@designweekly.example","A weekly dose of good design","A curated digest for curious people. Read it whenever the time feels right.",Destination::Feed),
         ].into_iter().enumerate(){
-            let uid=index as u32+1;let message_id=format!("<demo-{uid}@corre.demo>");
-            let raw=format!("From: {from}\r\nTo: alex@corre.demo\r\nSubject: {subject}\r\nMessage-ID: {message_id}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n{body}");
+            let uid=index as u32+1;let message_id=format!("<demo-{uid}@munkimail.demo>");
+            let raw=format!("From: {from}\r\nTo: alex@munkimail.demo\r\nSubject: {subject}\r\nMessage-ID: {message_id}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n{body}");
             let id=self.store.upsert_message(&NewMessage{account,folder:"INBOX",uid,message_id:&message_id,thread_id:&message_id,from:Address::new(from),subject,date:now-index as i64*3600,seen:index>1,has_attachment:false,destination},body,"")?;
             self.store.cache_message(id,raw.as_bytes())?;
-            if destination==Destination::Screener {self.store.set_suggestion(id,&corre_core::triage::suggest(corre_core::triage::Headers {from,subject,..Default::default()}))?;}
+            if destination==Destination::Screener {self.store.set_suggestion(id,&munki_core::triage::suggest(munki_core::triage::Headers {from,subject,..Default::default()}))?;}
         }
         crate::pim::seed(self)?;
         Ok(())
@@ -676,8 +615,8 @@ fn mime_type(ct: mail_parser::ContentType<'_>) -> String {
 }
 
 fn validate_account(config: &mut AccountConfig) -> Result<()> {
-    config.email = corre_pim::normalize_email(&config.email)?;
-    corre_net::compose::build(&Draft {
+    config.email = munki_pim::normalize_email(&config.email)?;
+    munki_net::compose::build(&Draft {
         from: config.email.clone(),
         to: vec![config.email.clone()],
         ..Default::default()
@@ -757,7 +696,7 @@ mod folder_tests {
         for account in [first, second] {
             for (uid, folder) in [(1, "INBOX"), (2, "Projects.2026")] {
                 store.upsert_message(
-                    &corre_store::NewMessage {
+                    &munki_store::NewMessage {
                         account,
                         folder,
                         uid,
@@ -806,7 +745,7 @@ mod folder_tests {
         assert_eq!(backend.store.pending_count(first)?, 0);
         let operation = backend.store.enqueue(
             first,
-            &corre_core::OpKind::Append {
+            &munki_core::OpKind::Append {
                 folder: "Sent".into(),
                 message_id: "private-message-id".into(),
                 staged_path: "private-file-path".into(),
@@ -817,7 +756,7 @@ mod folder_tests {
             .settle_retry(operation, "Sent folder unavailable")?;
         backend
             .store
-            .enqueue(second, &corre_core::OpKind::Submit { draft_id: 99 })?;
+            .enqueue(second, &munki_core::OpKind::Submit { draft_id: 99 })?;
         let pending = backend.local("pending", json!({"account":first}))?;
         assert_eq!(pending["total"], 1);
         assert_eq!(pending["ops"][0]["label"], "Save message to server folder");
@@ -829,105 +768,6 @@ mod folder_tests {
             backend.local("messages", json!({"account":second,"view":"feed"}))?["total"],
             1
         );
-        Ok(())
-    }
-}
-
-#[cfg(test)]
-mod migrate_tests {
-    use super::*;
-    use keyring::credential::{Credential, CredentialApi, CredentialBuilderApi};
-    use std::{
-        collections::HashMap,
-        sync::{Arc, Mutex},
-    };
-
-    type Vault = Arc<Mutex<HashMap<(String, String), Vec<u8>>>>;
-    struct Cred(Vault, (String, String));
-    impl CredentialApi for Cred {
-        fn set_secret(&self, s: &[u8]) -> keyring::Result<()> {
-            self.0.lock().unwrap().insert(self.1.clone(), s.to_vec());
-            Ok(())
-        }
-        fn get_secret(&self) -> keyring::Result<Vec<u8>> {
-            self.0
-                .lock()
-                .unwrap()
-                .get(&self.1)
-                .cloned()
-                .ok_or(keyring::Error::NoEntry)
-        }
-        fn delete_credential(&self) -> keyring::Result<()> {
-            self.0.lock().unwrap().remove(&self.1);
-            Ok(())
-        }
-        fn as_any(&self) -> &dyn std::any::Any {
-            self
-        }
-    }
-    struct Builder(Vault);
-    impl CredentialBuilderApi for Builder {
-        fn build(&self, _: Option<&str>, s: &str, u: &str) -> keyring::Result<Box<Credential>> {
-            Ok(Box::new(Cred(self.0.clone(), (s.into(), u.into()))))
-        }
-        fn as_any(&self) -> &dyn std::any::Any {
-            self
-        }
-    }
-
-    #[test]
-    fn munkimail_install_migrates_and_opens() -> Result<()> {
-        let vault = Vault::default();
-        keyring::set_default_credential_builder(Box::new(Builder(vault.clone())));
-        let tmp = tempfile::tempdir()?;
-        let legacy = tmp.path().join(LEGACY_SERVICE);
-        let dir = tmp.path().join(SERVICE);
-        // Seed a MunkiMail install: encrypted DB under the legacy keyring service.
-        let old_key = corre_auth::secret::database_key(
-            LEGACY_SERVICE,
-            &format!("database:{}", legacy.join("mail.db").display()),
-        )?;
-        std::fs::create_dir_all(&legacy)?;
-        let hex: String = old_key.iter().map(|b| format!("{b:02x}")).collect();
-        {
-            let store = Store::open(&legacy.join("mail.db"), Some(&hex))?;
-            let id = store.add_account("me@test", "Me", "imap")?;
-            store.conn().execute_batch("CREATE TABLE account_connections(account INTEGER PRIMARY KEY, config TEXT NOT NULL)")?;
-            store.conn().execute(
-                "INSERT INTO account_connections VALUES(?1, ?2)",
-                params![id, r#"{"oauth_provider":"gmail"}"#],
-            )?;
-            corre_auth::secret::set(LEGACY_SERVICE, &format!("account-{id}"), "pw")?;
-            corre_auth::secret::set(
-                &format!("{LEGACY_SERVICE}.oauth"),
-                &format!("gmail:{id}"),
-                "tok",
-            )?;
-            corre_auth::secret::set(LEGACY_SERVICE, "ai-key", "ai")?;
-        }
-        std::fs::create_dir_all(&dir)?; // webview cache dir, no mail.db
-        assert!(migrate_legacy(&dir)?);
-        assert!(!legacy.exists() && tmp.path().join("com.corre.desktop.pre-migration").exists());
-        let b = Backend::open(dir.join("mail.db"), false)?;
-        assert_eq!(
-            b.store
-                .conn()
-                .query_row("SELECT count(*) FROM accounts", [], |r| r.get::<_, i64>(0))?,
-            1
-        );
-        assert_eq!(
-            corre_auth::secret::get(SERVICE, "account-1")?.as_deref(),
-            Some("pw")
-        );
-        assert_eq!(
-            corre_auth::secret::get(&format!("{SERVICE}.oauth"), "gmail:1")?.as_deref(),
-            Some("tok")
-        );
-        assert_eq!(
-            corre_auth::secret::get(SERVICE, "ai-key")?.as_deref(),
-            Some("ai")
-        );
-        assert!(!migrate_legacy(&dir)?, "second run is a no-op");
         Ok(())
     }
 }

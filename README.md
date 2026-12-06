@@ -1,7 +1,14 @@
-# Corre
+# MunkiMail
+
+The active desktop base is now [native/](native/), a MunkiMail fork of Mailcraft.
+Run `./run-munkimail` (real app, no sample data). The Tauri and GPUI implementations
+below remain for reference; existing mailboxes have not been migrated or replaced.
+See [native/MUNKIMAIL.md](native/MUNKIMAIL.md) for the new base and vault editor.
+
+## Previous implementation
 
 A local-first desktop mail, calendar, and contacts client built with Rust,
-Tauri 2, and SolidJS. No Corre account or hosted backend is required.
+Tauri 2, and SolidJS. No MunkiMail account or hosted backend is required.
 Mail providers, DAV servers, and explicitly enabled AI providers still receive
 requests. This is an implementation in progress, not a production security certification.
 
@@ -14,7 +21,7 @@ requests. This is an implementation in progress, not a production security certi
   tokens in the OS keyring. OAuth requires your own native/public client registration.
 - Buffers, MeBox, Feeds, Trails, Round2its, Asides, sender decisions,
   subject renaming, and thread merging are local overlays. Normal desktop sync
-  does not publish Corre keywords or settings mailboxes. Read/unread syncs
+  does not publish MunkiMail keywords or settings mailboxes. Read/unread syncs
   across devices; explicit sending submits mail and saves a Sent copy.
 - An account-scoped IMAP folder tree sits below the special views. Discovery
   caches the server hierarchy; selecting a folder downloads its contents on demand.
@@ -40,8 +47,7 @@ requests. This is an implementation in progress, not a production security certi
 
 ## Setup
 
-Install Rust via rustup (the pinned toolchain in `rust-toolchain.toml` installs
-automatically), Node.js 22/npm, and the native Tauri prerequisites:
+Install stable Rust, Node.js 22/npm, and the native Tauri prerequisites:
 
 | OS | Build prerequisites | Credential storage |
 |---|---|---|
@@ -80,6 +86,57 @@ the native backend, and cannot connect real accounts.
 Right-click **YOUR SPACE** to choose **All** (combined mail) or a configured account.
 The filter applies to mailbox views, search and drafts; message actions retain the
 owning account. Clicking the heading also opens this menu for keyboard access.
+
+### Experimental GPUI application (development paused)
+
+Tauri is the primary interface for continued desktop/mobile development.
+The retained experimental native Rust interface is built with
+[Ely GPUI Components](https://github.com/ELY-Open-Source/Ely-GPUI-Components),
+pinned to `9efab23a1db2f54c327a150e6870db65e3a8adfd` and GPUI `0.3.11`.
+Rust 1.98 or newer is required.
+
+```sh
+cargo run -p munkimail-gpui
+```
+
+Launch opens the existing encrypted `mail.db` through the same backend and
+OS keyring used by the Tauri application. No data conversion is performed.
+Normal builds do not permit synthetic demo mode. Synthetic data is restricted
+to the explicit `ui-check` build below.
+
+The native interface includes account-scoped mail/search, multi-select sender routing,
+read status, Round2its/Asides, subject renaming and thread merging. Compose supports
+reply/forward, draft autosave, attachments and queued sending. Account connection,
+provider OAuth/sync, recovery decisions, calendar/contact editing and import/export,
+DAV sync/conflicts, RSVP, appearance/privacy preferences and opt-in AI use the same
+validated dispatcher as Tauri. Keyboard shortcuts: `c` compose, `/` search, `j`/`k`
+message navigation. Calendar times in the editor are UTC; all-day ends are exclusive.
+Recurring events remain read-only.
+
+HTML renders with native GPUI elements from backend-sanitized markup; browser CSS
+layout is not reproduced. Remote images require explicit consent. Provider sign-in,
+real mail delivery, DAV servers and OS file dialogs still need live integration
+verification. The Tauri application remains available during migration.
+
+```sh
+cargo test -p munkimail-gpui --locked
+cargo clippy -p munkimail-gpui --all-targets --features ui-check --locked -- -D warnings
+cargo run -p munkimail-gpui --features ui-check -- --demo --ui-check /tmp/munkimail-gpui-shots
+```
+
+The UI check requires a desktop display. It dispatches pointer events through
+Ely's native list, captures this app's frames where GPUI supports capture, then
+exits. GPUI's Linux backend currently reports capture unsupported; native event
+assertions still run there. Storage
+checks cover two accounts, aggregate paging, search and account ownership. Native
+workflow assertions cover draft autosave, calendar/contact create-delete, and
+preferences saving. Linux frame capture is unavailable; these checks do not
+provide visual screenshots.
+
+Ely is MIT licensed; its embedded Lucide icons are ISC licensed and its fonts
+use SIL OFL 1.1. Upstream notices remain in the pinned dependency: see
+[Ely LICENSE](https://github.com/ELY-Open-Source/Ely-GPUI-Components/blob/9efab23a1db2f54c327a150e6870db65e3a8adfd/LICENSE)
+and the font/icon notices in that source. Retain them with packaged builds.
 
 ### Connect accounts
 
@@ -132,7 +189,7 @@ SQLite; they do not provide the desktop's encryption guarantee.
 
 Desktop schema v6 enables local-only views and retires queued destination, stack,
 settings-publication and move operations while retaining their local decisions.
-Read/unread and delivery work remain queued. Existing server-side Corre
+Read/unread and delivery work remain queued. Existing server-side MunkiMail
 folders/keywords from earlier versions are left untouched; no cleanup deletes
 server content. Older binaries cannot open the migrated schema. Library-only
 legacy metadata replication remains for compatibility tests, outside the normal
@@ -140,7 +197,7 @@ desktop sync path.
 
 ## Themes and native Wayland
 
-Theme behavior: **Follow Omarchy** on Omarchy installations,
+Theme behavior matches WaveSink: **Follow Omarchy** on Omarchy installations,
 **Original** elsewhere, plus portable snapshots of this machine's **22 stock and
 15 custom themes**. Explicit choices persist immediately per device. The swatch
 picker appears under Settings → Look & feel → Appearance. Existing light-mode
@@ -151,7 +208,7 @@ Normal builds include every palette; non-Omarchy Linux, Windows and macOS need n
 Omarchy installation. [Theme inventory, source mapping and regeneration](apps/desktop/src/themes/README.md).
 
 On Linux with `WAYLAND_DISPLAY`, GTK uses Wayland directly. Startup applies the
-a WebKit DMA-BUF renderer workaround, preserving an explicit
+same WebKit DMA-BUF renderer workaround as WaveSink, preserving an explicit
 `WEBKIT_DISABLE_DMABUF_RENDERER` override. This avoids the observed compositor
 protocol crash without switching to X11/XWayland. Native operation was verified
 on this Hyprland session with `xwayland: false`.
@@ -164,8 +221,8 @@ From the repository root:
 cargo test --workspace --locked
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo run --locked -p corre -- --self-check
-cargo test -p corre-store --no-default-features --features encryption --test encryption
+cargo run --locked -p munkimail -- --self-check
+cargo test -p munki-store --no-default-features --features encryption --test encryption
 ```
 
 Workspace checks include the native desktop and require its OS dependencies.
@@ -174,9 +231,14 @@ a real keychain, or encrypted production database recovery. The separate SQLCiph
 test checks ciphertext and wrong-key rejection. OAuth/DAV/JMAP/AI unit tests use
 local mocks; they do not certify external-provider interoperability.
 
-CI runs these checks plus the browser smoke tests on Linux, macOS and Windows.
-Real provider sign-in, broader native window interactions and clean-machine
-installation remain unverified.
+Local Linux verification (2026-11-03): 88 workspace tests passed; the 11 additional
+mail-server integration tests passed against disposable GreenMail; eleven browser
+demo scenarios passed, including all 37 presets and live-theme IPC simulation. Rustfmt and strict Clippy passed. The 100,000-message
+release search benchmark measured worst p95 25 ms on this machine. Native and
+packaged AppImage self-checks passed; these cover backend operations without
+opening a native window. Native Wayland launch was additionally verified on Hyprland.
+Real provider sign-in, broader native window interactions,
+macOS/Windows builds and clean-machine installation remain unverified locally.
 
 Frontend checks:
 
@@ -205,24 +267,15 @@ Packages are unsigned and macOS builds are not notarized. Platform trust prompts
 are expected; signing/notarization and install/upgrade testing remain release work.
 No signing secrets or provider credentials are needed by CI.
 
-**Release signing policy (when CI drops `--no-sign`):** prefer **ML-DSA** for
-code and artifact signing via platform tooling (signtool, codesign/notary, Linux
-package signing)—never hand-rolled signers. Where a platform or store still
-lacks ML-DSA, use **RSA-3072** or **NIST P-384** only as a stopgap. The app does
-not mint CA/leaf keys or SSH host/user keys today; if those appear later, use the
-same ML-DSA-first rule. TLS clients already verify ML-DSA peer certificates
-through rustls/`aws-lc-rs` and prefer ML-DSA in advertised signature schemes;
-Web PKI roots and most mail hosts remain classical until CAs/providers move.
-
 Optional local-server and performance checks:
 
 ```sh
-docker run -d --name corre-greenmail -p 127.0.0.1:3143:3143 -p 127.0.0.1:3025:3025 \
+docker run -d --name munki-greenmail -p 127.0.0.1:3143:3143 -p 127.0.0.1:3025:3025 \
   -e GREENMAIL_OPTS='-Dgreenmail.setup.test.imap -Dgreenmail.setup.test.smtp -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled' \
   greenmail/standalone:2.1.3
-cargo test -p corre-net --test greenmail --test compose -- --ignored
-docker rm -f corre-greenmail
-cargo test -p corre-store --release --test perf -- --ignored --nocapture
+cargo test -p munki-net --test greenmail --test compose -- --ignored
+docker rm -f munki-greenmail
+cargo test -p munki-store --release --test perf -- --ignored --nocapture
 ```
 
 Use throwaway local test mail only. Performance target: search p95 below 100 ms
@@ -332,7 +385,7 @@ These implemented fixes do not replace real-provider, native-keychain and recove
   imports Sent copies through JMAP; desktop triage stays local.
   Native JMAP submission, broader mailbox indexing and push remain backlog;
   unsupported queued operations surface for review rather than disappearing.
-- Local triage metadata is capped at 8 MiB per account. Cross-device Corre
+- Local triage metadata is capped at 8 MiB per account. Cross-device MunkiMail
   view synchronization is deliberately disabled to preserve server structure.
 - Thread merging covers existing messages; future replies retain their original
   root. Custom automation and DKIM-based suggestions remain pending. Untrusted
@@ -342,7 +395,7 @@ These implemented fixes do not replace real-provider, native-keychain and recove
   mailbox coverage need further work.
 - Recurrence expansion/editing, DAV discovery, richer timezone handling and
   provider-specific invitation interoperability remain limited. See
-  [PIM limitations](crates/corre-pim/README.md).
+  [PIM limitations](crates/munki-pim/README.md).
 - Clean-machine packaging/upgrade checks, accessibility review and performance
   validation on representative user hardware remain release gates.
 
@@ -351,10 +404,10 @@ These implemented fixes do not replace real-provider, native-keychain and recove
 | Path | Responsibility |
 |---|---|
 | `apps/desktop` | SolidJS UI and Tauri native application |
-| `crates/corre-core` | Domain types, triage and query grammar |
-| `crates/corre-store` | SQLite/SQLCipher, migrations, FTS and outbox |
-| `crates/corre-net` | IMAP/SMTP, MIME, composition and HTML sanitization |
-| [corre-auth](crates/corre-auth/README.md) | OS secrets and native OAuth |
-| [corre-pim](crates/corre-pim/README.md) | Calendar, contacts and DAV |
-| [corre-jmap](crates/corre-jmap/README.md) | JMAP client and mapping |
-| [corre-ai](crates/corre-ai/README.md) | Opt-in suggestion APIs |
+| `crates/munki-core` | Domain types, triage and query grammar |
+| `crates/munki-store` | SQLite/SQLCipher, migrations, FTS and outbox |
+| `crates/munki-net` | IMAP/SMTP, MIME, composition and HTML sanitization |
+| [munki-auth](crates/munki-auth/README.md) | OS secrets and native OAuth |
+| [munki-pim](crates/munki-pim/README.md) | Calendar, contacts and DAV |
+| [munki-jmap](crates/munki-jmap/README.md) | JMAP client and mapping |
+| [munki-ai](crates/munki-ai/README.md) | Opt-in suggestion APIs |
