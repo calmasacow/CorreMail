@@ -1,0 +1,74 @@
+name: macOS signed build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  # Same-repo PRs get secrets, so edits to this file are tested end to end.
+  pull_request:
+    paths: ['.github/workflows/macos-release.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    # ponytail: Apple Silicon only (runner arch). For Intel Macs, build
+    # --target universal-apple-darwin (adds x86_64 target, ~2x build time).
+    runs-on: macos-latest
+    timeout-minutes: 90
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      # Toolchain + components come from rust-toolchain.toml.
+      - run: rustup toolchain install
+      - name: Install frontend dependencies
+        working-directory: apps/desktop
+        run: npm ci --no-audit --no-fund
+      - name: Write App Store Connect API key
+        env:
+          KEY: ${{ secrets.APPLE_API_KEY }}
+        run: |
+          key="$RUNNER_TEMP/AuthKey.p8"
+          # Accept the .p8 as raw PEM or base64.
+          if printf '%s' "$KEY" | grep -q 'BEGIN PRIVATE KEY'; then
+            printf '%s\n' "$KEY" > "$key"
+          else
+            printf '%s' "$KEY" | base64 --decode > "$key"
+          fi
+          grep -q 'BEGIN PRIVATE KEY' "$key" || { echo "::error::APPLE_API_KEY is not a .p8 private key"; exit 1; }
+          echo "APPLE_API_KEY_PATH=$key" >> "$GITHUB_ENV"
+      - name: Build, sign and notarize
+        working-directory: apps/desktop
+        env:
+          # Tauri imports the .p12 into a temporary keychain and signs with it.
+          APPLE_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          # Notarization via App Store Connect API key; Tauri's APPLE_API_KEY is the key ID.
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY_ID }}
+        run: npm run tauri -- build --ci --bundles app,dmg -- --locked
+      - name: Verify signature and notarization
+        run: |
+          app=target/release/bundle/macos/Corre.app
+          codesign --verify --deep --strict --verbose=2 "$app"
+          spctl --assess --type execute --verbose=4 "$app"
+          xcrun stapler validate "$app"
+      - name: Remove API key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Corre-macOS-${{ github.ref_name }}-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 30
+          path: target/release/bundle/dmg/*.dmg
