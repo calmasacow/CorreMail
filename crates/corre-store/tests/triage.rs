@@ -1,7 +1,7 @@
 use corre_core::{
+    Address, Destination, SenderVerdict,
     state::{StateEntry, StateSnapshot, StateValue},
     triage::Stack,
-    Address, Destination, SenderVerdict,
 };
 use corre_store::{NewMessage, Store};
 
@@ -37,24 +37,26 @@ fn actions_are_atomic_and_metadata_survives_reingestion() {
     let first = insert(&mut s, a, 1, "jane@x");
     insert(&mut s, a, 2, "friend@x");
     s.conn().execute_batch("CREATE TRIGGER fail_queue BEFORE INSERT ON outbox BEGIN SELECT RAISE(ABORT,'simulated disk failure'); END;").unwrap();
-    assert!(s
-        .decide_senders(
+    assert!(
+        s.decide_senders(
             a,
             &[(
                 Address::new("jane@x"),
                 SenderVerdict::Allow(Destination::Imbox)
             )]
         )
-        .is_err());
-    assert!(s
-        .sender_verdict(a, &Address::new("jane@x"))
-        .unwrap()
-        .is_none());
+        .is_err()
+    );
+    assert!(
+        s.sender_verdict(a, &Address::new("jane@x"))
+            .unwrap()
+            .is_none()
+    );
     assert!(s.triage_snapshot(a).unwrap().entries.is_empty());
     assert_eq!(s.view(a, Destination::Screener, 10).unwrap().len(), 2);
     s.conn().execute_batch("DROP TRIGGER fail_queue").unwrap();
-    assert!(s
-        .decide_senders(
+    assert!(
+        s.decide_senders(
             a,
             &[
                 (
@@ -64,7 +66,8 @@ fn actions_are_atomic_and_metadata_survives_reingestion() {
                 (Address::new("invalid"), SenderVerdict::Dismiss)
             ]
         )
-        .is_err());
+        .is_err()
+    );
     assert!(
         s.triage_snapshot(a).unwrap().entries.is_empty(),
         "bulk validation rollback"
@@ -102,10 +105,11 @@ fn actions_are_atomic_and_metadata_survives_reingestion() {
     s.rename_subject(first, None).unwrap();
     s.set_stack(a, first, Stack::ReplyLater, false).unwrap();
     assert!(s.stack(a, Stack::ReplyLater, 10).unwrap().is_empty());
-    assert!(s
-        .search(a, &corre_core::query::parse("Travel"), 10)
-        .unwrap()
-        .is_empty());
+    assert!(
+        s.search(a, &corre_core::query::parse("Travel"), 10)
+            .unwrap()
+            .is_empty()
+    );
 }
 
 #[test]

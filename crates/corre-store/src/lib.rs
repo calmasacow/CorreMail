@@ -12,7 +12,7 @@ pub use sync::Cursor;
 
 use anyhow::{Context, Result};
 use corre_core::{AccountId, Address, Destination, Message, MessageId, SenderVerdict};
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{Connection, OptionalExtension, params};
 
 pub struct Store {
     conn: Connection,

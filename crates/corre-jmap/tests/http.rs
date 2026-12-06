@@ -1,6 +1,6 @@
 use corre_jmap::{Client, Credentials};
 use corre_store::Store;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::{
     io::{Read, Write},
     net::TcpListener,
@@ -34,9 +34,11 @@ async fn exercise_sync(download: bool) {
                 }
             };
             let headers = String::from_utf8(bytes.clone()).unwrap();
-            assert!(headers
-                .to_lowercase()
-                .contains("authorization: bearer secret"));
+            assert!(
+                headers
+                    .to_lowercase()
+                    .contains("authorization: bearer secret")
+            );
             let length: usize = headers
                 .lines()
                 .find_map(|line| {

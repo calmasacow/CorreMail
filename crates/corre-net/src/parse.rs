@@ -4,8 +4,8 @@
 //! module only decides *which* fields matter and how to fall back when
 //! a real-world message omits them.
 
-use corre_core::triage::Headers;
 use corre_core::Address;
+use corre_core::triage::Headers;
 use mail_parser::{Message, MessageParser};
 
 /// Everything extracted from one message. Owned, because the raw bytes

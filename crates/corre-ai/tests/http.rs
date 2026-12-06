@@ -1,5 +1,5 @@
 use corre_ai::{AiClient, Config, Error, Provider};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::{
     io::{Read, Write},
     net::TcpListener,
@@ -78,10 +78,12 @@ async fn disabled_and_no_consent_never_connect() {
         client.translate_query("PRIVATE").await,
         Err(Error::ConsentRequired)
     );
-    assert!(client
-        .classify_sender("PRIVATE", "PRIVATE", "PRIVATE")
-        .await
-        .is_err());
+    assert!(
+        client
+            .classify_sender("PRIVATE", "PRIVATE", "PRIVATE")
+            .await
+            .is_err()
+    );
     assert!(listener.accept().is_err());
     let log = serde_json::to_string(&client.take_activity()).unwrap();
     assert!(!log.contains("PRIVATE"));

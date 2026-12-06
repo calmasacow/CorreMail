@@ -4,9 +4,9 @@
 use anyhow::Result;
 use corre_core::triage::Suggestion;
 use corre_core::{AccountId, Address, Destination, MessageId, OpKind, SenderVerdict};
-use rusqlite::{params, OptionalExtension};
+use rusqlite::{OptionalExtension, params};
 
-use crate::{dest_str, parse_dest, Store};
+use crate::{Store, dest_str, parse_dest};
 
 /// Per-folder sync position.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

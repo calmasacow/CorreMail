@@ -1,6 +1,6 @@
-use crate::{format, Contact, Event};
-use anyhow::{bail, ensure, Context, Result};
-use rusqlite::{params, Connection, OptionalExtension};
+use crate::{Contact, Event, format};
+use anyhow::{Context, Result, bail, ensure};
+use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 

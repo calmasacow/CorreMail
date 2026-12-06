@@ -4,7 +4,7 @@
 //! WAL and transaction behaviour under test is the behaviour that ships.
 
 use corre_core::outbox::OpKind;
-use corre_core::{query, triage, Address, Destination, SenderVerdict};
+use corre_core::{Address, Destination, SenderVerdict, query, triage};
 use corre_store::{NewMessage, Store};
 
 /// 2024-03-15T12:00:00Z, so date filters in tests read legibly.

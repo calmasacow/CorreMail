@@ -1,11 +1,12 @@
 [workspace]
 resolver = "2"
-members = ["apps/gpui", "crates/corre-core", "crates/corre-store", "crates/corre-net", "apps/desktop/src-tauri", "crates/corre-ai", "crates/corre-pim", "crates/corre-auth", "crates/corre-jmap"]
+members = ["crates/corre-core", "crates/corre-store", "crates/corre-net", "apps/desktop/src-tauri", "crates/corre-ai", "crates/corre-pim", "crates/corre-auth", "crates/corre-jmap"]
 default-members = ["crates/corre-core", "crates/corre-store", "crates/corre-net"]
 
 [workspace.package]
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.98"
 license = "MIT"
 
 [workspace.dependencies]

@@ -6,8 +6,8 @@
 //! (`data:`); everything else is dropped and counted, so the UI can offer
 //! "load remote content" as an explicit choice.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Remote {

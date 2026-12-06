@@ -1,6 +1,6 @@
-use anyhow::{anyhow, ensure, Context, Result};
+use anyhow::{Context, Result, anyhow, ensure};
 use chrono::{DateTime, NaiveDate, NaiveDateTime, TimeZone, Utc};
-use ical::{parser::ical::component::*, property::Property, IcalParser, VcardParser};
+use ical::{IcalParser, VcardParser, parser::ical::component::*, property::Property};
 use serde::{Deserialize, Serialize};
 use std::io::Cursor;
 

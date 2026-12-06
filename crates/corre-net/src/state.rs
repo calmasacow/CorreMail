@@ -1,10 +1,10 @@
 //! Immutable snapshots avoid overwriting concurrent appends by another device.
 use crate::imap::Stream;
-use anyhow::{ensure, Context, Result};
+use anyhow::{Context, Result, ensure};
 use async_imap::Session;
 use corre_core::{
-    state::{StateSnapshot, MAX_STATE_BYTES},
     AccountId,
+    state::{MAX_STATE_BYTES, StateSnapshot},
 };
 use corre_store::Store;
 use futures::TryStreamExt;

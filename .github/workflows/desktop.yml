@@ -33,13 +33,12 @@ jobs:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: '0'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
+      # Toolchain + components come from rust-toolchain.toml.
+      - run: rustup toolchain install
       - name: Linux build dependencies
         if: runner.os == 'Linux'
         run: |
@@ -75,6 +74,11 @@ jobs:
         run: cargo test --workspace --locked
       - name: Rust formatting
         run: cargo fmt --all -- --check
+      - name: Rust dependency audit
+        if: runner.os == 'Linux'
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit
       - name: Rust lint
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Native demo smoke check
@@ -88,7 +92,7 @@ jobs:
         if: runner.os == 'macOS'
         run: tar -czf target/release/bundle/macos/Corre.app.tar.gz -C target/release/bundle/macos Corre.app
       - name: Upload native packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Corre-${{ matrix.os }}-${{ github.sha }}
           if-no-files-found: error

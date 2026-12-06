@@ -1,7 +1,7 @@
 //! Draft content and queued MIME bytes share the encrypted store.
 use crate::Store;
-use anyhow::{ensure, Result};
-use corre_core::{compose::Draft, AccountId, OpKind};
+use anyhow::{Result, ensure};
+use corre_core::{AccountId, OpKind, compose::Draft};
 use rusqlite::params;
 
 impl Store {

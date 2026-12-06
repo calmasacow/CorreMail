@@ -11,7 +11,7 @@
 //! seeing each other's mail.
 
 use async_imap::Session;
-use corre_core::{query, Address, Destination, SenderVerdict};
+use corre_core::{Address, Destination, SenderVerdict, query};
 use corre_net::imap::{self, Auth, Stream};
 use corre_store::Store;
 use futures::TryStreamExt;
@@ -28,7 +28,7 @@ fn user(tag: &str) -> String {
     format!("{tag}-{n}@corre.test")
 }
 
-async fn session(user: &str) -> Session<impl Stream> {
+async fn session(user: &str) -> Session<impl Stream + use<>> {
     let c = imap::connect_insecure(HOST, PORT)
         .await
         .expect("GreenMail not running? see file header");
@@ -373,7 +373,7 @@ async fn state_restores_sender_rules_metadata_and_future_routing() {
 #[tokio::test]
 #[ignore = "needs local GreenMail on 127.0.0.1:3143"]
 async fn concurrent_snapshots_converge_and_future_formats_cannot_overwrite_local_state() {
-    use mail_builder::{headers::raw::Raw, MessageBuilder};
+    use mail_builder::{MessageBuilder, headers::raw::Raw};
     let u = user("concurrent");
     let mut session = session(&u).await;
     let (mut a, account) = store(&u);
@@ -440,9 +440,11 @@ async fn concurrent_snapshots_converge_and_future_formats_cannot_overwrite_local
         .append(corre_net::state::STATE_FOLDER, None, None, wire)
         .await
         .unwrap();
-    assert!(corre_net::state::sync(&mut session, &mut a, account)
-        .await
-        .is_err());
+    assert!(
+        corre_net::state::sync(&mut session, &mut a, account)
+            .await
+            .is_err()
+    );
     assert_eq!(a.triage_snapshot(account).unwrap(), before);
     assert_eq!(
         session
@@ -553,10 +555,11 @@ async fn second_client_flags_and_expunge_reconcile_without_new_mail() {
     assert_eq!(row.destination, Destination::Feed);
     assert!(st.message(a, remove.id).is_err());
     assert!(st.raw_message(a, remove.id).unwrap().is_none());
-    assert!(st
-        .search(a, &query::parse("removedneedle"), 10)
-        .unwrap()
-        .is_empty());
+    assert!(
+        st.search(a, &query::parse("removedneedle"), 10)
+            .unwrap()
+            .is_empty()
+    );
     // A stale server snapshot must not reverse queued UI work.
     st.mark_seen(keep.id, false).unwrap();
     imap::sync_folder(&mut first, &mut st, a, "INBOX")
@@ -596,9 +599,11 @@ async fn uidvalidity_mismatch_parks_old_uid_without_writing_server() {
         .try_collect()
         .await
         .unwrap();
-    assert!(!flags[0]
-        .flags()
-        .any(|f| matches!(f, async_imap::types::Flag::Seen)));
+    assert!(
+        !flags[0]
+            .flags()
+            .any(|f| matches!(f, async_imap::types::Flag::Seen))
+    );
     let report = imap::sync_folder(&mut s, &mut st, a, "INBOX")
         .await
         .unwrap();

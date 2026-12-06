@@ -1,12 +1,12 @@
 //! Atomic local triage actions, snapshot merging, and restored message settings.
-use crate::{dest_str, row_to_message, Store};
-use anyhow::{ensure, Context, Result};
+use crate::{Store, dest_str, row_to_message};
+use anyhow::{Context, Result, ensure};
 use corre_core::{
-    state::{MessageSettings, StateEntry, StateSnapshot, StateValue, MAX_STATE_BYTES},
-    triage::Stack,
     AccountId, Address, Message, MessageId, OpKind, SenderVerdict,
+    state::{MAX_STATE_BYTES, MessageSettings, StateEntry, StateSnapshot, StateValue},
+    triage::Stack,
 };
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{Connection, OptionalExtension, params};
 
 pub(crate) fn snapshot(conn: &Connection, account: AccountId) -> Result<StateSnapshot> {
     let mut stmt = conn.prepare(
@@ -77,11 +77,11 @@ pub(crate) fn restore_message(
             |r| r.get(0),
         )
         .optional()?;
-    if let Some(json) = json {
-        if let StateValue::Message(settings) = serde_json::from_str(&json)? {
-            conn.execute("UPDATE messages SET renamed_subject=?3,thread_id=COALESCE(?4,original_thread_id),reply_later=?5,set_aside=?6 WHERE account=?1 AND message_id=?2",params![account,message_id,settings.subject,settings.thread_id,settings.reply_later,settings.set_aside])?;
-            conn.execute("UPDATE messages_fts SET subject=(SELECT subject || ' ' || COALESCE(renamed_subject,'') FROM messages WHERE id=messages_fts.rowid) WHERE rowid IN (SELECT id FROM messages WHERE account=?1 AND message_id=?2)",params![account,message_id])?;
-        }
+    if let Some(json) = json
+        && let StateValue::Message(settings) = serde_json::from_str(&json)?
+    {
+        conn.execute("UPDATE messages SET renamed_subject=?3,thread_id=COALESCE(?4,original_thread_id),reply_later=?5,set_aside=?6 WHERE account=?1 AND message_id=?2",params![account,message_id,settings.subject,settings.thread_id,settings.reply_later,settings.set_aside])?;
+        conn.execute("UPDATE messages_fts SET subject=(SELECT subject || ' ' || COALESCE(renamed_subject,'') FROM messages WHERE id=messages_fts.rowid) WHERE rowid IN (SELECT id FROM messages WHERE account=?1 AND message_id=?2)",params![account,message_id])?;
     }
     Ok(())
 }
@@ -282,7 +282,9 @@ impl Store {
             Stack::ReplyLater => "reply_later",
             Stack::SetAside => "set_aside",
         };
-        let sql=format!("SELECT m.id,m.account,m.folder,m.uid,m.message_id,m.thread_id,m.from_addr,m.subject,m.renamed_subject,m.date,m.seen,m.has_attachment,m.destination FROM messages m LEFT JOIN senders s ON s.account=m.account AND s.address=m.from_addr WHERE m.account=?1 AND m.{column}=1 AND (s.verdict IS NULL OR s.verdict<>'dismiss') ORDER BY m.date DESC LIMIT ?2");
+        let sql = format!(
+            "SELECT m.id,m.account,m.folder,m.uid,m.message_id,m.thread_id,m.from_addr,m.subject,m.renamed_subject,m.date,m.seen,m.has_attachment,m.destination FROM messages m LEFT JOIN senders s ON s.account=m.account AND s.address=m.from_addr WHERE m.account=?1 AND m.{column}=1 AND (s.verdict IS NULL OR s.verdict<>'dismiss') ORDER BY m.date DESC LIMIT ?2"
+        );
         Ok(self
             .conn()
             .prepare(&sql)?

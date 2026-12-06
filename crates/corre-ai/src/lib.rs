@@ -1,11 +1,11 @@
 //! Optional, suggestion-only AI. No mail transport or disk persistence.
-use corre_core::{triage::Suggestion, Query};
+use corre_core::{Query, triage::Suggestion};
 use reqwest::{
-    header::{HeaderValue, AUTHORIZATION},
     Url,
+    header::{AUTHORIZATION, HeaderValue},
 };
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::{
     sync::Mutex,
     time::{Duration, SystemTime, UNIX_EPOCH},

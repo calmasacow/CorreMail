@@ -1,5 +1,5 @@
 use corre_jmap::{Client, Credentials};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::{
     io::{Read, Write},
     net::TcpListener,
@@ -34,9 +34,11 @@ async fn exercise_append(fail_import: bool) {
                 header.push(b[0]);
             }
             let header = String::from_utf8(header).unwrap();
-            assert!(header
-                .to_lowercase()
-                .contains("authorization: bearer secret"));
+            assert!(
+                header
+                    .to_lowercase()
+                    .contains("authorization: bearer secret")
+            );
             let n: usize = header
                 .lines()
                 .find_map(|s| {
@@ -52,9 +54,11 @@ async fn exercise_append(fail_import: bool) {
                 json!({"apiUrl":format!("{server_origin}/api"),"uploadUrl":format!("{server_origin}/upload/{{accountId}}"),"downloadUrl":format!("{server_origin}/download/{{accountId}}/{{blobId}}"),"capabilities":{"urn:ietf:params:jmap:core":{},MAIL:{}},"primaryAccounts":{MAIL:"remote"},"accounts":{"remote":{"accountCapabilities":{MAIL:{}}}}}).to_string()
             } else if step == 6 {
                 assert!(header.starts_with("POST /upload/remote "));
-                assert!(header
-                    .to_lowercase()
-                    .contains("content-type: message/rfc822"));
+                assert!(
+                    header
+                        .to_lowercase()
+                        .contains("content-type: message/rfc822")
+                );
                 assert_eq!(bytes, RAW.as_bytes());
                 json!({"accountId":"remote","blobId":"blob","size":RAW.len(),"type":"message/rfc822"}).to_string()
             } else if step == 13 {
