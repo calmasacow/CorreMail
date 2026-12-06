@@ -1,13 +1,13 @@
 use anyhow::{bail, ensure, Context, Result};
 use base64::Engine;
-use munki_core::{compose::Draft, query, triage::Stack, Address, Destination, SenderVerdict};
-use munki_store::{NewMessage, Store};
+use corre_core::{compose::Draft, query, triage::Stack, Address, Destination, SenderVerdict};
+use corre_store::{NewMessage, Store};
 use rusqlite::{params, OptionalExtension};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::path::PathBuf;
 
-pub const SERVICE: &str = "com.munkimail.desktop";
+pub const SERVICE: &str = "com.corre.desktop";
 
 #[derive(Clone, Serialize, Deserialize)]
 pub struct AccountConfig {
@@ -85,7 +85,7 @@ impl Backend {
         let key = if demo {
             None
         } else {
-            let bytes=munki_auth::secret::database_key(SERVICE,&format!("database:{}",path.display())).context("Unlock your OS keychain, then retry. An unlocked Secret Service is required on Linux.")?;
+            let bytes=corre_auth::secret::database_key(SERVICE,&format!("database:{}",path.display())).context("Unlock your OS keychain, then retry. An unlocked Secret Service is required on Linux.")?;
             Some(bytes.iter().map(|b| format!("{b:02x}")).collect::<String>())
         };
         let mut store = Store::open(&path, key.as_deref())?;
@@ -212,7 +212,7 @@ impl Backend {
                     .store
                     .raw_message(account, id)?
                     .context("Message has no cached MIME; sync the account first")?;
-                let parsed = munki_net::parse::parse(&raw, &m.message_id, m.date)
+                let parsed = corre_net::parse::parse(&raw, &m.message_id, m.date)
                     .context("Cannot parse this message")?;
                 let from: String = self.store.conn().query_row(
                     "SELECT email FROM accounts WHERE id=?1",
@@ -221,9 +221,9 @@ impl Backend {
                 )?;
                 Ok(serde_json::to_value(
                     if p["forward"].as_bool().unwrap_or(false) {
-                        munki_net::compose::forward(&from, &parsed)
+                        corre_net::compose::forward(&from, &parsed)
                     } else {
-                        munki_net::compose::reply(&from, &parsed)
+                        corre_net::compose::reply(&from, &parsed)
                     },
                 )?)
             }
@@ -257,7 +257,7 @@ impl Backend {
                 let account = account(&p)?;
                 ensure!(!self.demo, "Demo mode saves drafts but cannot send email");
                 let config = self.config(account)?;
-                munki_net::compose::queue(
+                corre_net::compose::queue(
                     &mut self.store,
                     account,
                     field(&p, "id")?,
@@ -315,7 +315,7 @@ impl Backend {
                 if !self.demo {
                     for (field, key) in [("ai_key", "ai-key"), ("dav_password", "dav-password")] {
                         if let Some(secret) = p[field].as_str().filter(|s| !s.is_empty()) {
-                            munki_auth::secret::set(SERVICE, key, secret)?;
+                            corre_auth::secret::set(SERVICE, key, secret)?;
                         }
                     }
                 }
@@ -357,14 +357,14 @@ impl Backend {
                         params![id, account],
                     )?;
                 } else if decision == "sent" {
-                    if let munki_core::OpKind::Submit { draft_id } = op.kind {
+                    if let corre_core::OpKind::Submit { draft_id } = op.kind {
                         self.store.delivered(account, id, draft_id)?;
                     } else {
                         bail!("Only a send can be marked delivered");
                     }
                 } else {
                     let tx = self.store.conn().unchecked_transaction()?;
-                    if let munki_core::OpKind::Submit { draft_id } = op.kind {
+                    if let corre_core::OpKind::Submit { draft_id } = op.kind {
                         ensure!(tx.execute("UPDATE drafts SET state='draft',wire=NULL,message_id=NULL,sent_folder=NULL,updated_at=unixepoch() WHERE id=?1 AND account=?2 AND state='queued'",params![draft_id,account])?==1,"Queued draft missing");
                     }
                     tx.execute(
@@ -409,7 +409,7 @@ impl Backend {
             params![id, serde_json::to_string(&config)?],
         )?;
         if !password.is_empty() {
-            munki_auth::secret::set(SERVICE, &format!("account-{id}"), password)?;
+            corre_auth::secret::set(SERVICE, &format!("account-{id}"), password)?;
         }
         tx.commit()?;
         Ok(json!({"id":id}))
@@ -447,7 +447,7 @@ impl Backend {
         );
         // Empty password intentionally retains the existing keychain entry.
         if !password.is_empty() {
-            munki_auth::secret::set(SERVICE, &format!("account-{id}"), password)?;
+            corre_auth::secret::set(SERVICE, &format!("account-{id}"), password)?;
         }
         tx.commit()?;
         Ok(json!({"id":id,"updated":true}))
@@ -560,11 +560,11 @@ impl Backend {
             }
         }
         let remote = if p["remote"].as_bool().unwrap_or(false) {
-            munki_net::render::Remote::Allow
+            corre_net::render::Remote::Allow
         } else {
-            munki_net::render::Remote::Block
+            corre_net::render::Remote::Block
         };
-        let rendered = html.map(|h| munki_net::render::sanitize(&h, remote));
+        let rendered = html.map(|h| corre_net::render::sanitize(&h, remote));
         let invite = crate::pim::invitation(&parsed).ok();
         let invite_revision = invite
             .as_deref()
@@ -585,7 +585,7 @@ impl Backend {
         }
         let account = self
             .store
-            .add_account("alex@munkimail.demo", "Alex Morgan", "demo")?;
+            .add_account("alex@corre.demo", "Alex Morgan", "demo")?;
         let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)?
             .as_secs() as i64;
@@ -597,11 +597,11 @@ impl Backend {
             ("sam@northstar.example","An introduction from Maya","Maya suggested we connect about the autumn project. I'd love to hear what you're working on.\n\nSam",Destination::Screener),
             ("news@designweekly.example","A weekly dose of good design","A curated digest for curious people. Read it whenever the time feels right.",Destination::Feed),
         ].into_iter().enumerate(){
-            let uid=index as u32+1;let message_id=format!("<demo-{uid}@munkimail.demo>");
-            let raw=format!("From: {from}\r\nTo: alex@munkimail.demo\r\nSubject: {subject}\r\nMessage-ID: {message_id}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n{body}");
+            let uid=index as u32+1;let message_id=format!("<demo-{uid}@corre.demo>");
+            let raw=format!("From: {from}\r\nTo: alex@corre.demo\r\nSubject: {subject}\r\nMessage-ID: {message_id}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n{body}");
             let id=self.store.upsert_message(&NewMessage{account,folder:"INBOX",uid,message_id:&message_id,thread_id:&message_id,from:Address::new(from),subject,date:now-index as i64*3600,seen:index>1,has_attachment:false,destination},body,"")?;
             self.store.cache_message(id,raw.as_bytes())?;
-            if destination==Destination::Screener {self.store.set_suggestion(id,&munki_core::triage::suggest(munki_core::triage::Headers {from,subject,..Default::default()}))?;}
+            if destination==Destination::Screener {self.store.set_suggestion(id,&corre_core::triage::suggest(corre_core::triage::Headers {from,subject,..Default::default()}))?;}
         }
         crate::pim::seed(self)?;
         Ok(())
@@ -615,8 +615,8 @@ fn mime_type(ct: mail_parser::ContentType<'_>) -> String {
 }
 
 fn validate_account(config: &mut AccountConfig) -> Result<()> {
-    config.email = munki_pim::normalize_email(&config.email)?;
-    munki_net::compose::build(&Draft {
+    config.email = corre_pim::normalize_email(&config.email)?;
+    corre_net::compose::build(&Draft {
         from: config.email.clone(),
         to: vec![config.email.clone()],
         ..Default::default()
@@ -696,7 +696,7 @@ mod folder_tests {
         for account in [first, second] {
             for (uid, folder) in [(1, "INBOX"), (2, "Projects.2026")] {
                 store.upsert_message(
-                    &munki_store::NewMessage {
+                    &corre_store::NewMessage {
                         account,
                         folder,
                         uid,
@@ -745,7 +745,7 @@ mod folder_tests {
         assert_eq!(backend.store.pending_count(first)?, 0);
         let operation = backend.store.enqueue(
             first,
-            &munki_core::OpKind::Append {
+            &corre_core::OpKind::Append {
                 folder: "Sent".into(),
                 message_id: "private-message-id".into(),
                 staged_path: "private-file-path".into(),
@@ -756,7 +756,7 @@ mod folder_tests {
             .settle_retry(operation, "Sent folder unavailable")?;
         backend
             .store
-            .enqueue(second, &munki_core::OpKind::Submit { draft_id: 99 })?;
+            .enqueue(second, &corre_core::OpKind::Submit { draft_id: 99 })?;
         let pending = backend.local("pending", json!({"account":first}))?;
         assert_eq!(pending["total"], 1);
         assert_eq!(pending["ops"][0]["label"], "Save message to server folder");

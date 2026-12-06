@@ -424,7 +424,7 @@ impl MailApp {
                                 && bootstrap["settings"]["notifications"] == true
                             {
                                 let _ = notify_rust::Notification::new()
-                                    .summary("MunkiMail")
+                                    .summary("Corre")
                                     .body("New mail is ready when you are.")
                                     .show();
                             }
@@ -483,7 +483,7 @@ impl MailApp {
                     Ok(s) => {
                         if request == 1 && !this.demo {
                             eprintln!(
-                                "MunkiMail opened encrypted mail store: {} accounts",
+                                "Corre opened encrypted mail store: {} accounts",
                                 s.accounts.len()
                             );
                         }
@@ -614,7 +614,7 @@ impl Render for MailApp {
                         div()
                             .flex()
                             .items_center()
-                            .child("munki")
+                            .child("corre")
                             .child(div().text_color(colors.accent).child("mail")),
                     ),
             )
@@ -1145,7 +1145,7 @@ impl MailApp {
 
 fn main() -> Result<()> {
     // Prefer hybrid TLS 1.3 KEX (X25519MLKEM768) via aws-lc-rs for IMAP/SMTP/HTTPS.
-    munki_net::tls::install_default_crypto_provider();
+    corre_net::tls::install_default_crypto_provider();
     let args: Vec<String> = std::env::args().collect();
     let demo = args.iter().any(|a| a == "--demo");
     ensure!(!demo || cfg!(feature = "ui-check"), "Synthetic data is available only in the ui-check build. Launch without --demo to use real accounts.");
@@ -1168,7 +1168,7 @@ fn main() -> Result<()> {
         .open(path.with_extension("gpui.lock"))?;
     instance
         .try_lock()
-        .context("MunkiMail GPUI is already running for this database")?;
+        .context("Corre GPUI is already running for this database")?;
     let worker = Arc::new(Worker {
         sync_status: std::sync::Mutex::new(String::new()),
         state: Arc::new(runtime::AppState::new(path, demo)),
@@ -1193,7 +1193,7 @@ fn main() -> Result<()> {
                         window_bounds: Some(WindowBounds::Windowed(bounds)),
                         window_min_size: Some(size(px(1000.), px(600.))),
                         titlebar: Some(TitlebarOptions {
-                            title: Some("MunkiMail · GPUI".into()),
+                            title: Some("Corre · GPUI".into()),
                             ..Default::default()
                         }),
                         ..Default::default()
@@ -1216,7 +1216,7 @@ fn main() -> Result<()> {
                 Ok(())
             };
             if let Err(e) = start() {
-                eprintln!("MunkiMail could not start: {e:#}");
+                eprintln!("Corre could not start: {e:#}");
                 cx.quit();
             }
         });
@@ -1229,7 +1229,7 @@ mod tests {
     #[test]
     fn aggregate_filter_read_and_mutate_preserve_account_ownership() -> Result<()> {
         let path = std::env::temp_dir().join(format!(
-            "munki-gpui-check-{}-{}.db",
+            "corre-gpui-check-{}-{}.db",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)?
@@ -1262,18 +1262,18 @@ mod tests {
             assert_eq!(empty.total, 0);
             for uid in 1..=601 {
                 b.store.upsert_message(
-                    &munki_store::NewMessage {
+                    &corre_store::NewMessage {
                         account: second,
                         folder: "INBOX",
                         uid,
                         message_id: &format!("<gpui-{uid}@example.test>"),
                         thread_id: &format!("thread-{uid}"),
-                        from: munki_core::Address::new("sender@example.test"),
+                        from: corre_core::Address::new("sender@example.test"),
                         subject: "Native aggregate fixture",
                         date: 1_900_000_000 + i64::from(uid),
                         seen: false,
                         has_attachment: false,
-                        destination: munki_core::Destination::Imbox,
+                        destination: corre_core::Destination::Imbox,
                     },
                     "Searchable native fixture",
                     "",

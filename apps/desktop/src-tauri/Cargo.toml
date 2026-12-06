@@ -1,18 +1,18 @@
 [package]
-name = "munkimail"
+name = "corre"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-default-run = "munkimail"
+default-run = "corre"
 
 [dependencies]
-munki-core = { path = "../../../crates/munki-core" }
-munki-store = { path = "../../../crates/munki-store", default-features = false, features = ["encryption"] }
-munki-net = { path = "../../../crates/munki-net" }
-munki-ai = { path = "../../../crates/munki-ai" }
-munki-pim = { path = "../../../crates/munki-pim" }
-munki-auth = { path = "../../../crates/munki-auth" }
-munki-jmap = { path = "../../../crates/munki-jmap" }
+corre-core = { path = "../../../crates/corre-core" }
+corre-store = { path = "../../../crates/corre-store", default-features = false, features = ["encryption"] }
+corre-net = { path = "../../../crates/corre-net" }
+corre-ai = { path = "../../../crates/corre-ai" }
+corre-pim = { path = "../../../crates/corre-pim" }
+corre-auth = { path = "../../../crates/corre-auth" }
+corre-jmap = { path = "../../../crates/corre-jmap" }
 anyhow.workspace = true
 serde.workspace = true
 serde_json.workspace = true

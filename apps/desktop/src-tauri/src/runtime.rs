@@ -11,7 +11,7 @@ use std::{
 };
 use tokio::sync::Mutex;
 pub(crate) struct PendingAuthorization {
-    pending: Option<munki_auth::oauth::Pending>,
+    pending: Option<corre_auth::oauth::Pending>,
     config: AccountConfig,
     credential_key: String,
     expires: tokio::time::Instant,
@@ -130,7 +130,7 @@ pub(crate) async fn dispatch_inner(state: Arc<AppState>, action: &str, p: Value)
             .await?;
             let oauth = network::oauth_config(&config)?;
             let expires = tokio::time::Instant::now() + oauth.timeout;
-            let (url, pending) = munki_auth::oauth::begin(oauth).await?;
+            let (url, pending) = corre_auth::oauth::begin(oauth).await?;
             let link = url.to_string();
             tokio::task::spawn_blocking(move || open::that(link)).await??;
             flows.insert(
@@ -218,7 +218,7 @@ pub(crate) async fn dispatch_inner(state: Arc<AppState>, action: &str, p: Value)
                 "External AI requests are disabled in demo mode"
             );
             let (settings, key) = with_backend(state.clone(), |b| {
-                Ok((b.settings()?, munki_auth::secret::get(SERVICE, "ai-key")?))
+                Ok((b.settings()?, corre_auth::secret::get(SERVICE, "ai-key")?))
             })
             .await?;
             let (result, activity) = network::ai(settings, key, p).await;
@@ -268,7 +268,7 @@ mod auth_tests {
         .unwrap();
         let mut oauth = network::oauth_config(&config).unwrap();
         oauth.timeout = std::time::Duration::from_millis(20);
-        let (_, pending) = munki_auth::oauth::begin(oauth).await.unwrap();
+        let (_, pending) = corre_auth::oauth::begin(oauth).await.unwrap();
         state.oauth.lock().await.insert(
             1,
             PendingAuthorization {

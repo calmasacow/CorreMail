@@ -1,7 +1,7 @@
-# MunkiMail
+# Corre
 
 A local-first desktop mail, calendar, and contacts client built with Rust,
-Tauri 2, and SolidJS. No MunkiMail account or hosted backend is required.
+Tauri 2, and SolidJS. No Corre account or hosted backend is required.
 Mail providers, DAV servers, and explicitly enabled AI providers still receive
 requests. This is an implementation in progress, not a production security certification.
 
@@ -14,7 +14,7 @@ requests. This is an implementation in progress, not a production security certi
   tokens in the OS keyring. OAuth requires your own native/public client registration.
 - Buffers, MeBox, Feeds, Trails, Round2its, Asides, sender decisions,
   subject renaming, and thread merging are local overlays. Normal desktop sync
-  does not publish MunkiMail keywords or settings mailboxes. Read/unread syncs
+  does not publish Corre keywords or settings mailboxes. Read/unread syncs
   across devices; explicit sending submits mail and saves a Sent copy.
 - An account-scoped IMAP folder tree sits below the special views. Discovery
   caches the server hierarchy; selecting a folder downloads its contents on demand.
@@ -89,7 +89,7 @@ pinned to `9efab23a1db2f54c327a150e6870db65e3a8adfd` and GPUI `0.3.11`.
 Rust 1.98 or newer is required.
 
 ```sh
-cargo run -p munkimail-gpui
+cargo run -p corre-gpui
 ```
 
 Launch opens the existing encrypted `mail.db` through the same backend and
@@ -112,9 +112,9 @@ real mail delivery, DAV servers and OS file dialogs still need live integration
 verification. The Tauri application remains available during migration.
 
 ```sh
-cargo test -p munkimail-gpui --locked
-cargo clippy -p munkimail-gpui --all-targets --features ui-check --locked -- -D warnings
-cargo run -p munkimail-gpui --features ui-check -- --demo --ui-check /tmp/munkimail-gpui-shots
+cargo test -p corre-gpui --locked
+cargo clippy -p corre-gpui --all-targets --features ui-check --locked -- -D warnings
+cargo run -p corre-gpui --features ui-check -- --demo --ui-check /tmp/corre-gpui-shots
 ```
 
 The UI check requires a desktop display. It dispatches pointer events through
@@ -182,7 +182,7 @@ SQLite; they do not provide the desktop's encryption guarantee.
 
 Desktop schema v6 enables local-only views and retires queued destination, stack,
 settings-publication and move operations while retaining their local decisions.
-Read/unread and delivery work remain queued. Existing server-side MunkiMail
+Read/unread and delivery work remain queued. Existing server-side Corre
 folders/keywords from earlier versions are left untouched; no cleanup deletes
 server content. Older binaries cannot open the migrated schema. Library-only
 legacy metadata replication remains for compatibility tests, outside the normal
@@ -214,8 +214,8 @@ From the repository root:
 cargo test --workspace --locked
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo run --locked -p munkimail -- --self-check
-cargo test -p munki-store --no-default-features --features encryption --test encryption
+cargo run --locked -p corre -- --self-check
+cargo test -p corre-store --no-default-features --features encryption --test encryption
 ```
 
 Workspace checks include the native desktop and require its OS dependencies.
@@ -272,12 +272,12 @@ Web PKI roots and most mail hosts remain classical until CAs/providers move.
 Optional local-server and performance checks:
 
 ```sh
-docker run -d --name munki-greenmail -p 127.0.0.1:3143:3143 -p 127.0.0.1:3025:3025 \
+docker run -d --name corre-greenmail -p 127.0.0.1:3143:3143 -p 127.0.0.1:3025:3025 \
   -e GREENMAIL_OPTS='-Dgreenmail.setup.test.imap -Dgreenmail.setup.test.smtp -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled' \
   greenmail/standalone:2.1.3
-cargo test -p munki-net --test greenmail --test compose -- --ignored
-docker rm -f munki-greenmail
-cargo test -p munki-store --release --test perf -- --ignored --nocapture
+cargo test -p corre-net --test greenmail --test compose -- --ignored
+docker rm -f corre-greenmail
+cargo test -p corre-store --release --test perf -- --ignored --nocapture
 ```
 
 Use throwaway local test mail only. Performance target: search p95 below 100 ms
@@ -387,7 +387,7 @@ These implemented fixes do not replace real-provider, native-keychain and recove
   imports Sent copies through JMAP; desktop triage stays local.
   Native JMAP submission, broader mailbox indexing and push remain backlog;
   unsupported queued operations surface for review rather than disappearing.
-- Local triage metadata is capped at 8 MiB per account. Cross-device MunkiMail
+- Local triage metadata is capped at 8 MiB per account. Cross-device Corre
   view synchronization is deliberately disabled to preserve server structure.
 - Thread merging covers existing messages; future replies retain their original
   root. Custom automation and DKIM-based suggestions remain pending. Untrusted
@@ -397,7 +397,7 @@ These implemented fixes do not replace real-provider, native-keychain and recove
   mailbox coverage need further work.
 - Recurrence expansion/editing, DAV discovery, richer timezone handling and
   provider-specific invitation interoperability remain limited. See
-  [PIM limitations](crates/munki-pim/README.md).
+  [PIM limitations](crates/corre-pim/README.md).
 - Clean-machine packaging/upgrade checks, accessibility review and performance
   validation on representative user hardware remain release gates.
 
@@ -406,10 +406,10 @@ These implemented fixes do not replace real-provider, native-keychain and recove
 | Path | Responsibility |
 |---|---|
 | `apps/desktop` | SolidJS UI and Tauri native application |
-| `crates/munki-core` | Domain types, triage and query grammar |
-| `crates/munki-store` | SQLite/SQLCipher, migrations, FTS and outbox |
-| `crates/munki-net` | IMAP/SMTP, MIME, composition and HTML sanitization |
-| [munki-auth](crates/munki-auth/README.md) | OS secrets and native OAuth |
-| [munki-pim](crates/munki-pim/README.md) | Calendar, contacts and DAV |
-| [munki-jmap](crates/munki-jmap/README.md) | JMAP client and mapping |
-| [munki-ai](crates/munki-ai/README.md) | Opt-in suggestion APIs |
+| `crates/corre-core` | Domain types, triage and query grammar |
+| `crates/corre-store` | SQLite/SQLCipher, migrations, FTS and outbox |
+| `crates/corre-net` | IMAP/SMTP, MIME, composition and HTML sanitization |
+| [corre-auth](crates/corre-auth/README.md) | OS secrets and native OAuth |
+| [corre-pim](crates/corre-pim/README.md) | Calendar, contacts and DAV |
+| [corre-jmap](crates/corre-jmap/README.md) | JMAP client and mapping |
+| [corre-ai](crates/corre-ai/README.md) | Opt-in suggestion APIs |

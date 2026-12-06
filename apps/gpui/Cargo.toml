@@ -1,5 +1,5 @@
 [package]
-name = "munkimail-gpui"
+name = "corre-gpui"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,11 +8,11 @@ license.workspace = true
 ui-check = ["gpui/test-support"]
 
 [dependencies]
-munki-core = { path = "../../crates/munki-core" }
-munki-store = { path = "../../crates/munki-store", default-features = false, features = ["encryption"] }
-munki-net = { path = "../../crates/munki-net" }
-munki-pim = { path = "../../crates/munki-pim" }
-munki-auth = { path = "../../crates/munki-auth" }
+corre-core = { path = "../../crates/corre-core" }
+corre-store = { path = "../../crates/corre-store", default-features = false, features = ["encryption"] }
+corre-net = { path = "../../crates/corre-net" }
+corre-pim = { path = "../../crates/corre-pim" }
+corre-auth = { path = "../../crates/corre-auth" }
 anyhow.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -30,8 +30,8 @@ gpui_platform = { package = "gpui-pre-platform", version = "=0.3.11", features =
 jiff = "0.2"
 dirs = "6"
 tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
-munki-ai = { path = "../../crates/munki-ai" }
-munki-jmap = { path = "../../crates/munki-jmap" }
+corre-ai = { path = "../../crates/corre-ai" }
+corre-jmap = { path = "../../crates/corre-jmap" }
 mail-send = { version = "0.7.0", default-features = false, features = ["aws_lc_rs", "tls12"] }
 open = "5"
 notify-rust = "4"

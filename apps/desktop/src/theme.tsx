@@ -9,7 +9,7 @@ export type ThemeOption = {
   description: string;
   swatch: string[];
 };
-export const THEME_STORAGE_KEY = "munkimail-theme";
+export const THEME_STORAGE_KEY = "corre-theme";
 const required = [
   "accent",
   "background",
@@ -82,7 +82,7 @@ export function themeOptions(omarchy: Palette | null): ThemeOption[] {
     {
       id: "original",
       label: "Original",
-      description: "MunkiMail's warm ink palette with coral accents.",
+      description: "Corre's warm ink palette with coral accents.",
       swatch: ["#191917", "#ee9b85", "#e8e5df"],
     },
     ...BUNDLED_THEMES.map((t) => ({

@@ -1,0 +1,25 @@
+[package]
+name = "corre-net"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+corre-core = { workspace = true }
+corre-store = { path = "../corre-store" }
+anyhow = { workspace = true }
+serde_json = { workspace = true }
+async-imap = { version = "0.12.0", default-features = false, features = ["runtime-tokio"] }
+tokio = { version = "1.54.1", features = ["net", "rt", "macros", "time"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-lc-rs", "tls12", "logging"] }
+# Pin rustls with aws-lc-rs so TLS 1.3 prefers hybrid X25519MLKEM768 (no hand-rolled crypto).
+rustls = { version = "0.23.48", default-features = false, features = ["std", "tls12", "aws_lc_rs"] }
+webpki-roots = "1"
+futures = "0.3.34"
+mail-parser = "1.0.1"
+ammonia = "4.2.4"
+mail-builder = "2.0.1"
+mail-send = { version = "0.7.0", default-features = false, features = ["aws_lc_rs", "tls12"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
