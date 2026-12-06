@@ -47,6 +47,15 @@ fn main() {
         return;
     }
     let demo = std::env::args().any(|a| a == "--demo");
+    // Before Tauri starts, so the webview can't create the new data dir first.
+    // Matches Tauri's app_data_dir(): data_dir()/identifier.
+    if !demo
+        && let Some(dir) = dirs::data_dir()
+        && let Err(error) = backend::migrate_legacy(&dir.join(backend::SERVICE))
+    {
+        eprintln!("MunkiMail data migration failed; MunkiMail data left in place: {error:#}");
+        std::process::exit(1);
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {

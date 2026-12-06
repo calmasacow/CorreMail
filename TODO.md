@@ -13,4 +13,5 @@
 - [ ] `solid-js` 2: wait for stable `vite-plugin-solid` 3 (only `3.0.0-next` exists).
 - [ ] `cargo audit` unmaintained warnings (non-failing, no upstream fix): `chrono`/`chrono-tz`, `pin-utils`, `zbus*`/`zvariant*` (via keyring/notify).
 - [ ] Decide on `apps/desktop/src-tauri/gen/schemas/*`: generated; commit all platforms or gitignore.
-- [ ] Old MunkiMail data not migrated (keychain service, data dir, `$Munki*` IMAP keywords, `MunkiMail/.state`). Add migration if any real installs exist.
+- [x] MunkiMail -> Corre data migration on first launch (data dir, keychain, theme). Server keywords/state folder never written (local views), so nothing server-side.
+- [ ] Remove `migrate_legacy` + `munkimail-theme` fallback once all installs have upgraded.

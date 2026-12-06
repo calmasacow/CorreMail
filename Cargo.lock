@@ -749,6 +749,8 @@ dependencies = [
  "corre-net",
  "corre-pim",
  "corre-store",
+ "dirs",
+ "keyring",
  "mail-parser",
  "mail-send",
  "open",
@@ -759,6 +761,7 @@ dependencies = [
  "tauri-build",
  "tauri-plugin-notification",
  "tauri-plugin-single-instance",
+ "tempfile",
  "tokio",
  "url",
 ]

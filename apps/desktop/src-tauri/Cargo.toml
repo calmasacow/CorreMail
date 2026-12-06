@@ -23,6 +23,7 @@ rusqlite = "0.43"
 mail-parser = "1.0.1"
 mail-send = { version = "0.7.0", default-features = false, features = ["aws_lc_rs", "tls12"] }
 base64 = "0.23"
+dirs = "7"
 url = "2"
 chrono = "0.4"
 tauri-plugin-single-instance = "2"
@@ -31,3 +32,7 @@ open = "5"
 
 [build-dependencies]
 tauri-build = { version = "2.7.4", features = [] }
+
+[dev-dependencies]
+keyring = { version = "~3.6", default-features = false }
+tempfile = "3"
