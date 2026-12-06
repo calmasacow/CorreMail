@@ -22,6 +22,8 @@ const RAIL_PITCH: f32 = 48.0;
 
 /// A folder's row.
 const ROW_H: f32 = 24.0;
+/// The folder pane's top row, which the button that hides the pane shares with the heading.
+const PANE_TOP_H: f32 = 46.0;
 /// Folder names and counts are 9 pt, the Favorites and account headings 11 pt.
 const NAME_SIZE: f32 = 12.0;
 const HEADING_SIZE: f32 = 14.667;
@@ -802,7 +804,7 @@ fn sheet(painter: &Painter, r: Rect, t: &Tokens) {
 /// The top of the pane: the button that puts the pane away.
 fn pane_top(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     // Share the heading row instead of reserving an empty row above it.
-    let r = Rect::from_min_size(ui.cursor().min, vec2(ui.available_width(), 46.0));
+    let r = Rect::from_min_size(ui.cursor().min, vec2(ui.available_width(), PANE_TOP_H));
     let button = Rect::from_center_size(pos2(r.max.x - 14.0, r.center().y), vec2(20.0, 20.0));
     let resp = ui.interact(button, ui.scope_id().with("hide_pane"), Sense::click());
     if resp.hovered() {
@@ -823,8 +825,8 @@ pub fn folder_pane_strip(app: &mut MailApp, ui: &mut Ui) {
     egui::Panel::left("folders_hidden").exact_size(STRIP_W).resizable(false).frame(egui::Frame::NONE.fill(t.canvas)).show(ui, |ui| {
         sheet(ui.painter(), ui.max_rect(), &t);
         ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
-        ui.add_space(4.0);
-        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), ROW_H), Sense::hover());
+        // The same height as the pane's top row, so the button is where the one that hid it was.
+        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), PANE_TOP_H), Sense::hover());
         let button = Rect::from_center_size(r.center(), vec2(20.0, 20.0));
         let resp = ui.interact(button, ui.scope_id().with("show_pane"), Sense::click());
         if resp.hovered() {

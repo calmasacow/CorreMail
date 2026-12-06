@@ -1850,8 +1850,7 @@ pub(crate) enum MailRun {
 }
 
 impl MailApp {
-    pub fn new(mut session: Session, services: Services) -> Self {
-        session.view.munki = Some(Default::default());
+    pub fn new(session: Session, services: Services) -> Self {
         let saved_rev = session.rev();
         let own_mailbox = session.path.as_ref().map(|p| unconfirmed::kept_path(&p.to_string_lossy()));
         MailApp {

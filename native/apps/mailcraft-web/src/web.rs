@@ -67,6 +67,8 @@ pub fn start() {
                         // The steps every opening takes (#793).
                         mailcraft_engine::cmd::file::after_opening(&mut session);
                         let mut app = MailApp::new(session, services);
+                        // Corre opens on MeBox rather than a folder.
+                        app.session.view.munki = Some(Default::default());
                         match prefs {
                             Some(ui) => app.apply_prefs(ui),
                             None => app.fresh_prefs(),

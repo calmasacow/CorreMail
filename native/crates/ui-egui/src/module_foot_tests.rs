@@ -24,8 +24,11 @@ fn at_foot(w: &mut Window, foot: bool) {
 
 /// The row at the foot, by the hit map: one rectangle for each module, side by side.
 fn row(w: &Window) -> Vec<egui::Rect> {
-    (0..4).filter_map(|i| w.state().hit.rect("moduleFoot", i)).collect()
+    (0..MODULES).filter_map(|i| w.state().hit.rect("moduleFoot", i)).collect()
 }
+
+/// Mail, Calendar, People, Tasks and Corre's Notes.
+const MODULES: u64 = 5;
 
 /// Where the modules are: the bar down the left edge, or the row at the foot of the pane.
 #[test]
@@ -37,7 +40,7 @@ fn the_switch_moves_from_the_bar_to_the_foot_and_back() {
     let with_bar = w.state().hit.rect("folderPaneHide", 0).expect("the folder pane's hide button");
     at_foot(&mut w, true);
     let foot = row(&w);
-    assert_eq!(foot.len(), 4, "a place for each module");
+    assert_eq!(foot.len(), MODULES as usize, "a place for each module");
     // Side by side, in one row, each as wide as the next.
     assert!(foot.windows(2).all(|p| p[1].min.x >= p[0].max.x - 0.5 && (p[1].height() - p[0].height()).abs() < 0.5), "{foot:?}");
     assert!(foot.windows(2).all(|p| (p[0].min.y - p[1].min.y).abs() < 0.5));
@@ -46,9 +49,10 @@ fn the_switch_moves_from_the_bar_to_the_foot_and_back() {
     let window = w.state().hit.rect("folderPaneHide", 0).expect("the folder pane's hide button");
     // (The window the test harness builds: 1280 by 800.)
     let (width, height) = (1280.0, 800.0);
-    assert!(foot[0].min.x < 40.0 && foot[3].max.x < width / 2.0, "{foot:?}");
+    let last = foot[foot.len() - 1];
+    assert!(foot[0].min.x < 40.0 && last.max.x < width / 2.0, "{foot:?}");
     assert!(foot[0].min.y > height / 2.0, "at the foot");
-    assert!(window.max.x <= foot[3].max.x + 1.0 && window.max.y < foot[0].min.y, "the row is under the pane, {window:?}");
+    assert!(window.max.x <= last.max.x + 1.0 && window.max.y < foot[0].min.y, "the row is under the pane, {window:?}");
     // The bar's column is gone, so the pane and everything beside it start further left.
     assert!(window.min.x < with_bar.min.x - 40.0, "{window:?} against {with_bar:?}");
     at_foot(&mut w, false);
@@ -71,7 +75,7 @@ fn a_click_at_the_foot_goes_to_that_module() {
         let r = w.state().hit.rect("moduleFoot", at).unwrap_or_else(|| panic!("{module:?} at the foot"));
         testing::click(&mut w, r.center(), PointerButton::Primary, 1);
         assert_eq!(w.state().session.view.module, module);
-        assert_eq!(row(&w).len(), 4, "{module:?} shows the row too");
+        assert_eq!(row(&w).len(), MODULES as usize, "{module:?} shows the row too");
     }
 }
 
@@ -123,7 +127,7 @@ fn the_bar_comes_back_where_there_is_no_pane_for_the_row() {
     let mut w = window();
     at_foot(&mut w, true);
     let with_row = w.state().hit.rect("folderPaneHide", 0).expect("the folder pane's hide button");
-    assert_eq!(row(&w).len(), 4);
+    assert_eq!(row(&w).len(), MODULES as usize);
     // Mail with the folder pane hidden: the strip left is too narrow for four modules.
     w.state_mut().execute("view.folderPane", json!({"value": false})).unwrap();
     w.run_steps(3);
@@ -140,13 +144,13 @@ fn the_bar_comes_back_where_there_is_no_pane_for_the_row() {
     for module in ["view.people", "view.tasks"] {
         w.state_mut().execute(module, json!({})).unwrap();
         w.run_steps(3);
-        assert_eq!(row(&w).len(), 4, "{module}");
+        assert_eq!(row(&w).len(), MODULES as usize, "{module}");
     }
     // The pane back: Mail has the row again, where it was.
     w.state_mut().execute("view.mail", json!({})).unwrap();
     w.state_mut().execute("view.folderPane", json!({"value": true})).unwrap();
     w.run_steps(3);
-    assert_eq!(row(&w).len(), 4);
+    assert_eq!(row(&w).len(), MODULES as usize);
     assert!((w.state().hit.rect("folderPaneHide", 0).unwrap().min.x - with_row.min.x).abs() < 0.5);
 }
 
@@ -161,7 +165,7 @@ fn the_choice_carries_over_a_restart() {
     next.state_mut().apply_prefs(saved);
     next.run_steps(3);
     assert!(next.state().session.view.nav_foot, "the foot was asked for");
-    assert_eq!(row(&next).len(), 4);
+    assert_eq!(row(&next).len(), MODULES as usize);
 }
 
 /// The names show beside the icons only where the pane is wide enough for the longest of them,

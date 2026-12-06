@@ -213,6 +213,7 @@ const ROWS: &[(&str, &str, Setup)] = &[
     ("rules.move", r#"{"id": $rule}"#, Setup::None),
     ("rules.keepOnServer", r#"{"id": $rule}"#, Setup::None),
     ("junk.blockSender", "{}", Setup::None),
+    ("munki.screen", r#"{"id": $message, "destination": "feed"}"#, Setup::None),
     ("junk.neverBlockSender", "{}", Setup::None),
     ("junk.neverBlockDomain", "{}", Setup::None),
     ("junk.add", r#"{"list": "safe", "entry": "a@example.org"}"#, Setup::None),

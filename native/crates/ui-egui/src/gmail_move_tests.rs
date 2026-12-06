@@ -154,6 +154,10 @@ fn switched_off_command_search_finds_no_move_to_category() {
 #[test]
 fn messages_let_go_over_a_categorys_row_move_to_it() {
     let (mut harness, account, inbox) = gmail_window(true, true);
+    // Tall enough that the second account's category rows are on screen below YOUR SPACE
+    // (Corre's views sit above the server folders), without scrolling the pane.
+    harness.set_size(egui::vec2(1280.0, 1100.0));
+    harness.run_steps(4);
     let promotions = message(&harness, account, 3);
     let from = harness.state().hit.rect("message", promotions.id).unwrap().center();
     let to = harness.state().hit.rect("gmailPrimary", inbox).unwrap().center();

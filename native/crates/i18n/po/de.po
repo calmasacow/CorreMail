@@ -508,8 +508,9 @@ msgstr "Eine Nachricht mit der Bitte um Abmeldung geht von {from} an {to}, über
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "A new version is downloaded in the background, kept only when Corre's own release signature says it is ours, and installed when you restart to update or quit."
-msgstr ""
+msgstr "Eine neue Version wird im Hintergrund heruntergeladen, nur behalten, wenn die Release-Signatur von Corre sie als echt ausweist, und installiert, wenn Sie zum Aktualisieren neu starten oder das Programm beenden."
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/reading/invitation.rs
@@ -537,8 +538,9 @@ msgstr "A oben"
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
+#, fuzzy
 msgid "A part of this key is RSA (a subkey for encryption, perhaps), which Corre doesn't use by itself: keep the key in GnuPG, whose agent Corre signs with, and leave it out of here."
-msgstr ""
+msgstr "Ein Teil dieses Schlüssels ist RSA (zum Beispiel ein Unterschlüssel zur Verschlüsselung), was Corre nicht selbst verwendet: Behalten Sie den Schlüssel in GnuPG, dessen Agent Corre zum Signieren nutzt, und lassen Sie ihn hier weg."
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
@@ -602,8 +604,9 @@ msgstr "Eine Serie, die auf dem Server des Kontos liegt, kann von hier aus nicht
 
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
+#, fuzzy
 msgid "A shared mailbox's automatic replies are set by whoever manages it; Corre sets only your own account's"
-msgstr ""
+msgstr "Die automatischen Antworten eines freigegebenen Postfachs legt fest, wer es verwaltet; Corre legt nur die Ihres eigenen Kontos fest"
 
 #. interface
 #: crates/ui-egui/src/ribbon.rs
@@ -643,15 +646,19 @@ msgstr "Info"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
+#, fuzzy
 msgid ""
 "About\n"
 "Corre"
 msgstr ""
+"Über\n"
+"Corre"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
+#, fuzzy
 msgid "About Corre"
-msgstr ""
+msgstr "Über Corre"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -1019,8 +1026,9 @@ msgstr "Zum Kalender hinzufügen"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
+#, fuzzy
 msgid "Added by a newer version of Corre: send and receive with it there"
-msgstr ""
+msgstr "Von einer neueren Version von Corre hinzugefügt: Senden und empfangen Sie damit dort"
 
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/merge_contacts.rs crates/ui-egui/src/people_view.rs
@@ -1162,38 +1170,45 @@ msgstr "Ändern der automatischen Antworten erlauben"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid "Allow Corre to change your automatic replies on the page that opened in your browser…"
-msgstr ""
+msgstr "Erlauben Sie Corre auf der Seite, die sich in Ihrem Browser geöffnet hat, Ihre automatischen Antworten zu ändern…"
 
 #. interface
 #: crates/ui-egui/src/rule_sync.rs
+#, fuzzy
 msgid "Allow Corre to keep your rules on the server on the page that opened in your browser…"
-msgstr ""
+msgstr "Erlauben Sie Corre auf der Seite, die sich in Ihrem Browser geöffnet hat, Ihre Regeln auf dem Server zu speichern…"
 
 #. interface
 #: crates/ui-egui/src/task_sync.rs
+#, fuzzy
 msgid "Allow Corre to keep your tasks in step with Microsoft To Do on the page that opened in your browser…"
-msgstr ""
+msgstr "Erlauben Sie Corre auf der Seite, die sich in Ihrem Browser geöffnet hat, Ihre Aufgaben mit Microsoft To Do abzugleichen…"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
+#, fuzzy
 msgid "Allow Corre to read other people's calendars on the page that opened in your browser…"
-msgstr ""
+msgstr "Erlauben Sie Corre auf der Seite, die sich in Ihrem Browser geöffnet hat, die Kalender anderer Personen zu lesen…"
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
+#, fuzzy
 msgid "Allow Corre to read shared mailboxes on the page that opened in your browser…"
-msgstr ""
+msgstr "Erlauben Sie Corre auf der Seite, die sich in Ihrem Browser geöffnet hat, freigegebene Postfächer zu lesen…"
 
 #. interface
 #: crates/ui-egui/src/shared_calendars.rs
+#, fuzzy
 msgid "Allow Corre to read shared mailboxes' calendars on the page that opened in your browser…"
-msgstr ""
+msgstr "Erlauben Sie Corre auf der Seite, die sich in Ihrem Browser geöffnet hat, die Kalender freigegebener Postfächer zu lesen…"
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
+#, fuzzy
 msgid "Allow Corre to send from shared mailboxes on the page that opened in your browser…"
-msgstr ""
+msgstr "Erlauben Sie Corre auf der Seite, die sich in Ihrem Browser geöffnet hat, aus freigegebenen Postfächern zu senden…"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -1376,8 +1391,9 @@ msgstr "Eine Zertifizierungsstelle auf dem Weg zu einer vertrauenswürdigen erla
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
+#, fuzzy
 msgid "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let Corre remember sign-ins, and otherwise until you quit."
-msgstr ""
+msgstr "Eine https://- oder webcal://-Adresse. Es wird nichts gelesen, bevor Sie auf Abonnieren klicken. Der Kalender steht unter Weitere Kalender, schreibgeschützt, und wird jede Stunde und bei Senden/Empfangen aus dem Web aktualisiert; eine andere Zeit können Sie unter Datei › Info wählen. Seine Adresse wird über eine verschlüsselte Verbindung abgefragt, ohne etwas, das Sie verrät. Eine private Adresse enthält ein Geheimnis: Sie wird wie ein Kennwort behandelt, im Anmeldespeicher Ihres Systems, wenn Sie Corre Anmeldungen merken lassen, und sonst bis zum Beenden."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -1473,8 +1489,9 @@ msgstr "Anderer Mailserver"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
+#, fuzzy
 msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If Corre can't reach the server, the switch waits until it can."
-msgstr ""
+msgstr "Alles, was noch an den Server gehen soll, geht zuerst: E-Mails im Postausgang sowie Kennzeichnungen und Verschiebungen, die Sie offline vorgenommen haben. Erreicht Corre den Server nicht, wartet der Wechsel, bis es so weit ist."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -1822,8 +1839,9 @@ msgstr "Den Server des Kontos jetzt nach dem Kalender rund um diese Besprechung 
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
+#, fuzzy
 msgid "Ask the list to stop sending you its mail. Corre asks first and says how."
-msgstr ""
+msgstr "Die Liste bitten, Ihnen keine E-Mails mehr zu senden. Corre fragt vorher und sagt, wie."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -2072,8 +2090,9 @@ msgstr "Für {address} werden automatische Antworten gesendet"
 
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
+#, fuzzy
 msgid "Automatic replies are kept on the mail server, and Corre can set them only for accounts that sign in with Microsoft so far: IMAP has no standard way to set them (Sieve vacation replies may come later)"
-msgstr ""
+msgstr "Automatische Antworten werden auf dem Mailserver gespeichert, und Corre kann sie bisher nur für Konten festlegen, die sich bei Microsoft anmelden: IMAP kennt keinen Standardweg dafür (Sieve-Abwesenheitsantworten kommen vielleicht später)"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -2095,8 +2114,9 @@ msgstr "Automatische Antworten gelten für den gewählten Zeitraum"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid "Automatic replies: Corre needs you to sign in again to read them"
-msgstr ""
+msgstr "Automatische Antworten: Corre braucht eine erneute Anmeldung, um sie zu lesen"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -2166,8 +2186,9 @@ msgstr "Automatische Antworten: Lesen…"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid "Automatic replies: your organisation doesn't let Corre change them"
-msgstr ""
+msgstr "Automatische Antworten: Ihre Organisation erlaubt Corre nicht, sie zu ändern"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -2176,8 +2197,9 @@ msgstr "Automatische Einrichtung (Autodiscover)"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
 msgid "Automatic setup can't sign in to this server. Type its address in Server settings and Corre will sign in with NTLM."
-msgstr ""
+msgstr "Die automatische Einrichtung kann sich nicht bei diesem Server anmelden. Geben Sie seine Adresse in den Servereinstellungen ein, dann meldet sich Corre mit NTLM an."
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs/share.rs
@@ -2849,8 +2871,9 @@ msgstr "Prüfen Sie beide Server, bevor Sie sich verbinden."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Check daily for new versions of Corre, and download and install them when you quit? Only GitHub is asked; nothing about you or your mail is sent."
-msgstr ""
+msgstr "Täglich nach neuen Versionen von Corre suchen und sie beim Beenden herunterladen und installieren? Es wird nur GitHub gefragt; nichts über Sie oder Ihre E-Mails wird gesendet."
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -3104,8 +3127,9 @@ msgstr "Schließen"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Close Corre, install the new version and start it again. Otherwise it is installed when you quit."
-msgstr ""
+msgstr "Corre schließen, die neue Version installieren und neu starten. Andernfalls wird sie beim Beenden installiert."
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -3383,8 +3407,9 @@ msgstr "Kopiert. Fügen Sie es in eine E-Mail oder einen Chat für Ihre Administ
 
 #. name
 #: crates/engine/src/sync_driver/favorites.rs
+#, fuzzy
 msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves Corre, once for everybody. Nothing is sent: paste it into mail or chat yourself."
-msgstr ""
+msgstr "Kopiert eine kurze Nachricht mit der Adresse der Microsoft-Seite, auf der ein Administrator Ihrer Organisation Corre einmal für alle genehmigt. Es wird nichts gesendet: Fügen Sie sie selbst in eine E-Mail oder einen Chat ein."
 
 #. command label, interface, name
 #: crates/engine/src/cmd/format.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/view_source.rs
@@ -3482,8 +3507,9 @@ msgstr "Die ausgewählten Elemente in diesen Ordner kopieren:"
 
 #. interface
 #: crates/ui-egui/src/chrome.rs
+#, fuzzy
 msgid "Copy the version, the platform and the end of Corre's own record, to paste into a problem report. No message, address, password or token is in it, and nothing is sent."
-msgstr ""
+msgstr "Version, Plattform und das Ende des Corre-eigenen Protokolls kopieren, um sie in einen Fehlerbericht einzufügen. Es enthält keine Nachricht, Adresse, Kennwort oder Token, und es wird nichts gesendet."
 
 #. command label, interface
 #: crates/engine/src/cmd/mail.rs crates/ui-egui/src/ribbon.rs
@@ -3498,148 +3524,175 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
+#, fuzzy
 msgid "Corre can now keep {account} in step with Microsoft through Microsoft Graph, the way Outlook on the web does, instead of IMAP. Your folders, flags, categories and drafts then match what you see in Outlook, and your mail keeps coming even where your organisation has turned IMAP off."
-msgstr ""
+msgstr "Corre kann {account} jetzt statt über IMAP über Microsoft Graph mit Microsoft abgleichen, wie es Outlook im Web tut. Ihre Ordner, Kennzeichnungen, Kategorien und Entwürfe entsprechen dann dem, was Sie in Outlook sehen, und Ihre E-Mails kommen weiterhin an, auch wenn Ihre Organisation IMAP abgeschaltet hat."
 
 #. name
 #: crates/engine/src/cmd/rules.rs
+#, fuzzy
 msgid "Corre can't keep this account's rules on its server"
-msgstr ""
+msgstr "Corre kann die Regeln dieses Kontos nicht auf seinem Server speichern"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
 msgid "Corre can't sign in to this server this way yet (it wants Kerberos). Ask your administrator whether it can take a user name and password over an encrypted connection."
-msgstr ""
+msgstr "Corre kann sich bei diesem Server noch nicht auf diese Weise anmelden (er verlangt Kerberos). Fragen Sie Ihre Administratorin oder Ihren Administrator, ob er Benutzername und Kennwort über eine verschlüsselte Verbindung akzeptieren kann."
 
 #. interface
 #: crates/ui-egui/src/approval.rs
+#, fuzzy
 msgid "Corre couldn't open your browser for Microsoft's approval page. Copy the message instead: the link in it opens the same page."
-msgstr ""
+msgstr "Corre konnte Ihren Browser für die Genehmigungsseite von Microsoft nicht öffnen. Kopieren Sie stattdessen die Nachricht: Der Link darin öffnet dieselbe Seite."
 
 #. what a command says
 #: crates/model/src/mailbox.rs
+#, fuzzy
 msgid "Corre doesn't delete a JMAP account's folders yet: the next Send/Receive would bring them back"
-msgstr ""
+msgstr "Corre löscht die Ordner eines JMAP-Kontos noch nicht: Das nächste Senden/Empfangen würde sie zurückbringen"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+#, fuzzy
 msgid "Corre doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
-msgstr ""
+msgstr "Corre kennt die Einstellungen für diese Adresse nicht. Die Server unten sind nur anhand ihrer Domain geraten: Prüfen Sie sie bei Ihrem Anbieter oder Ihrem Administrator, bevor Sie eine Verbindung herstellen."
 
 #. what a command says
 #: crates/model/src/mailbox.rs
+#, fuzzy
 msgid "Corre doesn't rename or move a JMAP account's folders yet: its server wouldn't be told"
-msgstr ""
+msgstr "Corre benennt die Ordner eines JMAP-Kontos noch nicht um und verschiebt sie nicht: Sein Server würde es nicht erfahren"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+#, fuzzy
 msgid "Corre doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993)."
-msgstr ""
+msgstr "Corre unterstützt POP noch nicht. Verwenden Sie stattdessen den IMAP-Server Ihres Anbieters (meist imap.<Ihre Domäne>, Port 993)."
 
 #. interface
 #: crates/ui-egui/src/software.rs
+#, fuzzy
 msgid "Corre is drawing without the graphics card, which uses a lot of processor time. Installing or updating the graphics driver usually fixes this."
-msgstr ""
+msgstr "Corre zeichnet ohne die Grafikkarte, was viel Prozessorzeit braucht. Das Installieren oder Aktualisieren des Grafiktreibers behebt das meist."
 
 #. interface
 #: crates/ui-egui/src/ribbon.rs
 msgid "Corre is open source (MIT or Apache-2.0). Every button here runs a command that scripts and agents can run too: see Search Commands."
-msgstr ""
+msgstr "Corre ist Open Source (MIT oder Apache-2.0). Jede Schaltfläche hier führt einen Befehl aus, den auch Skripte und Agenten ausführen können: siehe „Befehle suchen“."
 
 #. interface
 #: crates/ui-egui/src/credits.rs
+#, fuzzy
 msgid "Corre is tested on real mail, by people who use it every day and tell us what goes wrong. Thank you."
-msgstr ""
+msgstr "Corre wird mit echten E-Mails getestet, von Menschen, die es täglich nutzen und uns sagen, was schiefgeht. Vielen Dank."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Corre is up to date ({version})."
-msgstr ""
+msgstr "Corre ist auf dem neuesten Stand ({version})."
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
+#, fuzzy
 msgid "Corre isn't allowed to read other people's calendars yet."
-msgstr ""
+msgstr "Corre darf die Kalender anderer Personen noch nicht lesen."
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Corre keeps at most {n} keys imported here, and has that many: remove one you don't use, then import this one."
-msgstr ""
+msgstr "Corre behält höchstens {n} hier importierte Schlüssel und hat so viele: Entfernen Sie einen, den Sie nicht verwenden, und importieren Sie dann diesen."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dialogs.rs
+#, fuzzy
 msgid "Corre keeps it in memory until you close the app. It is never written to disk."
-msgstr ""
+msgstr "Corre hält es im Arbeitsspeicher, bis Sie die App schließen. Es wird nie auf den Datenträger geschrieben."
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Corre keeps the file, still protected by its passphrase, in the system's credential store. Only an ECDSA certificate (P-256 or P-384) is kept this way: an RSA one belongs on a smartcard or token (PKCS#11)."
-msgstr ""
+msgstr "Corre bewahrt die Datei, weiterhin durch ihre Passphrase geschützt, im Anmeldeinformationsspeicher des Systems auf. Nur ein ECDSA-Zertifikat (P-256 oder P-384) wird so aufbewahrt: Ein RSA-Zertifikat gehört auf eine Smartcard oder einen Token (PKCS#11)."
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "Corre keeps this account's rules on this computer: the rule runs while Corre is open."
-msgstr ""
+msgstr "Corre speichert die Regeln dieses Kontos auf diesem Computer: Die Regel läuft, solange Corre geöffnet ist."
 
 #. what a command says
 #: crates/model/src/mailbox.rs crates/model/src/mailbox_bulk.rs
+#, fuzzy
 msgid "Corre moves a JMAP account's mail only between the folders its server has: the next Send/Receive would bring it back"
-msgstr ""
+msgstr "Corre verschiebt die E-Mails eines JMAP-Kontos nur zwischen den Ordnern, die sein Server hat: Das nächste Senden/Empfangen würde sie zurückbringen"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid "Corre needs you to sign in again to read your automatic replies: Microsoft's page opens in your browser. Mail and your calendar work as they are meanwhile."
-msgstr ""
+msgstr "Corre braucht Ihre erneute Anmeldung, um Ihre automatischen Antworten zu lesen: Die Seite von Microsoft öffnet sich in Ihrem Browser. E-Mails und Ihr Kalender funktionieren in der Zwischenzeit unverändert."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid "Corre needs your permission to change your automatic replies first: File › Info › Ask again."
-msgstr ""
+msgstr "Corre braucht zuerst Ihre Erlaubnis, Ihre automatischen Antworten zu ändern: Datei › Informationen › Erneut fragen."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
 msgid "Corre needs your system browser to sign in. You can also use a Google app password."
-msgstr ""
+msgstr "Corre braucht Ihren System-Browser zur Anmeldung. Sie können auch ein Google-App-Kennwort verwenden."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Corre now installs its updates itself. Turn this off in File › About."
-msgstr ""
+msgstr "Corre installiert seine Updates jetzt selbst. Unter Datei › Info können Sie das ausschalten."
 
 #. name
 #: crates/engine/src/cmd/rules.rs
+#, fuzzy
 msgid "Corre reaches this account's rules on the server once it switches to Microsoft Graph"
-msgstr ""
+msgstr "Corre erreicht die Regeln dieses Kontos auf dem Server, sobald es zu Microsoft Graph wechselt"
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Corre reads the key without its passphrase and keeps the file, still protected by it, in the system's credential store. The key must have a passphrase and sign with Ed25519 or ECDSA; Corre asks for the passphrase when you sign."
-msgstr ""
+msgstr "Corre liest den Schlüssel ohne seine Passphrase und bewahrt die Datei, weiterhin durch sie geschützt, im Anmeldeinformationsspeicher des Systems auf. Der Schlüssel muss eine Passphrase haben und mit Ed25519 oder ECDSA signieren; Corre fragt beim Signieren nach der Passphrase."
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
+#, fuzzy
 msgid "Corre sends {host} the address this list gave for unsubscribing, which may identify you to it, and nothing else: no cookies, no sign-in. Like any connection, it also shows your internet address."
-msgstr ""
+msgstr "Corre sendet {host} die Adresse, die diese Liste zum Abmelden angegeben hat und die Sie ihr gegenüber erkennbar machen kann, und sonst nichts: keine Cookies, keine Anmeldung. Wie jede Verbindung zeigt sie außerdem Ihre Internetadresse."
 
 #. interface
 #: crates/ui-egui/src/opening.rs
+#, fuzzy
 msgid "Corre starts with an empty mailbox and leaves the file as it is."
-msgstr ""
+msgstr "Corre startet mit einem leeren Postfach und lässt die Datei unverändert."
 
 #. interface
 #: crates/ui-egui/src/opening.rs
+#, fuzzy
 msgid "Corre stopped reading it before it was done."
-msgstr ""
+msgstr "Corre hat das Lesen abgebrochen, bevor es fertig war."
 
 #. what a command says
 #: crates/engine/src/import_pst.rs
+#, fuzzy
 msgid "Corre stopped reading the .pst file before it was done: what came in is kept"
-msgstr ""
+msgstr "Corre hat das Lesen der .pst-Datei abgebrochen, bevor es fertig war: Was hereingekommen ist, bleibt erhalten"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "Corre tries the usual places for your address."
-msgstr ""
+msgstr "Corre versucht die üblichen Stellen für Ihre Adresse."
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -3650,58 +3703,69 @@ msgstr[1] ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
+#, fuzzy
 msgid "Corre will have no account afterwards: File › Add Account sets one up again."
-msgstr ""
+msgstr "Corre hat danach kein Konto mehr: Mit Datei › Konto hinzufügen richten Sie wieder eines ein."
 
 #. interface
 #: crates/ui-egui/src/close_to_tray.rs
+#, fuzzy
 msgid "Corre will keep running"
-msgstr ""
+msgstr "Corre läuft weiter"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
+#, fuzzy
 msgid "Corre will make one appointment called \"Corre connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
-msgstr ""
+msgstr "Corre legt im Kalender von {account} einen Termin namens „Corre connection check“ an, ein Jahr ab heute. Es liest ihn zurück, ändert seine Zeit zweimal (beim zweiten Mal in der Zeitzone dieses Computers angegeben), liest ihn jedes Mal zurück und löscht ihn wieder. Sonst wird nichts in Ihrem Kalender gelesen oder geändert, niemand wird eingeladen oder angeschrieben, und keine Erinnerung wird gesetzt. Danach sehen Sie, was der Server bei jedem Schritt geantwortet hat und ob das Gesendete dem entspricht, was der Server hat."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Corre {version} didn't start."
-msgstr ""
+msgstr "Corre {version} ist nicht gestartet."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Corre {version} is available"
-msgstr ""
+msgstr "Corre {version} ist verfügbar"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Corre {version} is available and fixes a security problem"
-msgstr ""
+msgstr "Corre {version} ist verfügbar und behebt ein Sicherheitsproblem"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Corre {version} wasn't installed: this version is still the one here."
-msgstr ""
+msgstr "Corre {version} wurde nicht installiert: Diese Version ist weiterhin installiert."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+#, fuzzy
 msgid "Corre's Google Desktop registration is not yet configured for this build."
-msgstr ""
+msgstr "Die Registrierung von Corre bei Google Desktop ist für diese Version noch nicht eingerichtet."
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Corre's data has been removed already"
-msgstr ""
+msgstr "Die Daten von Corre wurden bereits entfernt"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
+#, fuzzy
 msgid "Corre's data has been removed: nothing is sent or received"
-msgstr ""
+msgstr "Die Daten von Corre wurden entfernt: Es wird nichts gesendet oder empfangen"
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Corre's search for your keys stopped without an answer. Try again."
-msgstr ""
+msgstr "Die Suche von Corre nach Ihren Schlüsseln wurde ohne Antwort beendet. Versuchen Sie es erneut."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -4338,8 +4402,9 @@ msgstr "Desktopbenachrichtigungen"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
+#, fuzzy
 msgid "Desktop alerts are turned off for Corre in System Settings."
-msgstr ""
+msgstr "Desktopbenachrichtigungen sind für Corre in den Systemeinstellungen ausgeschaltet."
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
@@ -4713,8 +4778,9 @@ msgstr "Automatisch heruntergeladen"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
+#, fuzzy
 msgid "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove Corre's data from this computer clears them."
-msgstr ""
+msgstr "Heruntergeladene Bilder und geöffnete Anlagen lassen sich nicht nach Konto unterscheiden: Datei › Informationen › Corre-Daten von diesem Computer entfernen löscht sie."
 
 #. interface
 #: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/files.rs
@@ -5282,8 +5348,9 @@ msgstr "Alles andere darin wird wie gewohnt geöffnet."
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Everything else is gone. Corre quits when you close this."
-msgstr ""
+msgstr "Alles andere ist weg. Corre wird beendet, wenn Sie dies schließen."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -5813,13 +5880,15 @@ msgstr "Für IMAP-Konten. Microsoft- und Exchange-Server-Konten behalten E-Mails
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
 msgid "For a mail server your organisation runs itself. Corre looks for the server from your address, or you can type its address in Server settings. Nothing is sent until you press Connect."
-msgstr ""
+msgstr "Für einen Mailserver, den Ihre Organisation selbst betreibt. Corre sucht den Server anhand Ihrer Adresse, oder Sie geben seine Adresse in den Servereinstellungen ein. Es wird nichts gesendet, bis Sie auf Verbinden klicken."
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
+#, fuzzy
 msgid "For an account that signs in with Microsoft: the folders you keep under Favorites in Outlook, in the same order. They are read from the server and never changed there. Without this, the favourites you mark in Corre are shown."
-msgstr ""
+msgstr "Für ein Konto mit Microsoft-Anmeldung: die Ordner, die Sie in Outlook unter Favoriten haben, in derselben Reihenfolge. Sie werden vom Server gelesen und dort nie geändert. Ohne dies werden die Favoriten angezeigt, die Sie in Corre markieren."
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -6128,13 +6197,15 @@ msgstr "Die Seite von GitHub fasst so viel, wie ein Link tragen kann: Kopieren S
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
+#, fuzzy
 msgid "GitHub's page is open: attach the diagnostics file there, then submit. Corre sent nothing."
-msgstr ""
+msgstr "Die Seite von GitHub ist geöffnet: Hängen Sie dort die Diagnosedatei an und senden Sie dann ab. Corre hat nichts gesendet."
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
+#, fuzzy
 msgid "GitHub's page is open: check it, then submit. Corre sent nothing."
-msgstr ""
+msgstr "Die Seite von GitHub ist geöffnet: Prüfen Sie sie und senden Sie dann ab. Corre hat nichts gesendet."
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
@@ -6266,8 +6337,9 @@ msgstr "Führt zu {host}"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Going back to Corre {version} didn't happen: this version is still the one here."
-msgstr ""
+msgstr "Die Rückkehr zu Corre {version} hat nicht stattgefunden: Diese Version ist weiterhin installiert."
 
 #. name
 #: crates/model/src/mailbox.rs crates/ui-egui/src/account_setup.rs
@@ -6294,12 +6366,13 @@ msgstr "Zugriffstoken für Google OAuth dürfen nur an die IMAP- und SMTP-Server
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "Google blocked access to Corre"
-msgstr ""
+msgstr "Google hat den Zugriff auf Corre blockiert"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
 msgid "Google did not authorize Corre. Your mailbox was not changed. You can retry or choose an app password."
-msgstr ""
+msgstr "Google hat Corre nicht autorisiert. Ihr Postfach wurde nicht geändert. Sie können es erneut versuchen oder ein App-Kennwort wählen."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -6315,8 +6388,9 @@ msgstr "Google hat dieses unveränderte Konto nicht bestätigt. Die bisherige An
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
 msgid "Google did not return to Corre. If you saw Error 403 or Access blocked because the app is in testing, ask the developer to add you as a test user. If your organization blocked it, ask its Workspace administrator. Otherwise, retry. Mail and settings are unchanged."
-msgstr ""
+msgstr "Google ist nicht zu Corre zurückgekehrt. Wenn Sie Fehler 403 oder „Zugriff blockiert“ gesehen haben, weil sich die App im Testmodus befindet, bitten Sie den Entwickler, Sie als Testbenutzer hinzuzufügen. Wenn Ihre Organisation den Zugriff blockiert hat, wenden Sie sich an die Workspace-Administration. Versuchen Sie es sonst erneut. E-Mails und Einstellungen sind unverändert."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -6359,8 +6433,9 @@ msgstr "Die Anmeldung bei Google ist für diese Version nicht eingerichtet. Verw
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+#, fuzzy
 msgid "Google sign-in is open only to invited testers while Google reviews Corre."
-msgstr ""
+msgstr "Die Anmeldung bei Google steht nur eingeladenen Testern offen, solange Google Corre prüft."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -6452,6 +6527,7 @@ msgstr "Zurückgehalten:"
 
 #. interface
 #: crates/ui-egui/src/approval.rs
+#, fuzzy
 msgid ""
 "Hello,\n"
 "\n"
@@ -6463,6 +6539,15 @@ msgid ""
 "\n"
 "Thank you"
 msgstr ""
+"Hallo,\n"
+"\n"
+"ich möchte Corre mit meinem Arbeitskonto verwenden. Corre ist ein quelloffenes E-Mail- und Kalenderprogramm, das auf meinem eigenen Computer läuft. In unserer Organisation darf nur ein Administrator ein neues Programm genehmigen; es braucht also einmal Ihre Genehmigung, für die ganze Organisation. Die Seite von Microsoft dafür ist hier:\n"
+"\n"
+"{link}\n"
+"\n"
+"Nach der Genehmigung zeigt Ihr Browser vielleicht eine Seite, die nicht erreichbar ist. Das ist so gewollt: Es ist eine Adresse auf Ihrem eigenen Computer, an der nichts lauscht, und die Genehmigung ist dann bereits erteilt.\n"
+"\n"
+"Vielen Dank"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -6515,7 +6600,7 @@ msgstr "Cc und Bcc ausblenden"
 #. interface
 #: crates/ui-egui/src/menubar.rs
 msgid "Hide Corre"
-msgstr ""
+msgstr "Corre ausblenden"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
@@ -6645,8 +6730,9 @@ msgstr "Wie viele Nachrichten jeder Ordner enthält und wie viel Platz sie beleg
 
 #. command label
 #: crates/ui-egui/src/lib.rs
+#, fuzzy
 msgid "I'm an Administrator: Approve Corre for My Organisation"
-msgstr ""
+msgstr "Ich bin Administrator: Corre für meine Organisation genehmigen"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -6662,13 +6748,15 @@ msgstr "Symbole"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
 msgid "If Corre is still in Google's testing mode, ask its developer to add this address to the Test users list. If your organization blocked access, ask your Google Workspace administrator. Your mailbox was not changed."
-msgstr ""
+msgstr "Wenn sich Corre bei Google noch im Testmodus befindet, bitten Sie den Entwickler, diese Adresse zur Liste der Testbenutzer hinzuzufügen. Wenn Ihre Organisation den Zugriff blockiert hat, wenden Sie sich an Ihre Google-Workspace-Administration. Ihr Postfach wurde nicht geändert."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
 msgid "If Google says the app is in testing, ask the developer to add your email as a test user. If your organization blocks Corre, ask its Workspace administrator. Those pages may not return here: cancel, then retry when access is granted or use an app password if allowed."
-msgstr ""
+msgstr "Wenn Google sagt, dass sich die App im Testmodus befindet, bitten Sie den Entwickler, Ihre E-Mail-Adresse als Testbenutzer hinzuzufügen. Wenn Ihre Organisation Corre blockiert, wenden Sie sich an die Workspace-Administration. Diese Seiten kehren möglicherweise nicht hierher zurück: Brechen Sie ab und versuchen Sie es erneut, sobald der Zugriff gewährt ist, oder verwenden Sie ein App-Kennwort, falls erlaubt."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -6938,8 +7026,9 @@ msgstr "{what} importiert; nach {count} angehalten: Die Datei enthält mehr, als
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Imported: Corre keeps it in the system's credential store, still protected by its passphrase."
-msgstr ""
+msgstr "Importiert: Corre bewahrt ihn im Anmeldeinformationsspeicher des Systems auf, weiterhin durch seine Passphrase geschützt."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -7243,8 +7332,9 @@ msgstr "Es wird beim nächsten Senden/Empfangen als E-Mail aus dem Postausgang g
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "It goes to the server once Corre may change the server's rules (File › Info › Ask again); until then it runs on this computer, while Corre is open."
-msgstr ""
+msgstr "Sie geht an den Server, sobald Corre die Regeln des Servers ändern darf (Datei › Informationen › Erneut fragen); bis dahin läuft sie auf diesem Computer, solange Corre geöffnet ist."
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -7254,8 +7344,9 @@ msgstr "Sie geht mit dem nächsten Senden/Empfangen hinaus; die Liste trägt Sie
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+#, fuzzy
 msgid "It is an identifier, not a secret. Corre keeps it in its settings (File › Options)."
-msgstr ""
+msgstr "Sie ist eine Kennung, kein Geheimnis. Corre speichert sie in seinen Einstellungen (Datei › Optionen)."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -7301,23 +7392,27 @@ msgstr "Er wird auch vom Mailserver entfernt, und das kann nicht rückgängig ge
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "It is the same for an installed and a portable copy. Corre quits afterwards."
-msgstr ""
+msgstr "Das gilt für eine installierte und eine portable Kopie gleichermaßen. Corre wird danach beendet."
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "It runs on this computer, while Corre is open."
-msgstr ""
+msgstr "Sie läuft auf diesem Computer, solange Corre geöffnet ist."
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "It runs there whether Corre is open or not, and shows in Outlook on the web and on your phone."
-msgstr ""
+msgstr "Sie läuft dort, ob Corre geöffnet ist oder nicht, und erscheint in Outlook im Web und auf Ihrem Telefon."
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
+#, fuzzy
 msgid "It uses an algorithm Corre doesn't know."
-msgstr ""
+msgstr "Er verwendet einen Algorithmus, den Corre nicht kennt."
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
@@ -7521,8 +7616,9 @@ msgstr "Beide behalten"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
+#, fuzzy
 msgid "Keep Corre running for mail and reminders when you close its window. Click its icon beside the clock to show it again, or choose Quit from the icon's menu. If no system tray is available, closing exits Corre."
-msgstr ""
+msgstr "Corre für E-Mails und Erinnerungen weiterlaufen lassen, wenn Sie sein Fenster schließen. Klicken Sie auf sein Symbol neben der Uhr, um es wieder anzuzeigen, oder wählen Sie im Menü des Symbols „Beenden“. Ist kein Infobereich verfügbar, beendet das Schließen Corre."
 
 #. command label
 #: crates/engine/src/cmd/device_limits.rs
@@ -7609,13 +7705,15 @@ msgstr "Diese behalten"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "Keep this rule on an account's server: choose which. It then runs there whether Corre is open or not, for that account's mail"
-msgstr ""
+msgstr "Diese Regel auf dem Server eines Kontos speichern: Wählen Sie, welches. Sie läuft dann dort, ob Corre geöffnet ist oder nicht, für die E-Mails dieses Kontos"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "Keep this rule on the server of {address}: it then runs there whether Corre is open or not, for that account's mail"
-msgstr ""
+msgstr "Diese Regel auf dem Server von {address} speichern: Sie läuft dann dort, ob Corre geöffnet ist oder nicht, für die E-Mails dieses Kontos"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
@@ -7625,8 +7723,9 @@ msgstr "Diese Version behalten"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
+#, fuzzy
 msgid "Keep waiting, and the switch goes ahead by itself once Corre can reach the server. Or switch without them, if the server can't be reached any more (for example, your organisation has turned IMAP off):"
-msgstr ""
+msgstr "Warten Sie weiter, dann erfolgt der Wechsel von selbst, sobald Corre den Server erreicht. Oder wechseln Sie ohne sie, falls der Server nicht mehr erreichbar ist (zum Beispiel, weil Ihre Organisation IMAP abgeschaltet hat):"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -7654,8 +7753,9 @@ msgstr "Gespeicherter öffentlicher Schlüssel"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
+#, fuzzy
 msgid "Kept in the system's credential store, never in the mailbox or its settings. Without it you sign in again each time Corre starts."
-msgstr ""
+msgstr "Wird im Anmeldeinformationsspeicher des Systems aufbewahrt, nie im Postfach oder in dessen Einstellungen. Ohne dies melden Sie sich bei jedem Start von Corre erneut an."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -7995,8 +8095,9 @@ msgstr "Erstellt von seinen Mitwirkenden:"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "Made in another program or on the web, with parts Corre can't show"
-msgstr ""
+msgstr "In einem anderen Programm oder im Web erstellt, mit Teilen, die Corre nicht anzeigen kann"
 
 #. android, command label, interface, name, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MainActivity.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/munki.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs
@@ -8012,8 +8113,9 @@ msgstr "Auf diesem Gerät gehaltene E-Mails"
 
 #. interface
 #: crates/ui-egui/src/close_to_tray.rs
+#, fuzzy
 msgid "Mail and reminders will keep running. To bring the window back, click Corre's system tray icon and choose Show Corre. On Windows, the icon may be under the arrow for hidden icons beside the clock. On macOS, use the menu-bar icon or click Corre in the Dock. Choose Quit Corre from the icon's menu to exit."
-msgstr ""
+msgstr "E-Mails und Erinnerungen laufen weiter. Um das Fenster zurückzuholen, klicken Sie auf das Infobereich-Symbol von Corre und wählen Sie „Corre anzeigen“. Unter Windows befindet sich das Symbol möglicherweise unter dem Pfeil für ausgeblendete Symbole neben der Uhr. Unter macOS verwenden Sie das Symbol in der Menüleiste oder klicken Sie im Dock auf Corre. Wählen Sie im Menü des Symbols „Corre beenden“, um zu beenden."
 
 #. what a command says
 #: crates/engine/src/io.rs
@@ -8547,8 +8649,9 @@ msgstr "Microsoft 365"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
 msgid "Microsoft 365 mail is added as a Microsoft account: you sign in on Microsoft's own page in your browser, and Corre never sees your password."
-msgstr ""
+msgstr "Microsoft-365-E-Mails werden als Microsoft-Konto hinzugefügt: Sie melden sich auf der eigenen Seite von Microsoft in Ihrem Browser an, und Corre sieht nie Ihr Kennwort."
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -8606,8 +8709,9 @@ msgstr "Microsoft akzeptiert Ihre Anmeldung nicht mehr. Melden Sie sich erneut a
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+#, fuzzy
 msgid "Microsoft only lets a registered application show its sign-in page, and this build of Corre has no registration of its own yet."
-msgstr ""
+msgstr "Microsoft lässt nur eine registrierte Anwendung seine Anmeldeseite anzeigen, und dieser Build von Corre hat noch keine eigene Registrierung."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
@@ -8950,8 +9054,9 @@ msgstr "Meine Aufgaben"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
 msgid "My organisation has to approve Corre first: what to do"
-msgstr ""
+msgstr "Meine Organisation muss Corre zuerst genehmigen: Was ist zu tun?"
 
 #. interface, name
 #: crates/engine/src/session.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/meeting_dialogs/share.rs
@@ -9906,8 +10011,9 @@ msgstr "Nicht jetzt"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "Not now: it is installed when you quit Corre."
-msgstr ""
+msgstr "Nicht jetzt: Sie wird beim Beenden von Corre installiert."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10181,8 +10287,9 @@ msgstr "Am"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
+#, fuzzy
 msgid "On Wayland, restart Corre after enabling this option. A reachable X11/XWayland server and a system tray are required."
-msgstr ""
+msgstr "Starten Sie Corre unter Wayland nach dem Aktivieren dieser Option neu. Ein erreichbarer X11/XWayland-Server und ein Infobereich sind erforderlich."
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -10462,8 +10569,9 @@ msgstr "Nur auf Anforderung"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
+#, fuzzy
 msgid "Only while Corre isn't the window in front, and only for the Inboxes of your own accounts."
-msgstr ""
+msgstr "Nur, wenn Corre nicht das vordere Fenster ist, und nur für die Posteingänge Ihrer eigenen Konten."
 
 #. android, interface, ribbon
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/reading.rs crates/ui-egui/src/ribbon.rs
@@ -10501,8 +10609,9 @@ msgstr "Kalender öffnen"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Open Corre's data folder"
-msgstr ""
+msgstr "Datenordner von Corre öffnen"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -10715,8 +10824,9 @@ msgstr "Der Kalender von {name} wurde geöffnet. Er ist unter „Freigegebene Ka
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
+#, fuzzy
 msgid "Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let Corre read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."
-msgstr ""
+msgstr "Mit der Anmeldung von {owner} geöffnet. Dafür ist Vollzugriff auf das Postfach nötig, den der Administrator Ihrer Organisation erteilt. Microsoft fragt Sie einmal, ob Corre freigegebene Postfächer lesen und ändern darf. Was Sie darin ändern, wird dorthin übertragen. E-Mails, die Sie darin schreiben, kommen von seiner Adresse, und das Senden in seinem Namen erfordert die Berechtigung „Senden als“ oder „Senden im Auftrag von“: Microsoft fragt Sie beim ersten Senden noch einmal."
 
 #. interface
 #: crates/ui-egui/src/attachment_open.rs
@@ -10888,8 +10998,9 @@ msgstr "Favoriten von Outlook"
 
 #. interface
 #: crates/ui-egui/src
+#, fuzzy
 msgid "Outlook's Favorites are now read through Microsoft Graph. To show Corre's own instead, turn them off in File › Options."
-msgstr ""
+msgstr "Die Favoriten von Outlook werden jetzt über Microsoft Graph gelesen. Um stattdessen die eigenen von Corre zu zeigen, schalten Sie sie unter Datei › Optionen aus."
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
@@ -10899,8 +11010,9 @@ msgstr "Favoriten von Outlook sind unter Datei › Optionen ausgeschaltet"
 
 #. interface
 #: crates/ui-egui/src/nav.rs
+#, fuzzy
 msgid "Outlook's Favorites can't be shown for this account, so the ones kept in Corre are. File › Options can ask again."
-msgstr ""
+msgstr "Die Favoriten von Outlook können für dieses Konto nicht angezeigt werden, daher werden die in Corre gespeicherten angezeigt. Unter Datei › Optionen kann erneut gefragt werden."
 
 #. name
 #: crates/ui-egui/src/account_setup.rs
@@ -11525,7 +11637,7 @@ msgstr "Schnellzugriff"
 #. interface
 #: crates/ui-egui/src/menubar.rs
 msgid "Quit Corre"
-msgstr ""
+msgstr "Corre beenden"
 
 #. command label
 #: crates/engine/src/cmd/followup.rs
@@ -11576,8 +11688,9 @@ msgstr "Favoriten jetzt erneut aus Outlook lesen"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
+#, fuzzy
 msgid "Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let Corre read other people's calendars."
-msgstr ""
+msgstr "Wird mit der Anmeldung von {owner} gelesen, solange Sie sie behalten: Die Person muss ihren Kalender für Sie freigegeben haben. Er wird nur auf diesem Computer gespeichert: Er erscheint weder in Outlook noch auf Ihren anderen Geräten. Microsoft fragt Sie einmal, ob Corre die Kalender anderer Personen lesen darf."
 
 #. interface
 #: crates/ui-egui/src/people_view.rs
@@ -11849,18 +11962,21 @@ msgstr "Anlage entfernen"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Remove Corre's Data"
-msgstr ""
+msgstr "Corre-Daten entfernen"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
+#, fuzzy
 msgid "Remove Corre's Data from This Computer"
-msgstr ""
+msgstr "Corre-Daten von diesem Computer entfernen"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Remove Corre's data from this computer…"
-msgstr ""
+msgstr "Corre-Daten von diesem Computer entfernen…"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -12030,8 +12146,9 @@ msgstr "Diese Bedingung entfernen"
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Remove your {format} key for {who} from this computer? It is deleted from the system's credential store, and Corre can't sign with it any more. Keep a copy of the file if you may need it again."
-msgstr ""
+msgstr "Ihren {format}-Schlüssel für {who} von diesem Computer entfernen? Er wird aus dem Anmeldeinformationsspeicher des Systems gelöscht, und Corre kann nicht mehr damit signieren. Bewahren Sie eine Kopie der Datei auf, falls Sie ihn wieder brauchen."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
@@ -12047,8 +12164,9 @@ msgstr "Entfernt die auf diesem Telefon gespeicherten E-Mails, Kalender, Kontakt
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Removing Corre's data isn't available here"
-msgstr ""
+msgstr "Das Entfernen der Corre-Daten ist hier nicht verfügbar"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -12514,13 +12632,15 @@ msgstr "Regeln jetzt ausführen"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "Run by Corre as mail arrives, while it is open"
-msgstr ""
+msgstr "Von Corre beim Eintreffen der E-Mails ausgeführt, solange es geöffnet ist"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "Run by the server as mail arrives, whether Corre is open or not"
-msgstr ""
+msgstr "Vom Server beim Eintreffen der E-Mails ausgeführt, ob Corre geöffnet ist oder nicht"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -12836,8 +12956,9 @@ msgstr "Geben Sie an, was geöffnet werden soll: `message` oder `event` mit ihre
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
+#, fuzzy
 msgid "Say what went wrong. Corre sends nothing by itself: you check the report and send it."
-msgstr ""
+msgstr "Beschreiben Sie, was schiefgelaufen ist. Corre sendet von sich aus nichts: Sie prüfen den Bericht und senden ihn selbst."
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
@@ -12877,8 +12998,9 @@ msgstr "Stimmen Sie nur zu, wenn Sie den Agenten darum gebeten haben. Text in ei
 
 #. name
 #: crates/engine/src/sync_driver/favorites.rs
+#, fuzzy
 msgid "Says what you and your organisation's administrator can do, and lets an administrator approve Corre on Microsoft's page from here."
-msgstr ""
+msgstr "Erklärt, was Sie und der Administrator Ihrer Organisation tun können, und lässt einen Administrator Corre von hier aus auf der Microsoft-Seite genehmigen."
 
 #. command label
 #: crates/engine/src/cmd/munki.rs
@@ -13533,8 +13655,9 @@ msgstr "Wird gesendet…"
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
+#, fuzzy
 msgid "Sends the report to the Corre team, as this window shows it."
-msgstr ""
+msgstr "Sendet den Bericht so an das Corre-Team, wie ihn dieses Fenster zeigt."
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -13562,8 +13685,9 @@ msgstr "Gesendet an"
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
+#, fuzzy
 msgid "Sent to the Corre team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
-msgstr ""
+msgstr "Privat an das Corre-Team gesendet. Wenn es sich um ein echtes Problem handelt, machen wir es möglicherweise mit Ihrem Text und den Diagnosedaten auf GitHub öffentlich, damit wir es verfolgen können. Lassen Sie alles Private weg."
 
 #. what a command says
 #: crates/model/src/sync/progress.rs
@@ -13759,8 +13883,9 @@ msgstr "Mitwirkende anzeigen"
 
 #. interface
 #: crates/ui-egui/src/menubar.rs
+#, fuzzy
 msgid "Show Corre"
-msgstr ""
+msgstr "Corre anzeigen"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -14025,8 +14150,9 @@ msgstr "Zeigt {path}, das Postfach und Einstellungen enthält, in Ihrem Dateiman
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Shows {path}, which holds the mailbox open now, in your file manager. Corre's settings are in a folder of their own."
-msgstr ""
+msgstr "Zeigt {path}, das das aktuell geöffnete Postfach enthält, in Ihrem Dateimanager. Die Einstellungen von Corre liegen in einem eigenen Ordner."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -14110,28 +14236,32 @@ msgstr "Melden Sie sich auf der Seite an, die sich in Ihrem Browser geöffnet ha
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
+#, fuzzy
 msgid "Sign in once more to let Corre read and change your mail, send, and show your calendar and contacts through Microsoft."
-msgstr ""
+msgstr "Melden Sie sich noch einmal an, damit Corre über Microsoft Ihre E-Mails lesen und ändern, senden sowie Ihren Kalender und Ihre Kontakte anzeigen kann."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
+#, fuzzy
 msgid "Sign in once more to let Corre send through Microsoft and show your calendar and contacts. Mail works without it."
-msgstr ""
+msgstr "Melden Sie sich noch einmal an, damit Corre über Microsoft senden sowie Ihren Kalender und Ihre Kontakte anzeigen kann. E-Mail funktioniert auch ohne."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
+#, fuzzy
 msgid "Sign in once more, so that Corre may read the categories and the working hours your mailbox has. Your calendar works as it is."
-msgstr ""
+msgstr "Melden Sie sich noch einmal an, damit Corre die Kategorien und Arbeitszeiten Ihres Postfachs lesen darf. Ihr Kalender funktioniert auch so."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
+#, fuzzy
 msgid "Sign in once more, so that Corre may show and change your calendar"
-msgstr ""
+msgstr "Melden Sie sich noch einmal an, damit Corre Ihren Kalender anzeigen und ändern darf"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "Sign in securely with Google in your browser. Your Google password is never entered in Corre."
-msgstr ""
+msgstr "Melden Sie sich sicher über Google in Ihrem Browser an. Ihr Google-Passwort wird niemals in Corre eingegeben."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -14176,8 +14306,9 @@ msgstr "Mit Microsoft anmelden"
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs crates/ui-egui/src/nav.rs
+#, fuzzy
 msgid "Sign in with Microsoft once more to let Corre read the folders you keep under Favorites in Outlook. They are only read, never changed, and everything else stays as it is."
-msgstr ""
+msgstr "Melden Sie sich noch einmal bei Microsoft an, damit Corre die Ordner lesen kann, die Sie in Outlook unter Favoriten haben. Sie werden nur gelesen, nie geändert, und alles andere bleibt, wie es ist."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -14241,8 +14372,9 @@ msgstr "Signiert von:"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
+#, fuzzy
 msgid "Signed in, but Microsoft still won't let Corre read the mail of {account}. Try Send/Receive again later."
-msgstr ""
+msgstr "Angemeldet, aber Microsoft lässt Corre die E-Mails von {account} noch nicht lesen. Versuchen Sie es später erneut mit Senden/Empfangen."
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -14389,8 +14521,9 @@ msgstr "Einige Zeichen dieser Nachricht konnten nicht gelesen werden: Das Progra
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Some of it is still there, as listed above. Corre quits when you close this."
-msgstr ""
+msgstr "Ein Teil davon ist noch vorhanden, wie oben aufgeführt. Corre wird beendet, wenn Sie dies schließen."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
@@ -14854,8 +14987,9 @@ msgstr "Die Bestätigung der Überprüfung zurücknehmen"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Take everything Corre keeps here with you when you are done: for a shared or work computer, or before deleting a portable copy."
-msgstr ""
+msgstr "Nehmen Sie alles mit, was Corre hier speichert, wenn Sie fertig sind: für einen gemeinsam genutzten oder dienstlichen Computer oder bevor Sie eine tragbare Kopie löschen."
 
 #. interface
 #: crates/ui-egui/src/reading/invitation.rs
@@ -14973,8 +15107,9 @@ msgstr "Teams-Besprechung"
 
 #. interface
 #: crates/ui-egui/src/chrome.rs
+#, fuzzy
 msgid "Tell Corre's makers what went wrong, on GitHub or by email. You check the report and send it yourself."
-msgstr ""
+msgstr "Teilen Sie den Entwicklern von Corre mit, was schiefgelaufen ist, auf GitHub oder per E-Mail. Sie prüfen den Bericht und senden ihn selbst."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -15050,8 +15185,9 @@ msgstr "Gesuchter Text"
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
+#, fuzzy
 msgid "Thank you. The Corre team has it under this reference."
-msgstr ""
+msgstr "Vielen Dank. Das Corre-Team hat ihn unter dieser Referenz erhalten."
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -15307,8 +15443,9 @@ msgstr "Das Konto ist nicht mehr vorhanden"
 
 #. interface
 #: crates/ui-egui/src/approval.rs
+#, fuzzy
 msgid "The account that signed in on Microsoft's page is not an administrator of your organisation, so it could not approve Corre. Copy the message for an administrator instead."
-msgstr ""
+msgstr "Das Konto, das sich auf der Microsoft-Seite angemeldet hat, ist kein Administrator Ihrer Organisation und konnte Corre daher nicht genehmigen. Kopieren Sie stattdessen die Nachricht für einen Administrator."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar_opened.rs
@@ -15679,7 +15816,7 @@ msgstr "Die Diagnosedaten wurden nicht gespeichert, daher wurde die Seite von Gi
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "The domain {domain} names a server for Exchange's automatic setup (Autodiscover), so this looks like an Exchange server account. Type your password and press Connect: Corre looks for the server and checks the account. Nothing is sent until then."
-msgstr ""
+msgstr "Die Domain {domain} nennt einen Server für die automatische Einrichtung von Exchange (Autodiscover); das sieht nach einem Exchange-Server-Konto aus. Geben Sie Ihr Passwort ein und klicken Sie auf Verbinden: Corre sucht den Server und prüft das Konto. Bis dahin wird nichts gesendet."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -15900,8 +16037,9 @@ msgstr "Die Liste der Absender ist voll: Entfernen Sie einige unter Datei › Op
 
 #. what a command says
 #: crates/mobile/src/core.rs
+#, fuzzy
 msgid "The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for Corre let you clear what it keeps."
-msgstr ""
+msgstr "Die Liste der auf diesem Telefon gespeicherten Anmeldungen war beschädigt, daher sind möglicherweise noch ältere Anmeldungen gespeichert. In den Einstellungen des Telefons für Corre können Sie löschen, was gespeichert ist."
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -16025,13 +16163,15 @@ msgstr "Die Nachricht ist nicht mehr vorhanden"
 
 #. interface
 #: crates/ui-egui/src/send_later.rs
+#, fuzzy
 msgid "The message waits in your Outbox, where you can change or cancel it. Corre sends it at that time; if Corre isn't running then, it goes the next time it runs."
-msgstr ""
+msgstr "Die Nachricht wartet in Ihrem Postausgang, wo Sie sie ändern oder abbrechen können. Corre sendet sie zu dieser Zeit; läuft Corre dann nicht, geht sie beim nächsten Start."
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
+#, fuzzy
 msgid "The message was downloaded before Corre kept the bytes it came as. Check Again downloads them."
-msgstr ""
+msgstr "Die Nachricht wurde heruntergeladen, bevor Corre die Bytes aufbewahrte, aus denen sie bestand. Erneut prüfen lädt sie herunter."
 
 #. interface
 #: crates/ui-egui/src/opened_message.rs crates/ui-egui/src/windows.rs
@@ -16148,8 +16288,9 @@ msgstr "Der Port; leer lassen für den üblichen"
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
+#, fuzzy
 msgid "The private key in this file isn't encrypted, so Corre doesn't keep it: export it again with its key encrypted (AES), protected by a passphrase."
-msgstr ""
+msgstr "Der private Schlüssel in dieser Datei ist nicht verschlüsselt, daher speichert Corre ihn nicht: Exportieren Sie ihn erneut mit verschlüsseltem Schlüssel (AES), geschützt durch eine Passphrase."
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
@@ -16201,8 +16342,9 @@ msgstr "Der Berichtsdienst funktioniert gerade nicht. Versuchen Sie es später e
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
+#, fuzzy
 msgid "The report service's answer wasn't one Corre understands, so the report may have arrived. Try again later, or open it on GitHub."
-msgstr ""
+msgstr "Die Antwort des Berichtsdienstes wurde von Corre nicht verstanden, daher ist der Bericht möglicherweise angekommen. Versuchen Sie es später erneut oder öffnen Sie ihn auf GitHub."
 
 #. interface
 #: crates/ui-egui/src/rule_sync.rs
@@ -16374,8 +16516,9 @@ msgstr "Der Server oder die Organisation hat seine Einstellungen nicht herausgeg
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
 msgid "The server sent the setup somewhere that isn't encrypted, which Corre never follows. Type the server's address in Server settings."
-msgstr ""
+msgstr "Der Server hat die Einrichtung an eine unverschlüsselte Stelle weitergeleitet, der Corre nie folgt. Geben Sie die Adresse des Servers in den Servereinstellungen ein."
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -16427,18 +16570,21 @@ msgstr "Das Zertifikat des Servers hat sich geändert"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
 msgid "The server's certificate has expired, so Corre won't connect to it. Ask your administrator to renew it."
-msgstr ""
+msgstr "Das Zertifikat des Servers ist abgelaufen, daher verbindet sich Corre nicht damit. Bitten Sie Ihren Administrator, es zu erneuern."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
 msgid "The server's certificate is for another server's name, so Corre won't connect to it. Check the address in Server settings."
-msgstr ""
+msgstr "Das Zertifikat des Servers gehört zum Namen eines anderen Servers, daher verbindet sich Corre nicht damit. Prüfen Sie die Adresse in den Servereinstellungen."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
 msgid "The server's certificate isn't valid yet, so Corre won't connect to it. Check this computer's date and time, or ask your administrator."
-msgstr ""
+msgstr "Das Zertifikat des Servers ist noch nicht gültig, daher verbindet sich Corre nicht damit. Prüfen Sie Datum und Uhrzeit dieses Computers oder fragen Sie Ihren Administrator."
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -16616,8 +16762,9 @@ msgstr "Der Speicherplatz, den die Nachrichten des Ordners selbst auf diesem Com
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
+#, fuzzy
 msgid "The switch of {account} to Microsoft Graph waits until Corre can reach the server."
-msgstr ""
+msgstr "Der Wechsel von {account} zu Microsoft Graph wartet, bis Corre den Server erreichen kann."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
@@ -16645,8 +16792,9 @@ msgstr "Der Anmeldeinformationsspeicher des Systems: {key}"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
+#, fuzzy
 msgid "The test appointment (\"Corre connection check\", a year from today) could not be deleted: please delete it in the calendar. Nothing else was read or changed."
-msgstr ""
+msgstr "Der Testtermin („Corre connection check“, ein Jahr ab heute) konnte nicht gelöscht werden: Bitte löschen Sie ihn im Kalender. Sonst wurde nichts gelesen oder geändert."
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -16758,8 +16906,9 @@ msgstr "Dieses Konto gibt es nicht"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
+#, fuzzy
 msgid "There's more in this Digital signature than Corre checks for one message."
-msgstr ""
+msgstr "Diese digitale Signatur enthält mehr, als Corre für eine einzelne Nachricht prüft."
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
@@ -16865,8 +17014,9 @@ msgstr "Dieses Konto speichert seine Regeln nicht auf seinem Server"
 
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
+#, fuzzy
 msgid "This account doesn't send mail from Corre, so it can't unsubscribe by mail."
-msgstr ""
+msgstr "Dieses Konto sendet keine E-Mails aus Corre und kann sich daher nicht per E-Mail abmelden."
 
 #. interface
 #: crates/ui-egui/src/approval.rs crates/ui-egui/src/calendar_sync.rs crates/ui-egui/src/favorites_sync.rs crates/ui-egui/src/lib.rs
@@ -16918,8 +17068,9 @@ msgstr "Dieses Konto verwendet kein App-Kennwort mehr"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+#, fuzzy
 msgid "This account was added by a newer version of Corre. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
-msgstr ""
+msgstr "Dieses Konto wurde von einer neueren Version von Corre hinzugefügt. Diese Version lässt es unverändert und sendet oder empfängt nicht damit: Verwenden Sie dafür und zum Ändern seiner Einstellungen die neuere Version."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -16935,8 +17086,9 @@ msgstr "Dieses Konto wurde entfernt, während die Google-Anmeldung geöffnet war
 
 #. what a command says
 #: crates/engine/src/cmd/folder.rs
+#, fuzzy
 msgid "This account's Favorites come from Outlook and are changed there (File › Options can show the ones kept in Corre instead)"
-msgstr ""
+msgstr "Die Favoriten dieses Kontos stammen aus Outlook und werden dort geändert (unter Datei › Optionen können stattdessen die in Corre gespeicherten angezeigt werden)"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -17089,8 +17241,9 @@ msgstr "Dieser Kalender ist noch nicht mit Ihrem Konto verbunden. Änderungen an
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
+#, fuzzy
 msgid "This certificate's key is of a kind Corre doesn't use: only ECDSA on P-256 or P-384 is imported here."
-msgstr ""
+msgstr "Der Schlüssel dieses Zertifikats ist von einer Art, die Corre nicht verwendet: Hier werden nur ECDSA auf P-256 oder P-384 importiert."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -17124,8 +17277,9 @@ msgstr "Dieser Kontakt wird endgültig gelöscht."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
+#, fuzzy
 msgid "This copy of Corre doesn't update itself."
-msgstr ""
+msgstr "Diese Kopie von Corre aktualisiert sich nicht selbst."
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -17261,13 +17415,15 @@ msgstr "Es geht nur um das Vorkommen am {day}."
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
+#, fuzzy
 msgid "This is an RSA certificate, which Corre doesn't use by itself on this system: put it on a smartcard or token (PKCS#11), where Corre finds it."
-msgstr ""
+msgstr "Dies ist ein RSA-Zertifikat, das Corre auf diesem System nicht selbst verwendet: Legen Sie es auf einer Smartcard oder einem Token (PKCS#11) ab, wo Corre es findet."
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
+#, fuzzy
 msgid "This is an RSA key, which Corre doesn't use by itself: keep it in GnuPG, whose agent Corre signs with, and leave it out of here."
-msgstr ""
+msgstr "Dies ist ein RSA-Schlüssel, den Corre nicht selbst verwendet: Behalten Sie ihn in GnuPG, dessen Agent Corre zum Signieren nutzt, und lassen Sie ihn hier weg."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -17319,13 +17475,15 @@ msgstr "Dieser Schlüssel kann keine digitalen Signaturen erstellen: Keiner sein
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
+#, fuzzy
 msgid "This key has no passphrase, so Corre doesn't keep it. Add one in GnuPG (gpg --edit-key <key>, then passwd) and import it again."
-msgstr ""
+msgstr "Dieser Schlüssel hat keine Passphrase, daher speichert Corre ihn nicht. Fügen Sie in GnuPG eine hinzu (gpg --edit-key <key>, dann passwd) und importieren Sie ihn erneut."
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
+#, fuzzy
 msgid "This key signs with an algorithm Corre doesn't use: only Ed25519 and ECDSA keys are imported here."
-msgstr ""
+msgstr "Dieser Schlüssel signiert mit einem Algorithmus, den Corre nicht verwendet: Hier werden nur Ed25519- und ECDSA-Schlüssel importiert."
 
 #. what a command says
 #: crates/mobile/src/sync.rs
@@ -17557,8 +17715,9 @@ msgstr "Diese Nachricht ist noch nicht auf diesem Computer. Sie wird heruntergel
 
 #. interface
 #: crates/ui-egui/src/reading/warnings.rs
+#, fuzzy
 msgid "This message lays itself out in more ways than Corre could check, so a link in one of them may go somewhere other than its text says."
-msgstr ""
+msgstr "Diese Nachricht kann sich auf mehr Arten darstellen, als Corre prüfen konnte, daher kann ein Link in einer davon woandershin führen, als sein Text sagt."
 
 #. interface
 #: crates/ui-egui/src/reading/warnings.rs
@@ -17634,8 +17793,9 @@ msgstr "Dieses Bild wurde heruntergeladen, kann aber nicht angezeigt werden."
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "This removes everything Corre keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
-msgstr ""
+msgstr "Dies entfernt alles, was Corre auf diesem Computer speichert: E-Mails, Anlagen, Kontakte, Kalender und Einstellungen aller Konten, die im Anmeldeinformationsspeicher des Systems gemerkten Anmeldungen, heruntergeladene Bilder, geöffnete Anlagen und Protokolle."
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
@@ -17645,8 +17805,9 @@ msgstr "Dieser Bericht ist zu lang zum Senden: Kürzen Sie Ihren Text oder deakt
 
 #. interface
 #: crates/ui-egui/src/forms.rs
+#, fuzzy
 msgid "This rule can't be kept on the server: {why}. It runs on this computer, while Corre is open."
-msgstr ""
+msgstr "Diese Regel kann nicht auf dem Server gespeichert werden: {why}. Sie läuft auf diesem Computer, solange Corre geöffnet ist."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs
@@ -17680,8 +17841,9 @@ msgstr "Diese Synchronisierung benötigt etwa {needed}. Auf diesem Telefon sind 
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "This system has no place Corre knows for S/MIME certificates with a private key."
-msgstr ""
+msgstr "Dieses System hat keinen Ort, den Corre für S/MIME-Zertifikate mit privatem Schlüssel kennt."
 
 #. what a command says
 #: crates/engine/src/cmd/remote.rs
@@ -17835,35 +17997,51 @@ msgstr "Um eine weitere Google-Adresse hinzuzufügen, gehen Sie zurück und begi
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
+#, fuzzy
 msgid ""
 "To answer or send meetings from {address}, Corre needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Whether the answer goes as {address} or on its behalf is your organisation's choice. Until you allow it, the answer waits on this computer, and nothing is sent from your own address."
 msgstr ""
+"Um Besprechungen von {address} aus zu beantworten oder zu senden, braucht Corre Ihre Berechtigung, von freigegebenen Postfächern zu senden. Die Seite von Microsoft wird in Ihrem Browser geöffnet, um Sie einmalig zu fragen.\n"
+"\n"
+"Ob die Antwort als {address} oder in dessen Vertretung gesendet wird, entscheidet Ihre Organisation. Bis Sie es erlauben, wartet die Antwort auf diesem Computer, und von Ihrer eigenen Adresse wird nichts gesendet."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid ""
 "To change the automatic replies of {address}, Corre needs your permission to change your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Corre changes only your automatic replies and the rules of your Inbox with it, never your categories or working hours. Reading your automatic replies doesn't need it."
 msgstr ""
+"Um die automatischen Antworten von {address} zu ändern, braucht Corre Ihre Berechtigung, Ihre Postfacheinstellungen zu ändern. Die Seite von Microsoft öffnet sich in Ihrem Browser, um Sie einmal zu fragen.\n"
+"\n"
+"Corre ändert damit nur Ihre automatischen Antworten und die Regeln Ihres Posteingangs, nie Ihre Kategorien oder Arbeitszeiten. Zum Lesen Ihrer automatischen Antworten ist sie nicht nötig."
 
 #. interface
 #: crates/ui-egui/src/rule_sync.rs
+#, fuzzy
 msgid ""
 "To keep the rules of {address} on its server, where they run even while Corre is closed and show in Outlook on the web and on your phone, Corre needs your permission to change your mailbox settings, where Microsoft keeps the rules. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, your rules stay on this computer and nothing of them is sent to Microsoft."
 msgstr ""
+"Um die Regeln von {address} auf dessen Server zu speichern, wo sie auch laufen, während Corre geschlossen ist, und in Outlook im Web und auf Ihrem Telefon erscheinen, braucht Corre Ihre Berechtigung, Ihre Postfacheinstellungen zu ändern, in denen Microsoft die Regeln speichert. Die Seite von Microsoft öffnet sich in Ihrem Browser, um Sie einmal zu fragen.\n"
+"\n"
+"Bis Sie es erlauben, bleiben Ihre Regeln auf diesem Computer, und nichts davon wird an Microsoft gesendet."
 
 #. interface
 #: crates/ui-egui/src/task_sync.rs
+#, fuzzy
 msgid ""
 "To keep the tasks of {address} in step with Microsoft To Do, Corre needs your permission to read and change your To Do lists and tasks. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, tasks stay on this computer and nothing of them is sent to Microsoft."
 msgstr ""
+"Um die Aufgaben von {address} mit Microsoft To Do abzugleichen, braucht Corre Ihre Berechtigung, Ihre To-Do-Listen und Aufgaben zu lesen und zu ändern. Die Seite von Microsoft wird in Ihrem Browser geöffnet, um Sie einmalig zu fragen.\n"
+"\n"
+"Bis Sie es erlauben, bleiben Aufgaben auf diesem Computer, und nichts davon wird an Microsoft gesendet."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MailListModel.kt
@@ -17873,27 +18051,39 @@ msgstr "An mich"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
+#, fuzzy
 msgid ""
 "To open other people's calendars, Corre needs your permission to read the calendars people share with you. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "What you open is kept on this computer only: it doesn't appear in Outlook or on your other devices."
 msgstr ""
+"Um die Kalender anderer Personen zu öffnen, braucht Corre Ihre Berechtigung, die Kalender zu lesen, die Personen für Sie freigeben. Die Seite von Microsoft wird in Ihrem Browser geöffnet, um Sie einmalig zu fragen.\n"
+"\n"
+"Was Sie öffnen, wird nur auf diesem Computer gespeichert: Es erscheint weder in Outlook noch auf Ihren anderen Geräten."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
+#, fuzzy
 msgid ""
 "To send from {address}, Corre needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Whether your mail goes as {address} or on its behalf is your organisation's choice. Until you allow it, the mail waits in its Outbox, and nothing is sent from your own address."
 msgstr ""
+"Um aus {address} zu senden, benötigt Corre Ihre Erlaubnis, aus freigegebenen Postfächern zu senden. Die Microsoft-Seite öffnet sich dazu einmalig in Ihrem Browser.\n"
+"\n"
+"Ob Ihre E-Mail als {address} oder in deren Auftrag gesendet wird, entscheidet Ihre Organisation. Bis Sie es erlauben, wartet die E-Mail in ihrem Postausgang, und nichts wird von Ihrer eigenen Adresse gesendet."
 
 #. interface
 #: crates/ui-egui/src/shared_calendars.rs
+#, fuzzy
 msgid ""
 "To show the calendars of {address}, Corre needs your permission to read the calendars of shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "What you may see of a calendar is for its owner and your organisation to decide: this changes nothing about that. Until you allow it, nothing of {address}'s calendars is read."
 msgstr ""
+"Um die Kalender von {address} anzuzeigen, braucht Corre Ihre Berechtigung, die Kalender freigegebener Postfächer zu lesen. Die Seite von Microsoft wird in Ihrem Browser geöffnet, um Sie einmalig zu fragen.\n"
+"\n"
+"Was Sie von einem Kalender sehen dürfen, entscheiden sein Besitzer und Ihre Organisation: Daran ändert dies nichts. Bis Sie es erlauben, wird nichts von den Kalendern von {address} gelesen."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -18112,13 +18302,15 @@ msgstr "Was möchten Sie tun?"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+#, fuzzy
 msgid "Type your address. Corre finds your mail servers and how you sign in."
-msgstr ""
+msgstr "Geben Sie Ihre Adresse ein. Corre findet Ihre Mailserver und die Art der Anmeldung."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
+#, fuzzy
 msgid "Type your e-mail address and Corre finds the rest: Microsoft 365, Outlook.com, Google and other providers, or a mailbox on this device only"
-msgstr ""
+msgstr "Geben Sie Ihre E-Mail-Adresse ein, und Corre findet den Rest: Microsoft 365, Outlook.com, Google und andere Anbieter, oder ein Postfach nur auf diesem Gerät"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -18415,8 +18607,9 @@ msgstr "Systemeinstellung verwenden"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
+#, fuzzy
 msgid "Use system setting follows Animation effects in Windows' settings. Where Corre can't read the system's setting yet, animations play until you choose Never play."
-msgstr ""
+msgstr "Systemeinstellung verwenden folgt den Animationseffekten in den Windows-Einstellungen. Wo Corre die Systemeinstellung noch nicht lesen kann, laufen Animationen, bis Sie Nie abspielen wählen."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -18571,7 +18764,7 @@ msgstr "Wartet"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "Waiting for Corre's Google registration"
-msgstr ""
+msgstr "Warten auf die Google-Registrierung von Corre"
 
 #. interface
 #: crates/ui-egui/src/approval.rs
@@ -18677,8 +18870,9 @@ msgstr "Worum die Eingeladenen gebeten werden, entscheidet ihr Organisator."
 
 #. command label
 #: crates/ui-egui/src/lib.rs
+#, fuzzy
 msgid "What to Do When Your Organisation Has to Approve Corre"
-msgstr ""
+msgstr "Was tun, wenn Ihre Organisation Corre genehmigen muss"
 
 #. android, interface, name
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt crates/engine/src/sync_driver/favorites.rs crates/ui-egui/src/account_setup/help.rs
@@ -18768,8 +18962,9 @@ msgstr "Wo"
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Where the card says the key is: Corre doesn't fetch it."
-msgstr ""
+msgstr "Dort, wo die Karte sagt, dass der Schlüssel liegt: Corre ruft ihn nicht ab."
 
 #. interface
 #: crates/ui-egui/src/merge_contacts.rs
@@ -18785,8 +18980,9 @@ msgstr "Ob sie online stattfindet, entscheidet ihr Organisator."
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Which keys your GnuPG trusts fully, last read: {when}. It is read again when Corre comes back to the front, and by Refresh."
-msgstr ""
+msgstr "Welchen Schlüsseln Ihr GnuPG vollständig vertraut, zuletzt gelesen: {when}. Es wird erneut gelesen, wenn Corre wieder in den Vordergrund kommt, und durch Aktualisieren."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -18826,13 +19022,15 @@ msgstr "Windows-Zertifikatspeicher"
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Windows keeps the certificate and its private key in your certificate store, and asks you before Corre uses it."
-msgstr ""
+msgstr "Windows bewahrt das Zertifikat und seinen privaten Schlüssel in Ihrem Zertifikatspeicher auf und fragt Sie, bevor Corre es verwendet."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
+#, fuzzy
 msgid "Without this, the calendar uses the working hours your Microsoft 365 mailbox has, once Corre may read them. The ones above are used until then."
-msgstr ""
+msgstr "Ohne diese Option verwendet der Kalender die Arbeitszeiten Ihres Microsoft 365-Postfachs, sobald Corre sie lesen darf. Bis dahin werden die obigen verwendet."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -19067,8 +19265,9 @@ msgstr "Sie haben diesen Schlüssel als überprüft markiert."
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
+#, fuzzy
 msgid "You may be asked to sign in with Microsoft again, to let Corre read and change your mail there."
-msgstr ""
+msgstr "Möglicherweise werden Sie erneut zur Anmeldung bei Microsoft aufgefordert, damit Corre Ihre E-Mails dort lesen und ändern kann."
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
@@ -19162,7 +19361,7 @@ msgstr "Das DNS Ihrer Domain konnte nicht gefragt werden. Prüfen Sie die Netzwe
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "Your domain's DNS names no server for automatic setup. Corre still tries the usual places for your address."
-msgstr ""
+msgstr "Das DNS Ihrer Domain nennt keinen Server für die automatische Einrichtung. Corre versucht trotzdem die üblichen Stellen für Ihre Adresse."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -19171,8 +19370,9 @@ msgstr "Das DNS Ihrer Domain leitet den Namen autodiscover auf {host} weiter, ne
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Your keychain keeps the certificate and its private key, and macOS asks you before Corre uses it."
-msgstr ""
+msgstr "Ihr Schlüsselbund bewahrt das Zertifikat und seinen privaten Schlüssel auf, und macOS fragt Sie, bevor Corre es verwendet."
 
 #. what a command says
 #: crates/mobile/src/sync.rs
@@ -19200,8 +19400,9 @@ msgstr "Ihr Mailserver hat geprüft, woher diese Nachricht kam, und die Prüfung
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
+#, fuzzy
 msgid "Your mail server didn't confirm that this message came from {sender}, so Corre won't remember them: a sender's address can be faked."
-msgstr ""
+msgstr "Ihr Mailserver hat nicht bestätigt, dass diese Nachricht von {sender} stammt, daher merkt sich Corre ihn nicht: Die Adresse eines Absenders kann gefälscht sein."
 
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
@@ -19247,18 +19448,21 @@ msgstr "Ihr Name"
 
 #. interface
 #: crates/ui-egui/src/rule_sync.rs
+#, fuzzy
 msgid "Your organisation doesn't allow Corre to keep rules on the server"
-msgstr ""
+msgstr "Ihre Organisation erlaubt Corre nicht, Regeln auf dem Server zu speichern"
 
 #. interface
 #: crates/ui-egui/src/task_sync.rs
+#, fuzzy
 msgid "Your organisation doesn't allow Corre to keep tasks in step with Microsoft To Do"
-msgstr ""
+msgstr "Ihre Organisation erlaubt Corre nicht, Aufgaben mit Microsoft To Do abzugleichen"
 
 #. interface
 #: crates/ui-egui/src/shared_calendars.rs
+#, fuzzy
 msgid "Your organisation doesn't allow Corre to read shared mailboxes' calendars"
-msgstr ""
+msgstr "Ihre Organisation erlaubt Corre nicht, die Kalender freigegebener Postfächer zu lesen"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -19268,43 +19472,51 @@ msgstr "Ihre Organisation erlaubt Exchange Web Services für dieses Konto nicht.
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid "Your organisation doesn't let Corre change automatic replies"
-msgstr ""
+msgstr "Ihre Organisation erlaubt Corre nicht, automatische Antworten zu ändern"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid "Your organisation doesn't let Corre change your automatic replies. Ask your administrator."
-msgstr ""
+msgstr "Ihre Organisation erlaubt Corre nicht, Ihre automatischen Antworten zu ändern. Fragen Sie Ihren Administrator."
 
 #. interface
 #: crates/ui-egui/src/approval.rs
+#, fuzzy
 msgid "Your organisation has approved Corre"
-msgstr ""
+msgstr "Ihre Organisation hat Corre genehmigt"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
 msgid "Your organisation has approved Corre. Now sign in with your own account."
-msgstr ""
+msgstr "Ihre Organisation hat Corre genehmigt. Melden Sie sich jetzt mit Ihrem eigenen Konto an."
 
 #. what a command says
 #: crates/mobile/src/sync_api.rs
+#, fuzzy
 msgid "Your organisation has to approve Corre before you can sign in. Ask an administrator."
-msgstr ""
+msgstr "Ihre Organisation muss Corre genehmigen, bevor Sie sich anmelden können. Fragen Sie einen Administrator."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
 msgid "Your organisation has to approve Corre first"
-msgstr ""
+msgstr "Ihre Organisation muss Corre zuerst genehmigen"
 
 #. interface
 #: crates/ui-egui/src/nav.rs
+#, fuzzy
 msgid "Your organisation keeps this permission for its administrators to give. Once one of them has approved it, choose it again here. Until then the Favorites kept in Corre are shown."
-msgstr ""
+msgstr "Ihre Organisation behält das Erteilen dieser Berechtigung ihren Administratoren vor. Sobald einer von ihnen sie genehmigt hat, wählen Sie sie hier erneut. Bis dahin werden die in Corre gespeicherten Favoriten angezeigt."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
 msgid "Your organisation lets only an administrator approve a new program, and none has approved Corre yet. Nothing is wrong with your account or your password."
-msgstr ""
+msgstr "In Ihrer Organisation darf nur ein Administrator ein neues Programm genehmigen, und noch keiner hat Corre genehmigt. Mit Ihrem Konto und Ihrem Kennwort ist alles in Ordnung."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -19332,8 +19544,9 @@ msgstr "In Ihrer Organisation darf dann nur ein Administrator ein neues Programm
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid "Your organisation's administrator has to approve Corre changing automatic replies once: File › Info"
-msgstr ""
+msgstr "Der Administrator Ihrer Organisation muss einmalig genehmigen, dass Corre automatische Antworten ändert: Datei › Info"
 
 #. interface
 #: crates/ui-egui/src/rule_sync.rs
@@ -19385,8 +19598,9 @@ msgstr "Die Richtlinien Ihrer Organisation erlauben dies für Ihr Konto nicht. D
 
 #. interface
 #: crates/ui-egui/src/security.rs
+#, fuzzy
 msgid "Your own certificates and keys are used by Corre's desktop program: here Digital signatures are checked, and nothing is signed or decrypted."
-msgstr ""
+msgstr "Ihre eigenen Zertifikate und Schlüssel werden vom Desktop-Programm von Corre verwendet: Hier werden digitale Signaturen geprüft, und es wird nichts signiert oder entschlüsselt."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -19875,8 +20089,9 @@ msgstr "aus E-Mails gesammelt"
 
 #. why a command can't run
 #: crates/engine/src/gmail.rs
+#, fuzzy
 msgid "comes once Google has reviewed Corre"
-msgstr ""
+msgstr "kommt, sobald Google Corre geprüft hat"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/lib.rs
@@ -20067,13 +20282,15 @@ msgstr "liegt außerhalb des Ordners, der geleert wird: unberührt gelassen"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "is part of a mailbox you opened from outside Corre's own folder: it is yours and was not touched"
-msgstr ""
+msgstr "gehört zu einem Postfach, das Sie von außerhalb des eigenen Ordners von Corre geöffnet haben: Es gehört Ihnen und wurde nicht angetastet"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "isn't a folder Corre keeps its data in: left alone"
-msgstr ""
+msgstr "ist kein Ordner, in dem Corre seine Daten aufbewahrt: unberührt gelassen"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -20887,8 +21104,9 @@ msgstr "das ist nicht das Kennwort dieser .pst-Datei: Es wurde nichts importiert
 
 #. interface
 #: crates/ui-egui/src
+#, fuzzy
 msgid "that mailbox is open in another Corre window; close it there first"
-msgstr ""
+msgstr "dieses Postfach ist in einem anderen Corre-Fenster geöffnet; schließen Sie es zuerst dort"
 
 #. what a command says
 #: crates/engine/src/cmd/compose.rs
@@ -21450,8 +21668,9 @@ msgstr "Der Server hat ein Passwort angenommen, das nicht gesendet wurde"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
+#, fuzzy
 msgid "the server and Corre found no encryption in common; often the server offers only older encryption (CBC suites) that Corre doesn't use, and its administrator can turn on the AES-GCM suites"
-msgstr ""
+msgstr "Server und Corre haben keine gemeinsame Verschlüsselung gefunden; oft bietet der Server nur ältere Verschlüsselung (CBC-Suiten) an, die Corre nicht verwendet, und sein Administrator kann die AES-GCM-Suiten aktivieren"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/imap/idle.rs crates/proto/src/imap/mod.rs crates/proto/src/imap/status.rs
@@ -21617,8 +21836,9 @@ msgstr "Der Server bietet keine Möglichkeit, sich mit einem Zugriffstoken anzum
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
+#, fuzzy
 msgid "the server offers only older encryption (CBC suites) that Corre doesn't use; its administrator can turn on the AES-GCM suites"
-msgstr ""
+msgstr "der Server bietet nur ältere Verschlüsselung (CBC-Suiten) an, die Corre nicht verwendet; sein Administrator kann die AES-GCM-Suiten aktivieren"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
@@ -21694,13 +21914,15 @@ msgstr "Der Server hat als Antwort auf einen Befehl zu viel gesendet"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/imap/mod.rs
+#, fuzzy
 msgid "the server sent {claimed} bytes in one piece, more than the {mb} MB Corre accepts"
-msgstr ""
+msgstr "Der Server hat {claimed} Byte in einem Stück gesendet, mehr als die {mb} MB, die Corre annimmt"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/line.rs
+#, fuzzy
 msgid "the server sent {n} bytes in one piece, more than Corre accepts"
-msgstr ""
+msgstr "Der Server hat {n} Byte in einem Stück gesendet, mehr als Corre annimmt"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
@@ -22205,15 +22427,17 @@ msgstr "die seine E-Mails sendet: Senden Sie diese Nachricht von einem anderen K
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgctxt "why automatic replies weren't changed"
 msgid "Corre needs your permission first (File › Info › Ask again)."
-msgstr ""
+msgstr "Corre braucht zuerst Ihre Berechtigung (Datei › Info › Erneut fragen)."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgctxt "why automatic replies weren't changed"
 msgid "Corre wasn't allowed to change them."
-msgstr ""
+msgstr "Corre durfte sie nicht ändern."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -22224,9 +22448,10 @@ msgstr "Microsoft nimmt Ihre Anmeldung nicht mehr an."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgctxt "why automatic replies weren't changed"
 msgid "sign in again to let Corre read them (File › Info)."
-msgstr ""
+msgstr "melden Sie sich erneut an, damit Corre sie lesen kann (Datei › Info)."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -22237,9 +22462,10 @@ msgstr "Sie arbeiten offline."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgctxt "why automatic replies weren't changed"
 msgid "your organisation doesn't let Corre change them."
-msgstr ""
+msgstr "Ihre Organisation erlaubt Corre nicht, sie zu ändern."
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
@@ -22250,15 +22476,17 @@ msgstr "Auf diesem Desktop antwortet kein Benachrichtigungsdienst."
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
+#, fuzzy
 msgctxt "why desktop alerts can't be shown"
 msgid "this copy doesn't run from the Corre app."
-msgstr ""
+msgstr "Diese Kopie läuft nicht aus der Corre-App."
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
+#, fuzzy
 msgctxt "why desktop alerts can't be shown"
 msgid "this copy of Corre wasn't installed with its installer (.msi), so Windows doesn't know it."
-msgstr ""
+msgstr "Diese Kopie von Corre wurde nicht mit ihrem Installationsprogramm (.msi) installiert, daher kennt Windows sie nicht."
 
 #. interface
 #: crates/ui-egui/src/send_later.rs
@@ -22292,8 +22520,9 @@ msgstr "{account} konnte nicht zu Microsoft Graph wechseln: {why}"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
+#, fuzzy
 msgid "{account} is switching to Microsoft Graph, but Corre can't reach its IMAP server to send what is waiting there first."
-msgstr ""
+msgstr "{account} wechselt zu Microsoft Graph, aber Corre erreicht seinen IMAP-Server nicht, um zuerst zu senden, was dort wartet."
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
@@ -22569,8 +22798,9 @@ msgstr "{large} große Nachrichten werden beim Öffnen heruntergeladen"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid "{line} · Corre may change them"
-msgstr ""
+msgstr "{line} · Corre darf sie ändern"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -22747,8 +22977,9 @@ msgstr "{name} ist der Name einer Person, die Sie kennen, aber diese Nachricht k
 
 #. what a command says
 #: crates/engine/src/cmd/file.rs
+#, fuzzy
 msgid "{name} isn't a Corre mailbox"
-msgstr ""
+msgstr "{name} ist kein Corre-Postfach"
 
 #. what a command says
 #: crates/engine/src/cmd/graph_switch.rs
@@ -22890,8 +23121,9 @@ msgstr "{name}: keine Nachrichtendatei"
 
 #. what a command says
 #: crates/engine/src/io.rs
+#, fuzzy
 msgid "{name}: not a message, calendar or contact file Corre reads"
-msgstr ""
+msgstr "{name}: keine Nachrichten-, Kalender- oder Kontaktdatei, die Corre lesen kann"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -23877,8 +24109,9 @@ msgstr "{said}; {left}{more}"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
+#, fuzzy
 msgid "{saving} · Corre closes when it is done"
-msgstr ""
+msgstr "{saving} · Corre wird danach beendet"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -23970,8 +24203,9 @@ msgstr "{what} ({already})"
 
 #. what a command says
 #: crates/engine/src/cmd/account.rs
+#, fuzzy
 msgid "{who} was added by a newer version of Corre, {then}"
-msgstr ""
+msgstr "{who} wurde von einer neueren Version von Corre hinzugefügt, {then}"
 
 #. interface
 #: crates/ui-egui/src/import_pst.rs
@@ -23981,8 +24215,9 @@ msgstr "{why} Was zuvor eingegangen ist, bleibt; importieren Sie die Datei erneu
 
 #. interface
 #: crates/ui-egui/src/lib.rs
+#, fuzzy
 msgid "{why}, so sign-ins aren't remembered: Corre asks again each time it starts."
-msgstr ""
+msgstr "{why}, daher werden Anmeldungen nicht gespeichert: Corre fragt bei jedem Start erneut."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs

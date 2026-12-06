@@ -85,13 +85,12 @@ impl State {
     }
 }
 pub fn suggestion(m: &Message) -> Suggestion {
-    let header = |name: &str| m.headers.iter().find(|(n, _)| n.eq_ignore_ascii_case(name)).map(|(_, v)| v.as_str());
     suggest(Headers {
         from: &m.from.email,
         subject: &m.subject,
-        has_list_header: header("List-Id").is_some() || header("List-Unsubscribe").is_some(),
-        auto_submitted: header("Auto-Submitted").is_some_and(|v| !v.eq_ignore_ascii_case("no")),
-        bulk_precedence: header("Precedence").is_some_and(|v| matches!(v.to_ascii_lowercase().as_str(), "bulk" | "list" | "junk")),
+        has_list_header: m.has_header("List-Id") || m.has_header("List-Unsubscribe"),
+        auto_submitted: m.header("Auto-Submitted").is_some_and(|v| !v.eq_ignore_ascii_case("no")),
+        bulk_precedence: m.header("Precedence").is_some_and(|v| matches!(v.to_ascii_lowercase().as_str(), "bulk" | "list" | "junk")),
     })
 }
 

@@ -253,16 +253,30 @@ fn cmd_deny() -> Result<(), String> {
 /// tests it selects, a nextest filter such as `rdeps(=mailcraft-model)`; empty or unset, all of
 /// them. nextest doesn't run doc-tests, and the workspace has none: `cargo test --doc` runs only
 /// when one appears (`doctests.rs`), so a new one is never silently skipped.
+/// A made-up Microsoft application id for test builds. The sign-in tests need one compiled in (a
+/// build without one has no Microsoft sign-in, and they wait for a page that never opens); release
+/// builds keep whatever `.cargo/config.toml` or the environment gives (none, by default).
+const TEST_MS_CLIENT_ID: &str = "00000000-0000-0000-0000-000000000000";
+
+/// `cargo` for running the tests: [`TEST_MS_CLIENT_ID`] unless an id is set already.
+fn test_cargo() -> Command {
+    let mut c = cargo();
+    if std::env::var("MAILCRAFT_MS_CLIENT_ID").map_or(true, |v| v.trim().is_empty()) {
+        c.env("MAILCRAFT_MS_CLIENT_ID", TEST_MS_CLIENT_ID);
+    }
+    c
+}
+
 fn cmd_test() -> Result<(), String> {
     let nextest = cargo().args(["nextest", "--version"]).output().map(|o| o.status.success()).unwrap_or(false);
     if !nextest {
-        let mut c = cargo();
+        let mut c = test_cargo();
         c.args(["test", "--locked", "--workspace"]);
         return run(c, "cargo test --locked --workspace");
     }
     let filter = std::env::var("XTASK_TEST_FILTER").unwrap_or_default();
     let filter = filter.trim();
-    let mut c = cargo();
+    let mut c = test_cargo();
     c.args(["nextest", "run", "--locked", "--workspace", "--no-fail-fast"]);
     if filter.is_empty() {
         eprintln!("test: every test (no XTASK_TEST_FILTER)");
@@ -278,7 +292,7 @@ fn cmd_test() -> Result<(), String> {
         return Ok(());
     }
     eprintln!("test: doc-tests found ({}), running them", doctests.join(", "));
-    let mut c = cargo();
+    let mut c = test_cargo();
     c.args(["test", "--locked", "--workspace", "--doc"]);
     run(c, "cargo test --locked --workspace --doc")
 }
