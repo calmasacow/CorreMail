@@ -6,7 +6,7 @@
 
 use std::time::Instant;
 
-use corre_core::{query, Address, Destination};
+use corre_core::{Address, Destination, query};
 use corre_store::{NewMessage, Store};
 
 const N: u32 = 100_000;

@@ -17,8 +17,8 @@
 //! lose their mail. Asking is the only honest option.
 
 use anyhow::Result;
-use corre_core::{outbox::backoff_secs, AccountId, Op, OpKind};
-use rusqlite::{params, OptionalExtension};
+use corre_core::{AccountId, Op, OpKind, outbox::backoff_secs};
+use rusqlite::{OptionalExtension, params};
 
 use crate::Store;
 

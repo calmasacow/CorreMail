@@ -1,8 +1,8 @@
-use crate::backend::{field, Backend};
-use anyhow::{bail, ensure, Context, Result};
+use crate::backend::{Backend, field};
+use anyhow::{Context, Result, bail, ensure};
 use corre_pim::{Collection, Contact, Event, EventTime, Kind, Record, Store};
 use rusqlite::OptionalExtension;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 pub fn initialize(backend: &Backend) -> Result<()> {
     let store = Store::new(backend.store.conn())?;
@@ -110,7 +110,9 @@ pub fn dispatch(backend: &mut Backend, action: &str, p: Value) -> Result<Value> 
                             return Ok(prior);
                         }
                     }
-                    bail!("All-day edits require start_date/end_date YYYY-MM-DD; end date is exclusive")
+                    bail!(
+                        "All-day edits require start_date/end_date YYYY-MM-DD; end date is exclusive"
+                    )
                 } else {
                     Ok(EventTime::Utc(value))
                 }
@@ -503,8 +505,10 @@ mod tests {
             "INSERT INTO account_connections VALUES(?1,?2)",
             rusqlite::params![account, config.to_string()],
         )?;
-        let calendar="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Test//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:invite-test\r\nDTSTART:20261103T180000Z\r\nDTEND:20261103T190000Z\r\nSUMMARY:Review\r\nORGANIZER:mailto:owner@example.com\r\nATTENDEE:mailto:alice@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
-        let raw=format!("From: owner@example.com\r\nTo: alice@example.com\r\nMessage-ID: <invite@example.com>\r\nContent-Type: text/calendar; method=REQUEST; charset=utf-8\r\n\r\n{calendar}");
+        let calendar = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Test//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:invite-test\r\nDTSTART:20261103T180000Z\r\nDTEND:20261103T190000Z\r\nSUMMARY:Review\r\nORGANIZER:mailto:owner@example.com\r\nATTENDEE:mailto:alice@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+        let raw = format!(
+            "From: owner@example.com\r\nTo: alice@example.com\r\nMessage-ID: <invite@example.com>\r\nContent-Type: text/calendar; method=REQUEST; charset=utf-8\r\n\r\n{calendar}"
+        );
         let id = backend.store.upsert_message(
             &corre_store::NewMessage {
                 account,
@@ -535,19 +539,23 @@ mod tests {
         )?;
         let revision = result["event"]["revision"].as_i64().unwrap();
         assert_eq!(backend.store.pending_count(account)?, 1);
-        assert!(respond(
-            &backend,
-            &json!({"account":account,"id":id,"response":"ACCEPTED"})
-        )?["duplicate"]
-            .as_bool()
-            .unwrap());
+        assert!(
+            respond(
+                &backend,
+                &json!({"account":account,"id":id,"response":"ACCEPTED"})
+            )?["duplicate"]
+                .as_bool()
+                .unwrap()
+        );
         assert_eq!(backend.store.pending_count(account)?, 1);
         assert_eq!(invite_revision(&backend, calendar)?, Some(revision));
-        assert!(respond(
-            &backend,
-            &json!({"account":account,"id":id,"response":"DECLINED","revision":revision-1})
-        )
-        .is_err());
+        assert!(
+            respond(
+                &backend,
+                &json!({"account":account,"id":id,"response":"DECLINED","revision":revision-1})
+            )
+            .is_err()
+        );
         assert_eq!(backend.store.pending_count(account)?, 1);
         let count: i64 =
             backend
@@ -559,9 +567,10 @@ mod tests {
             .store
             .draft_wire(account, result["draft_id"].as_i64().unwrap())?;
         let parsed = mail_parser::MessageParser::new().parse(&wire).unwrap();
-        assert!(parsed.parts().any(|p| p
-            .content_type()
-            .is_some_and(|c| c.attribute("method") == Some("REPLY"))));
+        assert!(parsed.parts().any(|p| {
+            p.content_type()
+                .is_some_and(|c| c.attribute("method") == Some("REPLY"))
+        }));
         Ok(())
     }
 }

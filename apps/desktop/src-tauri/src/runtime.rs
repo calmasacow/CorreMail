@@ -1,9 +1,9 @@
 use crate::{
-    backend::{account, field, AccountConfig, Backend, SERVICE},
+    backend::{AccountConfig, Backend, SERVICE, account, field},
     network,
 };
-use anyhow::{ensure, Context, Result};
-use serde_json::{json, Value};
+use anyhow::{Context, Result, ensure};
+use serde_json::{Value, json};
 use std::{
     collections::{HashMap, HashSet},
     path::PathBuf,
@@ -279,9 +279,11 @@ mod auth_tests {
             },
         );
         for action in ["auth_start", "update_account"] {
-            assert!(dispatch_inner(state.clone(), action, json!({"account":1}))
-                .await
-                .is_err());
+            assert!(
+                dispatch_inner(state.clone(), action, json!({"account":1}))
+                    .await
+                    .is_err()
+            );
         }
         // A completion marker also excludes a new sign-in until cleanup.
         let pending = state

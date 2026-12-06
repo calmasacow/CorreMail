@@ -7,7 +7,9 @@ pub mod secret;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("OS keyring unavailable or locked; unlock your keychain and ensure Secret Service is running: {0}")]
+    #[error(
+        "OS keyring unavailable or locked; unlock your keychain and ensure Secret Service is running: {0}"
+    )]
     Keyring(#[from] keyring::Error),
     #[error("invalid authentication configuration: {0}")]
     Configuration(&'static str),

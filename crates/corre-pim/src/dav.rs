@@ -1,9 +1,10 @@
 use crate::{Record, Store};
-use anyhow::{bail, ensure, Context, Result};
-use quick_xml::{events::Event as XmlEvent, Reader};
+use anyhow::{Context, Result, bail, ensure};
+use quick_xml::{Reader, events::Event as XmlEvent};
 use reqwest::{
+    Method, StatusCode, Url,
     blocking::{Client, RequestBuilder, Response},
-    header, Method, StatusCode, Url,
+    header,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -455,7 +456,9 @@ mod tests {
         assert!(parse_inventory("<multistatus><response>").is_err());
         assert!(parse_inventory("<!DOCTYPE multistatus><multistatus/>").is_err());
         assert!(strong_etag("W/\"weak\"").is_err());
-        let items=parse_inventory("<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/cal/a&amp;b.ics</d:href><d:propstat><d:prop><d:getetag>&quot;a&amp;b&quot;</d:getetag></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>")?;
+        let items = parse_inventory(
+            "<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/cal/a&amp;b.ics</d:href><d:propstat><d:prop><d:getetag>&quot;a&amp;b&quot;</d:getetag></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>",
+        )?;
         assert_eq!(items[0].href, "/cal/a&b.ics");
         assert_eq!(items[0].etag.as_deref(), Some("\"a&b\""));
         Ok(())

@@ -1,10 +1,10 @@
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{Context, Result, bail, ensure};
 use base64::Engine;
-use corre_core::{compose::Draft, query, triage::Stack, Address, Destination, SenderVerdict};
+use corre_core::{Address, Destination, SenderVerdict, compose::Draft, query, triage::Stack};
 use corre_store::{NewMessage, Store};
-use rusqlite::{params, OptionalExtension};
-use serde::{de::DeserializeOwned, Deserialize, Serialize};
-use serde_json::{json, Value};
+use rusqlite::{OptionalExtension, params};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
+use serde_json::{Value, json};
 use std::path::PathBuf;
 
 pub const SERVICE: &str = "com.corre.desktop";
@@ -428,7 +428,12 @@ impl Backend {
             config.transport == old.transport,
             "Changing transport requires a new account"
         );
-        ensure!(config.auth_kind==old.auth_kind && config.oauth_provider==old.oauth_provider && config.oauth_client_id==old.oauth_client_id,"Change authentication through provider sign-in; reconnect cannot replace OAuth identity settings");
+        ensure!(
+            config.auth_kind == old.auth_kind
+                && config.oauth_provider == old.oauth_provider
+                && config.oauth_client_id == old.oauth_client_id,
+            "Change authentication through provider sign-in; reconnect cannot replace OAuth identity settings"
+        );
         let password = p["password"].as_str().unwrap_or("");
         let tx = self.store.conn().unchecked_transaction()?;
         ensure!(
@@ -469,7 +474,9 @@ impl Backend {
             )
         } else {
             let filter=match view {"reply_later"=>"m.reply_later=1".to_string(),"set_aside"=>"m.set_aside=1".to_string(),"sent"=>"m.folder IN (SELECT json_extract(config,'$.sent_folder') FROM account_connections WHERE account=m.account)".to_string(),"all"=>"1=1".to_string(),"imbox"|"feed"|"paper_trail"|"screener"=>format!("m.folder='INBOX' AND m.destination='{view}'"),_=>bail!("Unknown mail view")};
-            let where_clause=format!("FROM messages m LEFT JOIN senders s ON s.account=m.account AND s.address=m.from_addr WHERE m.account=?1 AND {filter} AND (s.verdict IS NULL OR s.verdict<>'dismiss')");
+            let where_clause = format!(
+                "FROM messages m LEFT JOIN senders s ON s.account=m.account AND s.address=m.from_addr WHERE m.account=?1 AND {filter} AND (s.verdict IS NULL OR s.verdict<>'dismiss')"
+            );
             let total = self.store.conn().query_row(
                 &format!("SELECT COUNT(*) {where_clause}"),
                 params![account],

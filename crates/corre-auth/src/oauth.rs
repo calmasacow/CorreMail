@@ -1,7 +1,7 @@
-use crate::{secret, Error, Result};
+use crate::{Error, Result, secret};
 use oauth2::{
-    basic::BasicClient, AuthUrl, AuthorizationCode, ClientId, CsrfToken, PkceCodeChallenge,
-    PkceCodeVerifier, RedirectUrl, RefreshToken, Scope, TokenResponse, TokenUrl,
+    AuthUrl, AuthorizationCode, ClientId, CsrfToken, PkceCodeChallenge, PkceCodeVerifier,
+    RedirectUrl, RefreshToken, Scope, TokenResponse, TokenUrl, basic::BasicClient,
 };
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -9,7 +9,7 @@ use subtle::ConstantTimeEq;
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::TcpListener,
-    time::{timeout_at, Instant},
+    time::{Instant, timeout_at},
 };
 use url::Url;
 
@@ -331,11 +331,13 @@ mod tests {
             Err(Error::Denied)
         ));
         assert!(callback("POST /oauth/callback?state=s&code=c HTTP/1.1", "s").is_err());
-        assert!(Provider::Microsoft {
-            tenant: "common/../../evil".into()
-        }
-        .endpoints()
-        .is_err());
+        assert!(
+            Provider::Microsoft {
+                tenant: "common/../../evil".into()
+            }
+            .endpoints()
+            .is_err()
+        );
     }
     async fn send_callback(pending: &Pending, query: &str) -> tokio::net::TcpStream {
         let mut stream = tokio::net::TcpStream::connect(pending.listener.local_addr().unwrap())
@@ -354,9 +356,10 @@ mod tests {
     async fn exchanges_pkce_with_local_mock_only() {
         let mock = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let (url, mut pending) = begin(config()).await.unwrap();
-        assert!(url
-            .query_pairs()
-            .any(|(k, v)| k == "code_challenge_method" && v == "S256"));
+        assert!(
+            url.query_pairs()
+                .any(|(k, v)| k == "code_challenge_method" && v == "S256")
+        );
         pending.token_endpoint = format!("http://{}/token", mock.local_addr().unwrap());
         let verifier = pending.verifier.secret().clone();
         let state = pending.state.secret().clone();

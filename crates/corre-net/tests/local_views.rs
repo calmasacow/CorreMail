@@ -1,5 +1,5 @@
 //! The normal desktop policy must never emit metadata writes while browsing.
-use corre_core::{triage::Stack, Address, Destination, SenderVerdict};
+use corre_core::{Address, Destination, SenderVerdict, triage::Stack};
 use corre_net::imap;
 use corre_store::Store;
 use tokio::{
@@ -16,7 +16,7 @@ async fn browse_preserves_server_and_local_overlays() -> anyhow::Result<()> {
         let (read, mut write) = stream.into_split();
         let mut lines = BufReader::new(read).lines();
         write.write_all(b"* OK test\r\n").await?;
-        let raw="From: sender@example.test\r\nTo: me@example.test\r\nSubject: Folder message\r\nMessage-ID: <folder@test>\r\n\r\nBody\r\n";
+        let raw = "From: sender@example.test\r\nTo: me@example.test\r\nSubject: Folder message\r\nMessage-ID: <folder@test>\r\n\r\nBody\r\n";
         while let Some(line) = lines.next_line().await? {
             let (tag, command) = line.split_once(' ').unwrap();
             let command = command.to_uppercase();
@@ -101,12 +101,14 @@ async fn browse_preserves_server_and_local_overlays() -> anyhow::Result<()> {
     let message = store.message(account, id)?;
     assert_eq!(message.destination, Destination::Feed);
     assert_eq!(message.renamed_subject.as_deref(), Some("Local title"));
-    assert!(store
-        .conn()
-        .query_row("SELECT set_aside FROM messages WHERE id=?1", [id], |r| r
-            .get::<_, bool>(
-            0
-        ))?);
+    assert!(
+        store
+            .conn()
+            .query_row("SELECT set_aside FROM messages WHERE id=?1", [id], |r| r
+                .get::<_, bool>(
+                0
+            ))?
+    );
     store.mark_seen(id, true)?;
     assert_eq!(
         store.pending_count(account)?,

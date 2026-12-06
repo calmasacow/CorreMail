@@ -1,7 +1,8 @@
 [package]
 name = "corre-jmap"
-version = "0.1.0"
-edition = "2021"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
 license = "MIT"
 
 [dependencies]
@@ -10,7 +11,7 @@ corre-core = { path = "../corre-core" }
 corre-store = { path = "../corre-store" }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-webpki-roots-no-provider"] }
 rustls = { version = "0.23.48", default-features = false, features = ["std", "tls12", "aws_lc_rs"] }
-rusqlite = "0.37"
+rusqlite = "0.43"
 serde_json = "1"
 mail-parser = "1.0.1"
 mail-builder = "2.0.1"
