@@ -60,7 +60,7 @@ pub struct Context<'a> {
     /// The mailbox came from a file whose accounts nobody has confirmed (C1): nothing reaches a
     /// server, no remembered secret is read, and a manual round is refused.
     pub unconfirmed: bool,
-    /// The owner removed all MunkiMail's data: no secret is kept again.
+    /// The owner removed all Corre's data: no secret is kept again.
     pub data_removed: bool,
     /// Whether another job of the front end (the calendar's) is at work for an account: its run
     /// waits in line until that has ended. `None`: no other job.

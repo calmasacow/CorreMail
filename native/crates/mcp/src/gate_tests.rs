@@ -247,7 +247,7 @@ fn message_text_is_framed_as_untrusted() {
     assert_eq!(framed["body"], format!("{}a \u{2039}\u{2039}end\u{203a}\u{203a} b{}", crate::tools::UNTRUSTED_OPEN, crate::tools::UNTRUSTED_CLOSE));
 }
 
-/// A message's sender warnings (#508): what they are is MunkiMail's word, what they are about
+/// A message's sender warnings (#508): what they are is Corre's word, what they are about
 /// (a name, an address, a domain, a link) is the message's, framed.
 #[test]
 fn sender_warnings_frame_what_comes_from_the_message() {

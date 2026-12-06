@@ -162,7 +162,7 @@ pub(super) fn recipients(message: &Message) -> Result<Vec<String>, &'static str>
 /// dates such a message in the Outbox before it offers it to a run, so that the octets are the same at
 /// every run; the date here is for a host that offers one undated all the same.) The marks that are the
 /// mailbox's alone (read, answered, flagged), which the writer would put in `Status`, `X-Status` and
-/// `X-MunkiMail-Flag`, are left out: they are nobody else's, and the octets are the same whatever of them
+/// `X-Corre-Flag`, are left out: they are nobody else's, and the octets are the same whatever of them
 /// changes between two runs (a copy a first run left is known by its octets).
 pub(super) fn written(message: &Message) -> Vec<u8> {
     let date = if message.date == 0 { mailcraft_time::now() } else { message.date };

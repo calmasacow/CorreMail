@@ -29,13 +29,13 @@ impl Backend {
         let sync = MenuItem::with_id("mailcraft.tray.sync", sync, true, None);
         let quit = MenuItem::with_id("mailcraft.tray.quit", quit, true, None);
         let build = || -> Result<TrayIcon, Box<dyn std::error::Error>> {
-            let image = crate::app_icon().ok_or("MunkiMail icon couldn't be read")?;
+            let image = crate::app_icon().ok_or("Corre icon couldn't be read")?;
             let image = tray_icon::Icon::from_rgba(image.rgba, image.width, image.height)?;
             let menu = Menu::new();
             menu.append_items(&[&show, &sync, &PredefinedMenuItem::separator(), &quit])?;
             Ok(TrayIconBuilder::new()
                 .with_icon(image)
-                .with_tooltip("MunkiMail")
+                .with_tooltip("Corre")
                 .with_menu(Box::new(menu))
                 .with_menu_on_left_click(cfg!(target_os = "macos"))
                 .build()?)
@@ -43,7 +43,7 @@ impl Backend {
         let icon = match build() {
             Ok(icon) => Some(icon),
             Err(e) => {
-                log::warn!("system tray unavailable; closing will exit MunkiMail: {e}");
+                log::warn!("system tray unavailable; closing will exit Corre: {e}");
                 None
             }
         };

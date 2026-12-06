@@ -129,7 +129,7 @@ pub(crate) fn account_detail(app: &MailApp, a: &mailcraft_model::Account) -> Str
         // An Exchange server account names its server, and says why it isn't kept in step.
         AccountKind::Exchange => ews_line(app, a),
         // Kept as its file has it: this version neither sends nor receives with it.
-        AccountKind::Unknown => tl!("Added by a newer version of MunkiMail: send and receive with it there").to_string(),
+        AccountKind::Unknown => tl!("Added by a newer version of Corre: send and receive with it there").to_string(),
         AccountKind::Imap => {
             let servers = format!(
                 "{} · {}",
@@ -198,11 +198,11 @@ fn info(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
             // An account kept in step through Graph gets its mail that way too: without it, none.
             let link = if a.kind == AccountKind::Microsoft {
                 ui.link(tl!("Connect to Microsoft (mail, calendar and contacts)")).on_hover_text(tl!(
-                    "Sign in once more to let MunkiMail read and change your mail, send, and show your calendar and contacts through Microsoft."
+                    "Sign in once more to let Corre read and change your mail, send, and show your calendar and contacts through Microsoft."
                 ))
             } else {
                 ui.link(tl!("Connect calendar and contacts")).on_hover_text(tl!(
-                    "Sign in once more to let MunkiMail send through Microsoft and show your calendar and contacts. Mail works without it."
+                    "Sign in once more to let Corre send through Microsoft and show your calendar and contacts. Mail works without it."
                 ))
             };
             if link.clicked() {
@@ -300,7 +300,7 @@ fn info(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
             });
             ui.add_space(4.0);
         }
-        // Where the automatic replies stand, and whether MunkiMail may change them, with a way
+        // Where the automatic replies stand, and whether Corre may change them, with a way
         // to sign in again or to ask for that permission again.
         if let Some((line, again)) = app.auto_replies_line(a.id) {
             ui.horizontal(|ui| {
@@ -360,7 +360,7 @@ fn info(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
         "account",
         tl!("Add Account"),
         tl!(
-            "Type your e-mail address and MunkiMail finds the rest: Microsoft 365, Outlook.com, Google and other providers, or a mailbox on this device only"
+            "Type your e-mail address and Corre finds the rest: Microsoft 365, Outlook.com, Google and other providers, or a mailbox on this device only"
         ),
         t,
     ) {
@@ -412,7 +412,7 @@ fn info(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     if tile(ui, "categorize", tl!("Categories"), tl!("Names and colours for sorting mail, events, people and tasks"), t) {
         let _ = app.run("ui.dialog", json!({"name": "categories"}));
     }
-    // Everything MunkiMail keeps here, gone (#177).
+    // Everything Corre keeps here, gone (#177).
     crate::data_removal::section(app, ui, t);
 }
 
@@ -671,14 +671,14 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     {
         let mut on = app.ui.close_to_tray;
         let switch = ui.checkbox(&mut on, tl!("Close to system tray")).on_hover_text(tl!(
-            "Keep MunkiMail running for mail and reminders when you close its window. Click its icon beside the clock to show it again, or choose Quit from the icon's menu. If no system tray is available, closing exits MunkiMail."
+            "Keep Corre running for mail and reminders when you close its window. Click its icon beside the clock to show it again, or choose Quit from the icon's menu. If no system tray is available, closing exits Corre."
         ));
         app.hit.add("optionCloseToTray", 0, switch.rect);
         if switch.changed() {
             let _ = app.run("ui.closeToTray", json!({"value": on}));
         }
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-        ui.label(tl!("On Wayland, restart MunkiMail after enabling this option. A reachable X11/XWayland server and a system tray are required."));
+        ui.label(tl!("On Wayland, restart Corre after enabling this option. A reachable X11/XWayland server and a system tray are required."));
     }
     row(ui, tl!("Interface theme"), |ui| {
         let cur = app.ui.theme;
@@ -730,7 +730,7 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
         });
         animations = combo.response.rect;
         combo.response.on_hover_text(tl!(
-            "Use system setting follows Animation effects in Windows' settings. Where MunkiMail can't read the system's setting yet, animations play until you choose Never play."
+            "Use system setting follows Animation effects in Windows' settings. Where Corre can't read the system's setting yet, animations play until you choose Never play."
         ));
     });
     app.hit.add("optionAnimations", 0, animations);
@@ -863,7 +863,7 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     if ui
         .checkbox(&mut remember, tl!("Remember passwords and sign-ins on this computer"))
         .on_hover_text(tl!(
-            "Kept in the system's credential store, never in the mailbox or its settings. Without it you sign in again each time MunkiMail starts."
+            "Kept in the system's credential store, never in the mailbox or its settings. Without it you sign in again each time Corre starts."
         ))
         .changed()
     {
@@ -887,7 +887,7 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     row(ui, tl!("Google Desktop application ID"), |ui| {
         let mut id = app.ui.google_client_id.clone();
         let hint = if app.services.google_client_id.is_empty() {
-            tl!("Waiting for MunkiMail's Google registration")
+            tl!("Waiting for Corre's Google registration")
         } else {
             tl!("The one this build came with")
         };
@@ -1027,7 +1027,7 @@ fn time_zones(app: &mut MailApp, ui: &mut Ui, prefs: &mailcraft_engine::Prefs) {
     });
 }
 
-/// Everyone who has worked on MunkiMail, on GitHub.
+/// Everyone who has worked on Corre, on GitHub.
 pub(crate) const CONTRIBUTORS_LINK: &str = "https://github.com/UCS-Care-Group/mailcraft/graphs/contributors";
 
 /// The line of About that credits the people who made the program: a link to the project's
@@ -1045,7 +1045,7 @@ pub(crate) fn contributors(ui: &mut Ui) {
 }
 
 fn about(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
-    heading(ui, tl!("About MunkiMail"), t);
+    heading(ui, tl!("About Corre"), t);
     ui.label(egui::RichText::new(crate::i18n::fmt(tl!("Version {version}"), &[("version", env!("CARGO_PKG_VERSION"))])).color(t.text_dim));
     ui.label(tl!(
         "Mail, calendar, people and tasks, written from scratch in Rust. It runs natively on macOS, Windows, Linux and BSD, and in the browser."

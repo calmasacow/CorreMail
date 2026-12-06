@@ -1,0 +1,114 @@
+name: macOS signed build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  # Same-repo PRs get secrets, so changes to the signing path are tested end to end.
+  pull_request:
+    paths:
+      - '.github/workflows/macos-release.yml'
+      - 'native/packaging/macos/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-release-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: native
+
+jobs:
+  macos:
+    # ponytail: Apple Silicon only. For Intel Macs too, pass --arch universal to package.sh and add
+    # x86_64-apple-darwin to the toolchain targets (about twice the build time).
+    runs-on: macos-latest
+    timeout-minutes: 120
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.98.1
+          targets: aarch64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+          shared-key: macos-release
+      - name: Write App Store Connect API key
+        env:
+          KEY: ${{ secrets.APPLE_API_KEY }}
+        run: |
+          key="$RUNNER_TEMP/AuthKey.p8"
+          # Accept the .p8 as raw PEM or base64.
+          if printf '%s' "$KEY" | grep -q 'BEGIN PRIVATE KEY'; then
+            printf '%s\n' "$KEY" > "$key"
+          else
+            printf '%s' "$KEY" | base64 --decode > "$key"
+          fi
+          grep -q 'BEGIN PRIVATE KEY' "$key" || { echo "::error::APPLE_API_KEY is not a .p8 private key"; exit 1; }
+          echo "APPLE_API_KEY_PATH=$key" >> "$GITHUB_ENV"
+      - name: Check notarization IDs
+        env:
+          ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+        run: |
+          # Trim stray whitespace/newlines pasted with the secret; report shape, never value.
+          issuer=$(printf '%s' "$ISSUER" | tr -d '[:space:]')
+          key_id=$(printf '%s' "$KEY_ID" | tr -d '[:space:]')
+          ok=1
+          if ! printf '%s' "$issuer" | grep -Eqi '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; then
+            # Shape only: hex digit -> x, ASCII dash -> -, anything else -> ?
+            shape=$(printf '%s' "$issuer" | LC_ALL=C sed 's/[0-9A-Fa-f]/x/g; s/[^x-]/?/g')
+            echo "::error::APPLE_API_ISSUER must be the Issuer ID UUID from App Store Connect > Users and Access > Integrations. Shape: $shape (want xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)"
+            ok=0
+          fi
+          if ! printf '%s' "$key_id" | grep -Eq '^[A-Z0-9]{10}$'; then
+            echo "::error::APPLE_API_KEY_ID must be the 10-character Key ID (got ${#key_id} chars)"
+            ok=0
+          fi
+          [ "$ok" = 1 ] || exit 1
+          echo "::add-mask::$issuer"
+          echo "::add-mask::$key_id"
+          echo "APPLE_API_ISSUER=$issuer" >> "$GITHUB_ENV"
+          echo "APPLE_API_KEY_ID=$key_id" >> "$GITHUB_ENV"
+      - name: Import Developer ID certificate
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          [ -n "$APPLE_CERTIFICATE" ] || { echo "::error::MACOS_CERTIFICATE is empty"; exit 1; }
+          bash packaging/macos/import-cert.sh
+      - name: Build, sign and notarize (Corre.app in a DMG)
+        run: bash packaging/macos/package.sh --arch aarch64
+      - name: Verify as a user's Mac would
+        run: |
+          dmg=$(ls dist/release/corre-*-macos-aarch64.dmg)
+          spctl --assess --type open --context context:primary-signature --verbose=4 "$dmg"
+          xcrun stapler validate "$dmg"
+          mnt=$(mktemp -d)
+          hdiutil attach -nobrowse -readonly -mountpoint "$mnt" "$dmg"
+          codesign --verify --deep --strict --verbose=2 "$mnt/Corre.app"
+          spctl --assess --type execute --verbose=4 "$mnt/Corre.app"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$mnt/Corre.app/Contents/Info.plist"
+          hdiutil detach "$mnt"
+      - name: Remove signing material
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/AuthKey.p8"
+          [ -z "${MACOS_KEYCHAIN:-}" ] || security delete-keychain "$MACOS_KEYCHAIN" || true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Corre-macOS-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            native/dist/release/corre-*-macos-aarch64.dmg
+            native/dist/release/mailcraft-cli-*-macos-aarch64.zip

@@ -15,7 +15,7 @@
 //! there; one the server refuses stays on this computer, and says why.
 //!
 //! **A lost answer.** A rule whose creation went out and got no answer (the connection dropped,
-//! or MunkiMail was closed) may be on the server already: it is marked
+//! or Corre was closed) may be on the server already: it is marked
 //! ([`mailcraft_model::Rule::unanswered`], from when its job starts, [`mark_sent`]) and not sent
 //! again until the server's rules have been read whole. A rule there with the same name, conditions
 //! and actions is then taken as it; when there is none, it is sent again. Only such a rule is

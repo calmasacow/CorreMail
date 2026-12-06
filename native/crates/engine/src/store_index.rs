@@ -5,7 +5,7 @@
 //! of writing everything again.
 //!
 //! ```text
-//! header   16 bytes  "MunkiMail index\n" (crate::io::INDEX_MAGIC)
+//! header   16 bytes  "Corre index\n" (crate::io::INDEX_MAGIC)
 //!           4 bytes  the format number, little-endian: 4 (or 3)
 //!           4 bytes  0
 //! record    4 bytes  n, the length of the payload, little-endian (at most MAX_RECORD)
@@ -38,8 +38,8 @@
 //! the rest of the mailbox is read, and the items lost are reported (the host then fetches the
 //! mail again: `crate::store`).
 //!
-//! A file that begins `MunkiMail ` but not as this form does, or has a higher format number, was
-//! written by a newer MunkiMail and is said to be.
+//! A file that begins `Corre ` but not as this form does, or has a higher format number, was
+//! written by a newer Corre and is said to be.
 
 use std::collections::HashMap;
 use std::io::{Read, Write};
@@ -380,8 +380,8 @@ fn next(r: &mut impl Read, left: u64) -> std::io::Result<Result<(Rec, u64), Stop
 /// runs out.
 pub const MAX_RECORDS: usize = 20_000_000;
 
-/// Whether the bytes of a file's beginning say it was written by a MunkiMail, in any form that
-/// isn't JSON: this one, or one a newer MunkiMail writes, which begins the same way.
+/// Whether the bytes of a file's beginning say it was written by a Corre, in any form that
+/// isn't JSON: this one, or one a newer Corre writes, which begins the same way.
 pub fn is_ours(head: &[u8]) -> bool {
     head.starts_with(crate::io::FAMILY)
 }
@@ -424,11 +424,11 @@ pub fn replay_within(mut r: impl Read, file_len: u64, max_records: usize, budget
     let head = head.get(..got).unwrap_or(&[]);
     if !head.starts_with(&MAGIC[..]) {
         // Another form of ours (a newer program's) is said to be that, not something else.
-        return Err(if is_ours(head) { "this mailbox was written by a newer MunkiMail".into() } else { "this isn't a MunkiMail mailbox".into() });
+        return Err(if is_ours(head) { "this mailbox was written by a newer Corre".into() } else { "this isn't a Corre mailbox".into() });
     }
     let version = head.get(16..20).and_then(|b| b.try_into().ok()).map(u32::from_le_bytes);
     if let Some(version) = version.filter(|v| *v > VERSION) {
-        return Err(format!("this mailbox was written by a newer MunkiMail (format {version})"));
+        return Err(format!("this mailbox was written by a newer Corre (format {version})"));
     }
     let Some(version) = version.filter(|v| (OLDEST..=VERSION).contains(v)).filter(|_| head.get(20..24) == Some(&[0u8; 4][..])) else {
         return Err("this mailbox file is damaged (its header)".into());

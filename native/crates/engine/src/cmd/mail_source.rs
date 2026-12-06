@@ -36,7 +36,7 @@ pub(super) fn view_source(s: &mut Session, v: &Value) -> CmdResult {
     Ok(json!({"id": id, "subject": m.subject, "source": source, "truncated": truncated}))
 }
 
-/// The message's header lines, as it was read: those MunkiMail models, then the rest it kept.
+/// The message's header lines, as it was read: those Corre models, then the rest it kept.
 fn header_lines(m: &Message, offset: i32) -> String {
     let mut out = String::new();
     let mut line = |name: &str, value: &str| {

@@ -112,7 +112,7 @@ pub const MAX_OPENED_CALENDARS: usize = 20;
 
 /// A shared mailbox open under an account whose calendar the account's server lists among the
 /// account's own calendars too (#70: a sharing invitation accepted in Outlook puts it there, under
-/// Shared Calendars), and what the owner said when MunkiMail offered, once, to hide that copy:
+/// Shared Calendars), and what the owner said when Corre offered, once, to hide that copy:
 /// the shared mailbox's own calendar, read at its own address, is the fuller one. Kept on this
 /// computer only; nothing on the server changes.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

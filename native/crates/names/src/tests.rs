@@ -423,3 +423,17 @@ proptest! {
         }
     }
 }
+
+#[test]
+fn own_headers_are_read_under_every_name_and_written_under_one() {
+    use crate::{OWN_HEADER_PREFIX, is_own_header, own_header_suffix};
+    assert_eq!(OWN_HEADER_PREFIX, "X-Corre-");
+    for name in ["X-Corre-Flag", "x-corre-flag", "X-MunkiMail-Flag", "X-MAILCRAFT-FLAG"] {
+        assert!(is_own_header(name, "Flag"), "{name}");
+        assert_eq!(own_header_suffix(name).map(str::to_ascii_lowercase).as_deref(), Some("flag"));
+    }
+    for name in ["X-Other-Flag", "X-Corre", "X-Corr-Flag", "Flag", "", "X-Corré-Flag"] {
+        assert_eq!(own_header_suffix(name), None, "{name}");
+    }
+    assert!(!is_own_header("X-Corre-Flagged", "Flag"));
+}

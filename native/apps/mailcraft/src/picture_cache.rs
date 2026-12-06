@@ -113,7 +113,7 @@ pub struct Cache {
     /// How far ahead of the system's clock this cache's is, in seconds: none, but in the tests,
     /// which can't wait a month.
     ahead: AtomicU64,
-    /// MunkiMail's data is being removed from this computer (#177): nothing is written any more,
+    /// Corre's data is being removed from this computer (#177): nothing is written any more,
     /// whatever download is still in flight.
     stopped: AtomicBool,
 }

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// SPDX-FileCopyrightText: MunkiMail contributors
+// SPDX-FileCopyrightText: Corre contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Plain Markdown vault editor. Buffers stay here until safely written; no plugin execution.
 use crate::{FileDialogRequest, MailApp};

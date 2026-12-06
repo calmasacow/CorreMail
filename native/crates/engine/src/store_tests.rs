@@ -229,7 +229,7 @@ fn the_split_form_round_trips() {
     assert_eq!(save(&path, &mb).unwrap(), Saved { unchanged: true, ..Saved::default() });
 }
 
-/// An account a newer MunkiMail added goes into the mailbox file as its file had it, in the first
+/// An account a newer Corre added goes into the mailbox file as its file had it, in the first
 /// save and in every one after it, and a mailbox opened and saved as it is isn't written at all.
 #[test]
 fn an_account_a_newer_version_added_is_saved_as_its_file_had_it() {
@@ -358,8 +358,8 @@ fn an_old_single_file_opens_and_becomes_the_split_form_on_the_next_save() {
     assert_eq!(crate::io::Format::detect("whatever", &fs::read(&path).unwrap()), Some(crate::io::Format::Mailbox));
     // A format from the future is refused in both.
     fs::write(&path, br#"{"version":3}"#).unwrap();
-    assert!(open(&path).unwrap_err().contains("newer MunkiMail"));
-    assert!(crate::io::read_mailbox(br#"{"version":3}"#).unwrap_err().contains("newer MunkiMail"));
+    assert!(open(&path).unwrap_err().contains("newer Corre"));
+    assert!(crate::io::read_mailbox(br#"{"version":3}"#).unwrap_err().contains("newer Corre"));
 }
 
 /// #649: Save As onto the file the mailbox is kept in (the dialog suggests its name) must be a
@@ -546,7 +546,7 @@ fn a_crash_leaves_the_old_state_or_the_new() {
     // The same of one self-contained file.
     let single = crate::io::write_mailbox(&old).unwrap();
     fs::write(&path, &single[..single.len() / 2]).unwrap();
-    assert!(open(&path).unwrap_err().contains("isn't a MunkiMail mailbox"));
+    assert!(open(&path).unwrap_err().contains("isn't a Corre mailbox"));
     fs::write(&path, &old_file).unwrap();
     assert!(whole(&path) == old);
 }

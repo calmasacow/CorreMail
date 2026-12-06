@@ -44,7 +44,7 @@ impl Importance {
     }
 }
 
-/// A message's follow-up flag, as `X-Status` (`F`) and `X-MunkiMail-Flag` (`complete`) carry it.
+/// A message's follow-up flag, as `X-Status` (`F`) and `X-Corre-Flag` (`complete`) carry it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum FlagStatus {
     #[default]

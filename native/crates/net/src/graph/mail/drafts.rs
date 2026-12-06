@@ -5,7 +5,7 @@
 //! After the changes of messages, each draft the engine names ([`DraftUp`]) is brought up to
 //! date on the server, one at a time:
 //!
-//! - **Made** when it has no server id yet: first looked for in Drafts by MunkiMail's marker (a
+//! - **Made** when it has no server id yet: first looked for in Drafts by Corre's marker (a
 //!   make in an earlier run whose answer was lost), and only when nothing has it made: with
 //!   `POST /me/messages` and every field, or, for an answer or a forward of a message the server
 //!   has, with `createReply`, `createReplyAll` or `createForward` (so that it stays in that

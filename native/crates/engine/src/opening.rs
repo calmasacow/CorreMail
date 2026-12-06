@@ -268,7 +268,7 @@ pub const BLOCKED: &[&str] = &[
     "its",
     "cdr",
     "smi",
-    // MunkiMail's own mailbox: its accounts name servers, so one sent in mail is saved, never
+    // Corre's own mailbox: its accounts name servers, so one sent in mail is saved, never
     // opened from the message.
     "mailcraft",
 ];
@@ -343,7 +343,7 @@ pub fn verdict(name: &str) -> Verdict {
 pub fn blocked_message(name: &str) -> String {
     let shown: String = file_name(name).chars().take(60).collect();
     format!(
-        "MunkiMail doesn't open {shown}: a program, a script or a file of no known kind sent in mail can harm the computer. If you trust it, save it with Save As."
+        "Corre doesn't open {shown}: a program, a script or a file of no known kind sent in mail can harm the computer. If you trust it, save it with Save As."
     )
 }
 

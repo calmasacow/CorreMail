@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Headless UI screenshots: renders the whole MunkiMail window offscreen (wgpu), so it works
+//! Headless UI screenshots: renders the whole Corre window offscreen (wgpu), so it works
 //! with a locked screen or a hidden window.
 //!
 //! `cargo run -p mailcraft-ui-egui --example ui_shot -- script.jsonl`
@@ -237,7 +237,7 @@ impl mailcraft_ui_egui::SecretStore for StandInSecrets {
     fn delete(&self, _: &str) {}
 }
 
-/// Removing MunkiMail's data: nothing is kept by this window, so nothing is removed.
+/// Removing Corre's data: nothing is kept by this window, so nothing is removed.
 struct StandInWipe;
 
 impl mailcraft_ui_egui::data_removal::DataWipe for StandInWipe {
@@ -690,9 +690,9 @@ fn main() {
     let mut services = if stood_in { stand_in(&host) } else { Services::default() };
     // The system's notifications, always (File › Options shows its switches where there are some).
     services.alert = Some(Box::new(StandInAlerts(host.clone())));
-    // Remove MunkiMail's data (#177): offered, and removes nothing here.
+    // Remove Corre's data (#177): offered, and removes nothing here.
     services.data_wipe = Some(Box::new(StandInWipe));
-    // Open MunkiMail's data folder (#460): offered, and opens nothing here.
+    // Open Corre's data folder (#460): offered, and opens nothing here.
     services.data_folder = Some(mailcraft_ui_egui::data_removal::DataFolder {
         path: std::path::PathBuf::from("/home/you/.config/mailcraft"),
         open: Box::new(|_| Ok(())),

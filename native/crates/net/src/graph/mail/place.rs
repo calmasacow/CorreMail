@@ -8,7 +8,7 @@
 //! `/me/…` for the owner's), from the whole message the engine sends ([`PlaceUp`]), one at a
 //! time, after the changes of messages:
 //!
-//! 1. **Looked for** in the destination folder by MunkiMail's marker (a make in an earlier run
+//! 1. **Looked for** in the destination folder by Corre's marker (a make in an earlier run
 //!    whose answer was lost). One found whole is the copy; one found less than whole is deleted
 //!    and made again.
 //! 2. **Made** with `POST …/mailFolders/{id}/messages`, its fields as JSON and, among its extended

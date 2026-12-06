@@ -314,24 +314,24 @@ fn why_alerts_cant_be_shown_is_one_heading_and_a_reason() {
         (
             Lang::English,
             [
-                "Desktop alerts can't be shown: this copy of MunkiMail wasn't installed with its installer (.msi), so Windows doesn't know it.",
-                "Desktop alerts can't be shown: this copy doesn't run from the MunkiMail app.",
+                "Desktop alerts can't be shown: this copy of Corre wasn't installed with its installer (.msi), so Windows doesn't know it.",
+                "Desktop alerts can't be shown: this copy doesn't run from the Corre app.",
                 "Desktop alerts can't be shown: no notification service answers on this desktop.",
             ],
         ),
         (
             Lang::German,
             [
-                "Desktopbenachrichtigungen können nicht angezeigt werden: Diese Kopie von MunkiMail wurde nicht mit ihrem Installationsprogramm (.msi) installiert, daher kennt Windows sie nicht.",
-                "Desktopbenachrichtigungen können nicht angezeigt werden: Diese Kopie läuft nicht aus der MunkiMail-App.",
+                "Desktopbenachrichtigungen können nicht angezeigt werden: Diese Kopie von Corre wurde nicht mit ihrem Installationsprogramm (.msi) installiert, daher kennt Windows sie nicht.",
+                "Desktopbenachrichtigungen können nicht angezeigt werden: Diese Kopie läuft nicht aus der Corre-App.",
                 "Desktopbenachrichtigungen können nicht angezeigt werden: Auf diesem Desktop antwortet kein Benachrichtigungsdienst.",
             ],
         ),
         (
             Lang::French,
             [
-                "Impossible d'afficher les alertes sur le bureau\u{202f}: cette copie de MunkiMail n'a pas été installée avec son programme d'installation (.msi), Windows ne la connaît donc pas.",
-                "Impossible d'afficher les alertes sur le bureau\u{202f}: cette copie ne s'exécute pas depuis l'application MunkiMail.",
+                "Impossible d'afficher les alertes sur le bureau\u{202f}: cette copie de Corre n'a pas été installée avec son programme d'installation (.msi), Windows ne la connaît donc pas.",
+                "Impossible d'afficher les alertes sur le bureau\u{202f}: cette copie ne s'exécute pas depuis l'application Corre.",
                 "Impossible d'afficher les alertes sur le bureau\u{202f}: aucun service de notification ne répond sur ce bureau.",
             ],
         ),
@@ -344,7 +344,7 @@ fn why_alerts_cant_be_shown_is_one_heading_and_a_reason() {
         }
     }
     set_current(Lang::English);
-    assert_eq!(AlertTrouble::TurnedOff.notice(), "Desktop alerts are turned off for MunkiMail in System Settings.");
+    assert_eq!(AlertTrouble::TurnedOff.notice(), "Desktop alerts are turned off for Corre in System Settings.");
 }
 
 #[test]

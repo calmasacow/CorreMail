@@ -1,15 +1,23 @@
-# MunkiMail native base
+# Corre native base
 
-Active desktop base, forked from the local Mailcraft checkout at upstream commit
-0d3d9090e23643992356ca9bcd5b0202b57363a9. Source checkout and earlier Tauri/GPUI apps
-remain intact. Upstream crate names and mailbox format identifiers remain internal;
-the desktop binary, window, app icon and visible product name are MunkiMail.
-Upstream copyright, licences, contributor credits and asset attributions remain.
+Active desktop app, forked from MailCraft at upstream commit
+0d3d9090e23643992356ca9bcd5b0202b57363a9. Upstream crate names and the `.mailcraft`
+mailbox format remain internal; the app name, window, icon, settings folders and mail
+headers are Corre. Upstream copyright, licences, contributor credits and asset
+attributions remain.
 
-From the repository root: `./run-munkimail`. No sample mailbox is loaded.
-Linux settings and the new mailbox live under `~/.config/munkimail-native`,
-separately from the earlier app and Mailcraft. The encrypted Tauri mailbox is not
-automatically imported.
+Run with `cargo run --release -p mailcraft` from this folder. No sample mailbox is loaded.
+
+Settings and the mailbox live in `~/Library/Application Support/Corre` (macOS),
+`%APPDATA%\Corre` (Windows) or `~/.config/corre` (Linux).
+
+## Upgrading from MunkiMail
+
+The first start moves an earlier MunkiMail install into place: the settings folder
+(`MunkiMail` / `munkimail-native`) is renamed, and passwords and sign-in tokens remembered
+under `MunkiMail` in the system's credential store are copied under `Corre` (the old
+entries are left, so an older build still works). Mail already carrying `X-MunkiMail-…`
+or `X-MailCraft-…` notes is read as before.
 
 ## Mail organisation
 

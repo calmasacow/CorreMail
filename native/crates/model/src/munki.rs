@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// SPDX-FileCopyrightText: MunkiMail contributors
+// SPDX-FileCopyrightText: Corre contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Local mail organisation. Folder identities and protocol flags stay untouched.
+pub use crate::triage::{Destination, Headers, SenderVerdict, Suggestion, suggest};
 use crate::{FolderKind, Id, Mailbox, Message};
-pub use munki_core::triage::{Destination, Headers, SenderVerdict, Suggestion, suggest};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 

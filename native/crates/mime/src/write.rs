@@ -9,7 +9,7 @@ use crate::words::{WORD_BYTES, encode_b, has_words, is_plain};
 use crate::{WriteOptions, address, charset, media, transfer};
 
 /// Header fields the writer makes itself; fields of these names in `Message::headers` are skipped.
-const OWN_FIELDS: [&str; 17] = [
+const OWN_FIELDS: [&str; 16] = [
     "date",
     "from",
     "to",
@@ -25,17 +25,16 @@ const OWN_FIELDS: [&str; 17] = [
     "keywords",
     "status",
     "x-status",
-    "x-mailcraft-flag",
     "mime-version",
 ];
 
-/// Whether a kept header (`lower`, in lower case) is a note of MunkiMail's own that stays in
+/// Whether a kept header (`lower`, in lower case) is a note of Corre's own that stays in
 /// the mailbox: what was answered to a meeting (with this mailbox's mark), the file a message was
-/// opened from. Neither goes into a file, a server's copy or what is sent. `X-MunkiMail-Flag` is
-/// written from the message's flag, and `X-MunkiMail-Not-Downloaded` travels: it tells another
+/// opened from. Neither goes into a file, a server's copy or what is sent. `X-Corre-Flag` is
+/// written from the message's flag, and `X-Corre-Not-Downloaded` travels: it tells another
 /// program that what it has is only the header of a message too large to download.
 fn private(lower: &str) -> bool {
-    lower.starts_with("x-mailcraft-") && lower != "x-mailcraft-not-downloaded"
+    mailcraft_names::own_header_suffix(lower).is_some_and(|s| !s.eq_ignore_ascii_case("Not-Downloaded"))
 }
 
 /// Longest physical line a body may have without a transfer encoding (RFC 5322 §2.1.1).
@@ -163,7 +162,7 @@ fn write_header(out: &mut Vec<u8>, message: &Message, opts: &WriteOptions) {
     }
     if message.flag == FlagStatus::Complete {
         // `X-Status` has no letter for a finished follow-up.
-        write_field(out, "X-MunkiMail-Flag", "complete");
+        write_field(out, &format!("{}Flag", mailcraft_names::OWN_HEADER_PREFIX), "complete");
     }
     for (name, value) in &message.headers {
         let lower = name.to_ascii_lowercase();
@@ -560,7 +559,7 @@ mod tests {
         let out = text(&m);
         assert!(out.contains("\r\nImportance: high\r\nX-Priority: 1\r\nKeywords: Work, =?UTF-8?B?Q2Fmw6k=?=, =?UTF-8?B?YSwgYg==?=\r\nStatus: RO\r\nX-Status: AF\r\n"), "{out}");
         let out = text(&Message { importance: Importance::Low, flag: FlagStatus::Complete, ..Message::default() });
-        assert!(out.contains("\r\nImportance: low\r\nX-Priority: 5\r\nX-MunkiMail-Flag: complete\r\n"), "{out}");
+        assert!(out.contains("\r\nImportance: low\r\nX-Priority: 5\r\nX-Corre-Flag: complete\r\n"), "{out}");
         assert!(!out.contains("Status:"));
     }
 

@@ -274,7 +274,7 @@ impl MailApp {
         // (A sign-in that couldn't start doesn't leave the question for another one.)
         self.shared_next = None;
         begun?;
-        self.session.sync_status = tl!("Allow MunkiMail to read shared mailboxes on the page that opened in your browser…").to_string();
+        self.session.sync_status = tl!("Allow Corre to read shared mailboxes on the page that opened in your browser…").to_string();
         Ok(())
     }
 
@@ -311,7 +311,7 @@ impl MailApp {
     }
 
     /// The first send from the shared mailbox `shared` (#70): ask the owner whether Microsoft's
-    /// page may ask him to let MunkiMail send from shared mailboxes. Whether it was asked.
+    /// page may ask him to let Corre send from shared mailboxes. Whether it was asked.
     pub(crate) fn ask_shared_send(&mut self, shared: Id) -> bool {
         self.ask_shared_send_for(shared, false)
     }
@@ -323,14 +323,14 @@ impl MailApp {
         let text = if meeting {
             crate::i18n::fmt(
                 tl!(
-                    "To answer or send meetings from {address}, MunkiMail needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n\nWhether the answer goes as {address} or on its behalf is your organisation's choice. Until you allow it, the answer waits on this computer, and nothing is sent from your own address."
+                    "To answer or send meetings from {address}, Corre needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n\nWhether the answer goes as {address} or on its behalf is your organisation's choice. Until you allow it, the answer waits on this computer, and nothing is sent from your own address."
                 ),
                 &[("address", &address)],
             )
         } else {
             crate::i18n::fmt(
                 tl!(
-                    "To send from {address}, MunkiMail needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n\nWhether your mail goes as {address} or on its behalf is your organisation's choice. Until you allow it, the mail waits in its Outbox, and nothing is sent from your own address."
+                    "To send from {address}, Corre needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n\nWhether your mail goes as {address} or on its behalf is your organisation's choice. Until you allow it, the mail waits in its Outbox, and nothing is sent from your own address."
                 ),
                 &[("address", &address)],
             )
@@ -361,7 +361,7 @@ impl MailApp {
         let begun = self.begin_sign_in(owner.id, oauth, &owner.email, String::new(), false, true);
         (self.shared_next, self.shared_send_next) = (None, false);
         begun?;
-        self.session.sync_status = tl!("Allow MunkiMail to send from shared mailboxes on the page that opened in your browser…").to_string();
+        self.session.sync_status = tl!("Allow Corre to send from shared mailboxes on the page that opened in your browser…").to_string();
         Ok(json!({"pending": "signIn", "account": owner.id}))
     }
 

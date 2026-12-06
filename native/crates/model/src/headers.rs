@@ -12,7 +12,7 @@
 //! when the message is written out (the engine's store); in memory it is then only named
 //! ([`HeaderBlock::kept`]).
 //!
-//! What is read by name is [`WORKING`] (and MunkiMail's own `X-MunkiMail-…` notes, and the hop at
+//! What is read by name is [`WORKING`] (and Corre's own `X-Corre-…` notes, and the hop at
 //! which Exchange Online took the mail in, which a sender check places its verdict by): a name
 //! read anywhere that isn't in it would never be found, which a test holds to.
 
@@ -57,10 +57,18 @@ pub const WORKING: &[&str] = &[
     "X-Sharing-Local-Type",
 ];
 
-/// The start of the name of every note MunkiMail keeps on a message itself (the file it was
+/// The start of the name of every note Corre keeps on a message itself (the file it was
 /// opened from, its place in a .pst file, an answer to an invitation, a message too large to
-/// download, the copy put on a server): all read by name, all on the message.
-pub const OWN_PREFIX: &str = "X-MunkiMail-";
+/// download, the copy put on a server): all read by name, all on the message. Notes written under
+/// an earlier name (`mailcraft_names::LEGACY_HEADER_PREFIXES`) are read as the same note.
+pub const OWN_PREFIX: &str = mailcraft_names::OWN_HEADER_PREFIX;
+
+/// Whether header names `a` and `b` are the same, ignoring case; one of Corre's own notes under an
+/// earlier name is the same note.
+pub fn same_name(a: &str, b: &str) -> bool {
+    a.eq_ignore_ascii_case(b)
+        || matches!((mailcraft_names::own_header_suffix(a), mailcraft_names::own_header_suffix(b)), (Some(x), Some(y)) if x.eq_ignore_ascii_case(y))
+}
 
 /// Most lines of a header block (as many as `mailcraft-mime` keeps of a message's header). Lines
 /// past it stay on the message ([`split`]): none is ever left out.
@@ -76,7 +84,7 @@ pub const MAX_HEADER_BLOCK: usize = 256 * 1024;
 const REMOVED: &str = "";
 
 /// Whether a header line with this name (and value) stays on the message: a name in [`WORKING`],
-/// one of MunkiMail's own notes, or a `Received` hop at Exchange Online's edge, above which its
+/// one of Corre's own notes, or a `Received` hop at Exchange Online's edge, above which its
 /// own `Authentication-Results` is read (`auth_results`).
 pub fn is_working(name: &str, value: &str) -> bool {
     is_working_name(name) || (name.eq_ignore_ascii_case("Received") && crate::auth_results::is_exchange_online_edge(value))
@@ -84,7 +92,7 @@ pub fn is_working(name: &str, value: &str) -> bool {
 
 /// Whether every header line with this name stays on the message ([`is_working`]).
 pub fn is_working_name(name: &str) -> bool {
-    WORKING.iter().any(|w| w.eq_ignore_ascii_case(name)) || name.get(..OWN_PREFIX.len()).is_some_and(|start| start.eq_ignore_ascii_case(OWN_PREFIX))
+    WORKING.iter().any(|w| w.eq_ignore_ascii_case(name)) || mailcraft_names::own_header_suffix(name).is_some()
 }
 
 /// One line of a header block: where it stood among all the message's header lines it kept, its
@@ -288,13 +296,9 @@ pub fn merge(working: &[(String, String)], block: &[HeaderLine]) -> Vec<(String,
 
 impl Message {
     /// The value of the first header line named `name` that stays on the message (the name is one
-    /// of [`WORKING`], or MunkiMail's own), at most `auth_results::MAX_HEADERS_READ` looked at.
+    /// of [`WORKING`], or Corre's own under any of its names), at most `auth_results::MAX_HEADERS_READ` looked at.
     pub fn header(&self, name: &str) -> Option<&str> {
-        self.headers
-            .iter()
-            .take(crate::auth_results::MAX_HEADERS_READ)
-            .find(|(have, _)| have.eq_ignore_ascii_case(name))
-            .map(|(_, value)| value.as_str())
+        self.headers.iter().take(crate::auth_results::MAX_HEADERS_READ).find(|(have, _)| same_name(have, name)).map(|(_, value)| value.as_str())
     }
 
     /// The values of every header line named `name` that stays on the message, in order.
@@ -302,7 +306,7 @@ impl Message {
         self.headers
             .iter()
             .take(crate::auth_results::MAX_HEADERS_READ)
-            .filter(move |(have, _)| have.eq_ignore_ascii_case(name))
+            .filter(move |(have, _)| same_name(have, name))
             .map(|(_, value)| value.as_str())
     }
 
@@ -315,21 +319,21 @@ impl Message {
     /// lines keep their places among the rest: with the block kept outside memory, what was taken
     /// leaves an empty line ([`REMOVED`]) in its place, never written out.
     pub fn remove_header(&mut self, name: &str) {
-        if name == REMOVED || !self.headers.iter().any(|(have, _)| have.eq_ignore_ascii_case(name)) {
+        if name == REMOVED || !self.headers.iter().any(|(have, _)| same_name(have, name)) {
             return;
         }
         if self.header_block.data.is_empty() {
             if self.header_block.kept.is_some() {
-                for line in self.headers.iter_mut().filter(|(have, _)| have.eq_ignore_ascii_case(name)) {
+                for line in self.headers.iter_mut().filter(|(have, _)| same_name(have, name)) {
                     *line = (REMOVED.to_string(), String::new());
                 }
             } else {
-                self.headers.retain(|(have, _)| !have.eq_ignore_ascii_case(name));
+                self.headers.retain(|(have, _)| !same_name(have, name));
             }
             return;
         }
         let mut all = self.all_headers();
-        all.retain(|(have, _)| !have.eq_ignore_ascii_case(name));
+        all.retain(|(have, _)| !same_name(have, name));
         (self.headers, self.header_block) = split(all);
     }
 
@@ -354,7 +358,7 @@ impl Message {
     }
 
     /// [`Message::all_headers`] put back on the message, with no block: as a file written for a
-    /// MunkiMail from before the two were kept apart has it.
+    /// Corre from before the two were kept apart has it.
     pub fn join_headers(&mut self) {
         if self.header_block.data.is_empty() {
             self.headers.retain(|(name, _)| name != REMOVED);

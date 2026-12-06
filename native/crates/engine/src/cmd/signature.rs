@@ -221,7 +221,7 @@ fn remove(s: &mut Session, v: &Value) -> CmdResult {
     if s.signature_edit.as_ref().is_some_and(|e| e.signature.name.eq_ignore_ascii_case(&name)) {
         s.signature_edit = None;
     }
-    // (An account a newer MunkiMail added keeps its own, as its file has them.)
+    // (An account a newer Corre added keeps its own, as its file has them.)
     for a in s.mailbox.accounts.iter_mut().filter(|a| a.kind != AccountKind::Unknown) {
         // An account that had it for one kind of message has none there now; the other stays.
         let reply = a.reply_signature().to_string();

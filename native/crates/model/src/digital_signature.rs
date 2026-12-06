@@ -103,7 +103,7 @@ pub enum Why {
     // Can't be checked.
     /// It uses an algorithm that's no longer safe (MD5, SHA-1, a short RSA key).
     WeakAlgorithm,
-    /// It uses an algorithm MunkiMail doesn't know.
+    /// It uses an algorithm Corre doesn't know.
     UnknownAlgorithm,
     /// The signer's Public key (certificate) isn't in the message or kept here.
     NoPublicKey,
@@ -169,7 +169,7 @@ impl Why {
             Why::PartlySigned => "only part of the message was signed; the rest could say anything",
             Why::Altered => "the message was changed after it was signed",
             Why::WeakAlgorithm => "it uses an algorithm that's no longer safe",
-            Why::UnknownAlgorithm => "it uses an algorithm MunkiMail doesn't know",
+            Why::UnknownAlgorithm => "it uses an algorithm Corre doesn't know",
             Why::NoPublicKey => "the signer's Public key (certificate) isn't in the message or kept on this computer",
             Why::KeyRevoked => "the signer's key was revoked by its owner",
             Why::KeyExpired => "the signer's key had expired when the message was signed",

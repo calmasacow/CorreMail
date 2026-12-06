@@ -127,11 +127,10 @@ fn read_headers(headers: &Headers, m: &mut Message) {
                 }
                 m.answered |= value.contains('A');
             }
-            "x-mailcraft-flag" => complete |= value.trim().eq_ignore_ascii_case("complete"),
-            // MunkiMail's own note of the file a message was opened from: never a sender's.
-            "x-mailcraft-opened-file-sha256" => {}
-            // Nor of where in a .pst file a message was (#815).
-            "x-mailcraft-pst-item" => {}
+            // Corre's own notes, under any of its names: the flag is read; the file a message was
+            // opened from and its place in a .pst file (#815) are never a sender's to set.
+            own if mailcraft_names::is_own_header(own, "Flag") => complete |= value.trim().eq_ignore_ascii_case("complete"),
+            own if mailcraft_names::is_own_header(own, "Opened-File-SHA256") || mailcraft_names::is_own_header(own, "Pst-Item") => {}
             // Read once, below.
             "date" | "from" | "subject" | "message-id" | "in-reply-to" | "importance" | "x-priority" | "mime-version" => {}
             structural if structural.starts_with("content-") => {}

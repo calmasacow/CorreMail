@@ -60,15 +60,15 @@ fn why_said(why: Why) -> &'static str {
         }
         Why::Altered => tl!("What you see isn't what was signed: treat it with care."),
         Why::WeakAlgorithm => tl!("It uses an algorithm that's no longer safe."),
-        Why::UnknownAlgorithm => tl!("It uses an algorithm MunkiMail doesn't know."),
+        Why::UnknownAlgorithm => tl!("It uses an algorithm Corre doesn't know."),
         Why::NoPublicKey => tl!("The signer's Public key (certificate) isn't in the message or kept on this computer."),
         Why::KeyRevoked => tl!("The signer's key was revoked by its owner."),
         Why::KeyExpired => tl!("The signer's key had expired when the message was signed."),
         Why::NotASigningKey => tl!("The key that made it isn't one that may sign."),
         Why::SignatureExpired => tl!("The Digital signature has expired."),
         Why::Unreadable => tl!("The Digital signature can't be read."),
-        Why::NoOriginal => tl!("The message was downloaded before MunkiMail kept the bytes it came as. Check Again downloads them."),
-        Why::TooMuch => tl!("There's more in this Digital signature than MunkiMail checks for one message."),
+        Why::NoOriginal => tl!("The message was downloaded before Corre kept the bytes it came as. Check Again downloads them."),
+        Why::TooMuch => tl!("There's more in this Digital signature than Corre checks for one message."),
     }
 }
 

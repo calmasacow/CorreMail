@@ -15,7 +15,7 @@
 //! functions that say which command a page runs need no window.
 //!
 //! A sign-in on Microsoft's page may end on a page of Microsoft's that says the organisation
-//! has to approve MunkiMail first, and nothing may come back from it. The owner is never left
+//! has to approve Corre first, and nothing may come back from it. The owner is never left
 //! with a page that only waits: what to do next is said while the browser has the sign-in, on
 //! a page of its own, and whenever a sign-in ends without having signed anybody in (`help`).
 
@@ -66,7 +66,7 @@ pub enum Page {
     ApplicationId,
     /// The owner is on the provider's page in the browser, or that came to nothing.
     SignIn,
-    /// The organisation has to approve MunkiMail before its people can sign in: why, and what
+    /// The organisation has to approve Corre before its people can sign in: why, and what
     /// to do next. Also the whole dialog for an account that exists and was refused for it.
     Approval,
     /// The owner signed in on the provider's page as somebody other than the address typed:
@@ -200,7 +200,7 @@ pub enum Action {
     GoogleReconnect,
     /// Start over for one more account.
     Another,
-    /// Show what to do when the organisation has to approve MunkiMail first.
+    /// Show what to do when the organisation has to approve Corre first.
     Approval,
     /// "I'm an administrator": open Microsoft's approval page in the browser.
     Administrator,
@@ -506,9 +506,9 @@ pub struct AccountSetup {
     mail_only: bool,
     /// How the last sign-in ended, when it ended without signing anybody in.
     ended: Option<SignInEnd>,
-    /// The page that says what to do when the organisation has to approve MunkiMail first.
+    /// The page that says what to do when the organisation has to approve Corre first.
     approval: help::Approval,
-    /// An administrator approved MunkiMail from this wizard: the sign-in that follows says so.
+    /// An administrator approved Corre from this wizard: the sign-in that follows says so.
     approved: bool,
     /// What a sign-in as somebody other than the address typed brought back, while the owner
     /// says what to do about it. Kept in memory only, and gone with the dialog.
@@ -542,7 +542,7 @@ pub struct AccountSetup {
     /// The settings are of a shared mailbox (#70): only its name in the folder pane and its
     /// colour are its own, kept on this computer (#1385); its owner's sign-in reads it.
     shared: Option<String>,
-    /// The settings are of an account a newer MunkiMail added: nothing of it can be changed
+    /// The settings are of an account a newer Corre added: nothing of it can be changed
     /// here, and the page says why.
     newer: bool,
     /// The window's context, once a frame has run: what the password field left in its memory
@@ -671,7 +671,7 @@ impl AccountSetup {
     /// #1385).
     pub fn open(app: &MailApp, p: &Value) -> Option<AccountSetup> {
         match p.get("id").and_then(Value::as_u64).filter(|id| *id != 0) {
-            // What to do when its organisation has to approve MunkiMail first, for an account
+            // What to do when its organisation has to approve Corre first, for an account
             // that exists and signs in with Microsoft (`ui.approvalHelp`).
             Some(id) if p.get("page").and_then(Value::as_str) == Some("approval") => AccountSetup::approval_for(app, id),
             // The certificate of an Exchange server account's server, asked about again (#252).
@@ -911,7 +911,7 @@ impl AccountSetup {
         }
         if !incoming.host.trim().is_empty() && mailcraft_model::pop::looks_like_pop(&incoming.host, incoming.port().unwrap_or(0)) {
             return Some(
-                tl!("MunkiMail doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993).").to_string(),
+                tl!("Corre doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993).").to_string(),
             );
         }
         if self.edit.is_some() {
@@ -1987,7 +1987,7 @@ impl AccountSetup {
         let t = pass.t;
         page(ui, &t, |ui| {
             heading(ui, tl!("Add an account"), &t);
-            note(ui, tl!("Type your address. MunkiMail finds your mail servers and how you sign in."), t.text_dim);
+            note(ui, tl!("Type your address. Corre finds your mail servers and how you sign in."), t.text_dim);
             if field(ui, pass, "email", tl!("Email address"), &mut self.email, tl!("you@example.org"), LINE).changed() {
                 self.error.clear();
             }
@@ -2046,7 +2046,7 @@ impl AccountSetup {
             note(
                 ui,
                 tl!(
-                    "Microsoft only lets a registered application show its sign-in page, and this build of MunkiMail has no registration of its own yet."
+                    "Microsoft only lets a registered application show its sign-in page, and this build of Corre has no registration of its own yet."
                 ),
                 t.text,
             );
@@ -2061,7 +2061,7 @@ impl AccountSetup {
             {
                 self.error.clear();
             }
-            note(ui, tl!("It is an identifier, not a secret. MunkiMail keeps it in its settings (File › Options)."), t.text_dim);
+            note(ui, tl!("It is an identifier, not a secret. Corre keeps it in its settings (File › Options)."), t.text_dim);
             error(ui, &self.error);
         });
         let ready = !self.client_id.trim().is_empty();
@@ -2145,7 +2145,7 @@ impl AccountSetup {
                 note(
                     ui,
                     tl!(
-                        "MunkiMail doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
+                        "Corre doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
                     ),
                     t.orange,
                 );
@@ -2165,7 +2165,7 @@ impl AccountSetup {
                 note(ui, tl!(&self.note), t.text);
             }
             if oauth_first {
-                note(ui, tl!("Sign in securely with Google in your browser. Your Google password is never entered in MunkiMail."), t.text);
+                note(ui, tl!("Sign in securely with Google in your browser. Your Google password is never entered in Corre."), t.text);
                 if self.google_testers_only {
                     note(ui, google_testers_note(), t.orange);
                 } else {
@@ -2414,7 +2414,7 @@ impl AccountSetup {
                 } else if !unchanged {
                     note(ui, tl!("Save or discard changes here before switching sign-in methods."), t.orange);
                 } else if !configured {
-                    note(ui, tl!("MunkiMail's Google Desktop registration is not yet configured for this build."), t.orange);
+                    note(ui, tl!("Corre's Google Desktop registration is not yet configured for this build."), t.orange);
                 }
             }
             let address = shown(self.email.trim(), 120);
@@ -2530,7 +2530,7 @@ impl AccountSetup {
         if cancel { Some(Action::Back) } else { (save || pass.submit).then_some(Action::Go) }
     }
 
-    /// The settings of an account a newer MunkiMail added: what it is, and nothing to change (its
+    /// The settings of an account a newer Corre added: what it is, and nothing to change (its
     /// settings go back into the mailbox file as that version wrote them).
     fn newer_page(&mut self, ui: &mut Ui, pass: &Pass) -> Option<Action> {
         let t = pass.t;
@@ -2539,7 +2539,7 @@ impl AccountSetup {
             note(
                 ui,
                 tl!(
-                    "This account was added by a newer version of MunkiMail. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
+                    "This account was added by a newer version of Corre. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
                 ),
                 t.text_dim,
             );
@@ -2577,7 +2577,7 @@ fn kept_where(app: &MailApp) -> &'static str {
     if app.ui.remember_sign_in && app.services.secrets.is_some() && app.secrets_trouble.is_none() {
         tl!("Once it has worked, your system's credential store keeps it for next time. It is never written to the mailbox.")
     } else {
-        tl!("MunkiMail keeps it in memory until you close the app. It is never written to disk.")
+        tl!("Corre keeps it in memory until you close the app. It is never written to disk.")
     }
 }
 
@@ -2611,7 +2611,7 @@ fn page(ui: &mut Ui, t: &Tokens, add: impl FnOnce(&mut Ui)) {
             let center = pos2(r.min.x + 18.0, r.center().y);
             ui.painter().circle_filled(center, 18.0, t.accent);
             icons::paint(ui.painter(), Rect::from_center_size(center, vec2(20.0, 20.0)), "mail", t.on_accent, t.on_accent);
-            ui.painter().text(pos2(r.min.x + 46.0, r.center().y), Align2::LEFT_CENTER, "MunkiMail", semibold(17.0), t.text);
+            ui.painter().text(pos2(r.min.x + 46.0, r.center().y), Align2::LEFT_CENTER, "Corre", semibold(17.0), t.text);
             ui.add_space(10.0);
             add(ui);
         });
@@ -2723,7 +2723,7 @@ fn indented(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
 const GOOGLE_APP_PASSWORDS: &str = "https://myaccount.google.com/apppasswords";
 
 fn google_testers_note() -> &'static str {
-    tl!("Google sign-in is open only to invited testers while Google reviews MunkiMail.")
+    tl!("Google sign-in is open only to invited testers while Google reviews Corre.")
 }
 
 /// Whether `host` is Google's mail server (Gmail, Google Workspace).
@@ -4102,7 +4102,7 @@ mod tests {
         assert_eq!((account.incoming.as_ref(), account.outgoing.as_ref()), (None, None));
     }
 
-    /// The settings of an account a newer MunkiMail added say what it is and offer nothing to
+    /// The settings of an account a newer Corre added say what it is and offer nothing to
     /// change: Close, or Enter, shuts them, and nothing is run.
     #[test]
     fn the_settings_of_an_account_a_newer_version_added_say_so_and_change_nothing() {
@@ -4113,7 +4113,7 @@ mod tests {
         let before = a.session.mailbox.accounts.clone();
         let mut h = open(a, json!({"id": id}));
         assert_eq!((page(&h), wizard(&h).map(|w| w.title())), (Some(Page::Settings), Some("Account Settings".to_string())));
-        assert!(says(&h, "This account was added by a newer version of MunkiMail") && says(&h, "this version tells no mail server"));
+        assert!(says(&h, "This account was added by a newer version of Corre") && says(&h, "this version tells no mail server"));
         assert!(!says(&h, "User name") && !says(&h, "Incoming mail (IMAP)") && h.query_by_role(Role::PasswordInput).is_none());
         assert!(wizard(&h).and_then(AccountSetup::edit_command).is_none());
         click(&mut h, "Close");

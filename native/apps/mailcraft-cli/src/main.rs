@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! `mailcraft-cli`: MunkiMail from the command line.
+//! `mailcraft-cli`: Corre from the command line.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 use std::fmt;
@@ -12,7 +12,7 @@ use mailcraft_model::Mailbox;
 use serde_json::{Value, json};
 
 const USAGE: &str = "\
-mailcraft-cli — MunkiMail from the command line
+mailcraft-cli — Corre from the command line
 
 USAGE:
   mailcraft-cli info <mailbox>                  accounts and counts (JSON)
@@ -620,7 +620,7 @@ fn run(args: &[String]) -> Result<(), Failure> {
             let backend: Box<dyn mailcraft_mcp::Backend> = match arg_value(&rest, "--connect") {
                 Some(addr) => Box::new(
                     mailcraft_mcp::Remote::connect(&addr)
-                        .map_err(|e| format!("mcp: can't reach the MunkiMail app at {addr}: {e}"))?
+                        .map_err(|e| format!("mcp: can't reach the Corre app at {addr}: {e}"))?
                         .with_allow(allow.clone()),
                 ),
                 None => {

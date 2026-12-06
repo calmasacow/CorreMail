@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail Internet messages: reading and writing RFC 5322 + MIME (`.eml`) and mbox files.
+//! Corre Internet messages: reading and writing RFC 5322 + MIME (`.eml`) and mbox files.
 //!
 //! [`parse()`] turns the bytes of a message into a [`Message`], this crate's own; [`write()`] does
 //! the reverse. Nothing here knows of a mailbox, and nothing does I/O, so the reader is reusable
-//! outside the client (#1235); MunkiMail converts to and from its own model in
+//! outside the client (#1235); Corre converts to and from its own model in
 //! `mailcraft-mime-model`. [`parse_mbox`] and [`write_mbox`] do the same for a file of many messages, and
 //! [`parse_mailto`] reads the link that starts a new one. Written from the public RFCs: 5322
 //! (messages), 2045–2049 (MIME), 2047 (encoded-words), 2231 (parameter values), 4155 (mbox) and
@@ -47,21 +47,21 @@ mod tests;
 pub use mailto::{Mailto, is_mailto, parse_mailto};
 
 /// The header in which a message opened from a file keeps that file's SHA-256 (#505), so that
-/// opening the file again finds it. MunkiMail's own: never read from a message (a sender could
+/// opening the file again finds it. Corre's own: never read from a message (a sender could
 /// write one) and never written into one.
-pub const OPENED_FILE_HEADER: &str = "X-MunkiMail-Opened-File-SHA256";
+pub const OPENED_FILE_HEADER: &str = "X-Corre-Opened-File-SHA256";
 
 /// The header in which a message brought in from a .pst file keeps where in that file it was
 /// (#815): the file's identity and the item's node id, so that importing the same file again
-/// skips it. MunkiMail's own: never read from a message (a sender could write one) and never
+/// skips it. Corre's own: never read from a message (a sender could write one) and never
 /// written into one.
-pub const PST_ITEM_HEADER: &str = "X-MunkiMail-Pst-Item";
+pub const PST_ITEM_HEADER: &str = "X-Corre-Pst-Item";
 
-/// The header in which the copy that MunkiMail puts on a mail server, of a message moved or
+/// The header in which the copy that Corre puts on a mail server, of a message moved or
 /// copied there from elsewhere, carries that copy's marker (#451): what tells it that copy from
 /// the server's own messages, which may look the same. Written into that copy alone
 /// ([`write_placed`]), never from a message's kept headers into anything else.
-pub const PLACE_HEADER: &str = "X-MunkiMail-Place";
+pub const PLACE_HEADER: &str = "X-Corre-Place";
 
 /// Exchange's stamp of who sent a message as its server saw it (`Internal`, `Anonymous`…), which
 /// the reader keeps apart from its cap on header fields, as it does [`DIRECTIONALITY`]: a
@@ -101,7 +101,7 @@ pub fn write_placed(message: &Message, opts: &WriteOptions, marker: &str) -> Vec
 
 /// Whether the header block `header` has [`PLACE_HEADER`] carrying `marker`.
 pub fn carries_place(header: &[u8], marker: &str) -> bool {
-    !marker.is_empty() && header::split(header, true).0.0.iter().any(|f| f.name.eq_ignore_ascii_case(PLACE_HEADER) && f.value == marker)
+    !marker.is_empty() && header::split(header, true).0.0.iter().any(|f| mailcraft_names::is_own_header(&f.name, "Place") && f.value == marker)
 }
 pub use mbox::{MboxMessages, count_mbox, mbox_messages, parse_mbox, write_mbox};
 pub use media::media_type_for;

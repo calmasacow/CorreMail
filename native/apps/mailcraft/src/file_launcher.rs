@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Opening a file with the system's program for its kind (#126), and a folder in the system's
-//! file manager (#460: File › Info › Open MunkiMail's data folder), without a shell.
+//! file manager (#460: File › Info › Open Corre's data folder), without a shell.
 //!
 //! The system's own opener is started as a program with the file's whole path as one argument:
 //!

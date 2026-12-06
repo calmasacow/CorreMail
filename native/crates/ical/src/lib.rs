@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail iCalendar: events and to-dos as RFC 5545 text (`.ics` files, meeting invitations).
+//! Corre iCalendar: events and to-dos as RFC 5545 text (`.ics` files, meeting invitations).
 //!
 //! [`parse`] reads `VEVENT`s and `VTODO`s, [`write()`] writes them, and [`parse_rrule`] and
 //! [`format_rrule`] turn a recurrence rule into the model's [`Recurrence`](mailcraft_model::Recurrence)

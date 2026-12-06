@@ -38,9 +38,9 @@ fn the_file_for_each_copy() {
 
 #[test]
 fn an_msi_copy_is_the_one_the_installer_registered() {
-    let exe = Path::new(r"C:\Program Files\MunkiMail\mailcraft.exe");
-    assert_eq!(windows(exe, Some(Path::new(r"C:\Program Files\MunkiMail\mailcraft.exe"))), Install::Msi);
-    assert_eq!(windows(exe, Some(Path::new(r"c:\program files\mailcraft\MAILCRAFT.EXE"))), Install::Msi);
+    let exe = Path::new(r"C:\Program Files\Corre\mailcraft.exe");
+    assert_eq!(windows(exe, Some(Path::new(r"C:\Program Files\Corre\mailcraft.exe"))), Install::Msi);
+    assert_eq!(windows(exe, Some(Path::new(r"c:\program files\corre\MAILCRAFT.EXE"))), Install::Msi);
     // The portable zip, anywhere, while an installed copy is registered elsewhere; or none.
     let portable = Path::new(r"C:\Users\a\Downloads\mailcraft\mailcraft.exe");
     assert_eq!(windows(portable, Some(exe)), Install::NoticeOnly);
@@ -51,15 +51,15 @@ fn an_msi_copy_is_the_one_the_installer_registered() {
 #[test]
 #[cfg(unix)]
 fn a_mac_app_where_the_owner_keeps_it() {
-    assert_eq!(mac(Path::new("/Applications/MunkiMail.app/Contents/MacOS/mailcraft")), Install::MacApp);
-    assert_eq!(mac(Path::new("/Users/a/Apps/MunkiMail.app/Contents/MacOS/mailcraft")), Install::MacApp);
+    assert_eq!(mac(Path::new("/Applications/Corre.app/Contents/MacOS/mailcraft")), Install::MacApp);
+    assert_eq!(mac(Path::new("/Users/a/Apps/Corre.app/Contents/MacOS/mailcraft")), Install::MacApp);
     for not in [
-        "/Volumes/MunkiMail/MunkiMail.app/Contents/MacOS/mailcraft",
-        "/private/var/folders/x/T/AppTranslocation/1234/d/MunkiMail.app/Contents/MacOS/mailcraft",
+        "/Volumes/Corre/Corre.app/Contents/MacOS/mailcraft",
+        "/private/var/folders/x/T/AppTranslocation/1234/d/Corre.app/Contents/MacOS/mailcraft",
         "/usr/local/bin/mailcraft",
         "/Users/a/mailcraft/target/release/mailcraft",
-        "/Applications/MunkiMail.app/Contents/Resources/mailcraft",
-        "MunkiMail.app/Contents/MacOS/mailcraft",
+        "/Applications/Corre.app/Contents/Resources/mailcraft",
+        "Corre.app/Contents/MacOS/mailcraft",
     ] {
         assert_eq!(mac(Path::new(not)), Install::NoticeOnly, "{not}");
     }

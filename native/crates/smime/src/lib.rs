@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail's S/MIME (RFC 8551): Digital signatures checked (#30), written from the public
+//! Corre's S/MIME (RFC 8551): Digital signatures checked (#30), written from the public
 //! specifications (RFC 5652 for CMS, RFC 5280 for X.509, RFC 5754, RFC 4055 and RFC 5480 for
 //! the algorithms). No I/O: the host hands in the certificates it trusts ([`Anchors`]), the
 //! message's halves come from `mailcraft-mime`, and the result is

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Which kind of copy of MunkiMail this is, and so whether it can update itself, and which file
+//! Which kind of copy of Corre this is, and so whether it can update itself, and which file
 //! of a release it would be updated from.
 //!
 //! A copy installed from the Windows `.msi` or a Linux AppImage updates itself, and so does the
@@ -36,7 +36,7 @@ pub const MAC_SELF_INSTALL: bool = false;
 pub enum Install {
     /// From the Windows `.msi`: in the place the installer put it, which it registered.
     Msi,
-    /// A macOS `MunkiMail.app`, run from where the owner keeps it (not from the disk image).
+    /// A macOS `Corre.app`, run from where the owner keeps it (not from the disk image).
     MacApp,
     /// A Linux AppImage.
     AppImage,

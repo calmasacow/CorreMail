@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! The mailbox file as it was before a newer MunkiMail first wrote it in a newer format, kept
+//! The mailbox file as it was before a newer Corre first wrote it in a newer format, kept
 //! beside it so that going back to the version before finds a file it can open.
 //!
 //! Before [`crate::store`] first writes a mailbox file in a newer format than the one on disk
 //! (from this one, format 3, on: the JSON file of the forms before is kept as `.format1` or
-//! `.format2` by the store itself, and every MunkiMail that updates itself reads format 3), the
+//! `.format2` by the store itself, and every Corre that updates itself reads format 3), the
 //! file is kept beside it as `<file>.before-<version>` (`mailbox.mailcraft.before-0.6.0`, the
 //! version of the program that changed the format): a second name for the same bytes where the
 //! system has them, a copy otherwise. One is kept: an earlier one goes when a later one is made.

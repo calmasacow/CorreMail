@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! **Sender warnings**: what MunkiMail tells the owner about a message that may not be what it
+//! **Sender warnings**: what Corre tells the owner about a message that may not be what it
 //! seems, each with its reason. A **warning** when the account's own server says the sender's
 //! checks failed, or a name hides another address; a **caution** for a **lookalike** sender or
 //! a link whose text names one place and goes to another (and a failed check where the

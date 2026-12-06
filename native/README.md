@@ -1,7 +1,7 @@
-# MunkiMail
+# Corre
 
-The active fork is documented in [MUNKIMAIL.md](MUNKIMAIL.md). Run from the repository
-root with `./run-munkimail`. Original licensing and credits remain below.
+The active fork is documented in [CORRE.md](CORRE.md). Run from this folder with
+`cargo run --release -p mailcraft`. Original licensing and credits remain below.
 
 ## Upstream Mailcraft documentation
 
