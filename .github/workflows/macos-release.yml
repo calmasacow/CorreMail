@@ -47,15 +47,36 @@ jobs:
           fi
           grep -q 'BEGIN PRIVATE KEY' "$key" || { echo "::error::APPLE_API_KEY is not a .p8 private key"; exit 1; }
           echo "APPLE_API_KEY_PATH=$key" >> "$GITHUB_ENV"
+      - name: Check notarization IDs
+        env:
+          ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+        run: |
+          # Trim stray whitespace/newlines pasted with the secret; report shape, never value.
+          issuer=$(printf '%s' "$ISSUER" | tr -d '[:space:]')
+          key_id=$(printf '%s' "$KEY_ID" | tr -d '[:space:]')
+          ok=1
+          if ! printf '%s' "$issuer" | grep -Eqi '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; then
+            echo "::error::APPLE_API_ISSUER must be the Issuer ID UUID from App Store Connect > Users and Access > Integrations (got ${#issuer} chars; a UUID is 36)"
+            ok=0
+          fi
+          if ! printf '%s' "$key_id" | grep -Eq '^[A-Z0-9]{10}$'; then
+            echo "::error::APPLE_API_KEY_ID must be the 10-character Key ID (got ${#key_id} chars)"
+            ok=0
+          fi
+          [ "$ok" = 1 ] || exit 1
+          echo "::add-mask::$issuer"
+          echo "::add-mask::$key_id"
+          echo "APPLE_API_ISSUER=$issuer" >> "$GITHUB_ENV"
+          echo "APPLE_API_KEY=$key_id" >> "$GITHUB_ENV"
       - name: Build, sign and notarize
         working-directory: apps/desktop
         env:
           # Tauri imports the .p12 into a temporary keychain and signs with it.
           APPLE_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-          # Notarization via App Store Connect API key; Tauri's APPLE_API_KEY is the key ID.
-          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
-          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY_ID }}
+          # Notarization: APPLE_API_ISSUER and APPLE_API_KEY (the key ID) come
+          # from the "Check notarization IDs" step via GITHUB_ENV.
         run: npm run tauri -- build --ci --bundles app,dmg -- --locked
       - name: Verify signature and notarization
         run: |
