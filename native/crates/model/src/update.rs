@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Telling the owner when a new version of MunkiMail is out: what a version is, and what is
+//! Telling the owner when a new version of Corre is out: what a version is, and what is
 //! kept of a release that was found. Plain data: the window decides when to ask, a host with
 //! sockets (`mailcraft-net`) does the asking, and neither installs anything.
 //!
@@ -14,7 +14,7 @@ const MAX_DIGITS: usize = 6;
 /// Longest pre-release suffix taken.
 const MAX_SUFFIX: usize = 40;
 
-/// A version of MunkiMail, as the build or a release's tag names it.
+/// A version of Corre, as the build or a release's tag names it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Version {
     pub major: u32,

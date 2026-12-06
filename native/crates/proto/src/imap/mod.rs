@@ -1337,7 +1337,7 @@ impl<S: Read + Write> Imap<S> {
             };
             let size = usize::try_from(claimed).ok().filter(|n| literal_bytes.saturating_add(*n) <= MAX_LITERAL).ok_or_else(|| {
                 ProtoError::Protocol(said!(
-                    "the server sent {claimed} bytes in one piece, more than the {mb} MB MunkiMail accepts",
+                    "the server sent {claimed} bytes in one piece, more than the {mb} MB Corre accepts",
                     claimed,
                     mb = MAX_LITERAL >> 20
                 ))
@@ -1380,7 +1380,7 @@ impl<S: Read + Write> Imap<S> {
     }
 
     /// The server's own words for why it said no, fit to show.
-    /// What the server said for itself, as it said it; MunkiMail's words when it said nothing.
+    /// What the server said for itself, as it said it; Corre's words when it said nothing.
     fn refusal(&self, line: &StatusLine) -> Text {
         // Hidden before it is shortened: a secret cut in half would no longer be recognised.
         let text = tidy(&self.secrets.hide(&line.text));

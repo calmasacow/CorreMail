@@ -27,7 +27,7 @@ fn addresses() -> (String, String) {
     let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     (format!("imogen{n}@example.org"), format!("reception{n}@example.org"))
 }
-/// MunkiMail's marker, as the stand-in keeps extended properties.
+/// Corre's marker, as the stand-in keeps extended properties.
 const MARKER: &str = "String {6d1c4e3a-8f2b-4c5d-9e0a-1b2c3d4e5f60} Name MunkiMailMarker";
 
 /// One whole run of `account`, each piece taken in as it comes; the requests it made, as

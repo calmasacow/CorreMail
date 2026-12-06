@@ -32,7 +32,7 @@ pub fn start() {
             log::error!("missing <canvas id=\"{CANVAS_ID}\">");
             return;
         };
-        // The JMAP accounts of the page that serves MunkiMail, when it names some (`jmap.rs`).
+        // The JMAP accounts of the page that serves Corre, when it names some (`jmap.rs`).
         let hook = crate::jmap::Hook::read().map(Rc::new);
         let mut options = eframe::WebOptions::default();
         if query().contains("webgl")
@@ -67,6 +67,8 @@ pub fn start() {
                         // The steps every opening takes (#793).
                         mailcraft_engine::cmd::file::after_opening(&mut session);
                         let mut app = MailApp::new(session, services);
+                        // Corre opens on MeBox rather than a folder.
+                        app.session.view.munki = Some(Default::default());
                         match prefs {
                             Some(ui) => app.apply_prefs(ui),
                             None => app.fresh_prefs(),
@@ -92,7 +94,7 @@ pub fn start() {
         if let Some(el) = document.get_element_by_id(LOADING_ID) {
             match result {
                 Ok(()) => el.remove(),
-                Err(e) => el.set_inner_html(&format!("<p>MunkiMail failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
+                Err(e) => el.set_inner_html(&format!("<p>Corre failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
             }
         }
     });
@@ -244,7 +246,7 @@ fn services(inbox: Inbox, ctx: egui::Context) -> Services {
             let pick = picks.get().wrapping_add(1);
             picks.set(pick);
             let dialog = match purpose {
-                "mailbox" => rfd::AsyncFileDialog::new().add_filter("MunkiMail mailbox", MAILBOX_EXTS),
+                "mailbox" => rfd::AsyncFileDialog::new().add_filter("Corre mailbox", MAILBOX_EXTS),
                 "import" => rfd::AsyncFileDialog::new().add_filter("Mail, calendar and contact files", IMPORT_EXTS),
                 // Anything can be attached.
                 _ => rfd::AsyncFileDialog::new(),

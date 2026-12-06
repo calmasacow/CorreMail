@@ -194,7 +194,7 @@ pub fn tool_definitions() -> Value {
         tool(
             "list_commands",
             "List commands",
-            "Every MunkiMail command: id, label, ribbon location, shortcut and params. Filter with `query`.",
+            "Every Corre command: id, label, ribbon location, shortcut and params. Filter with `query`.",
             obj(json!({"query": s("Case-insensitive filter on id/label/location")}), &[]),
             true
         ),
@@ -291,13 +291,13 @@ pub fn tool_definitions() -> Value {
         ),
         tool(
             "status",
-            "MunkiMail status",
+            "Corre status",
             "Whether the mailbox is open. While the window still opens it (a large mailbox takes a few seconds at launch), every other tool is answered \"the mailbox is still opening\"; ask again in a moment.",
             obj(json!({}), &[]),
             true
         ),
-        tool("parity", "Feature parity", "MunkiMail's command coverage of the mail-client feature catalog.", obj(json!({}), &[]), true),
-        tool("screenshot", "Screenshot app", "Screenshot of the whole MunkiMail window (desktop app only).", obj(json!({}), &[]), true),
+        tool("parity", "Feature parity", "Corre's command coverage of the mail-client feature catalog.", obj(json!({}), &[]), true),
+        tool("screenshot", "Screenshot app", "Screenshot of the whole Corre window (desktop app only).", obj(json!({}), &[]), true),
         tool(
             "click",
             "Click",

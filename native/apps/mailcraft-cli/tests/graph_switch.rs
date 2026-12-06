@@ -180,7 +180,7 @@ fn a_mailbox_of_0_2_1_switches_and_keeps_its_offline_changes_local_folder_draft_
     let (inbox, projects) = (rig.folder("Inbox"), rig.folder("Projects"));
     let figures = rig.by_subject("Quarterly figures")[0].id;
     let invoice = rig.by_subject("Invoice 42")[0].id;
-    // A favourite of MunkiMail's own.
+    // A favourite of Corre's own.
     rig.s.prefs.own_favorites = true;
     rig.run("folder.favorite", json!({"id": projects, "value": true}));
     // A local folder, with a message in it.

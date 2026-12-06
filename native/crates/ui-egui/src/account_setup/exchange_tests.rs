@@ -401,7 +401,7 @@ fn a_failure_is_a_sentence_to_act_on_with_server_settings_open() {
         // The password is still there to try again; nothing was added.
         assert!(wizard(&h).is_some_and(|w| w.password.0 == TYPED));
         assert!(h.state().session.mailbox.accounts.iter().all(|a| a.email != ME));
-        // The words are MunkiMail's own, whatever the server said.
+        // The words are Corre's own, whatever the server said.
         let error = wizard(&h).unwrap().error.clone();
         assert!(!error.contains("WWW-Authenticate") && !error.contains("NTLM ") && error.ends_with('.'), "{error}");
     }

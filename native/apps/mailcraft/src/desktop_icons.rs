@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! The desktop's icons of MunkiMail in the owner's own data folder, kept as new as the program.
+//! The desktop's icons of Corre in the owner's own data folder, kept as new as the program.
 //!
 //! A copy put in place by hand (an AppImage linked from `~/.local/bin`, say) often comes with a
 //! launcher and icons written into the owner's own data folder (`$XDG_DATA_HOME`, else
@@ -19,7 +19,7 @@ use std::fs;
 use std::io::{self, Write as _};
 use std::path::{Component, Path, PathBuf};
 
-/// The application id the desktop knows MunkiMail by.
+/// The application id the desktop knows Corre by.
 const APP_ID: &str = "io.github.billsecond.mailcraft";
 
 /// The icons this program carries: the folder under `icons/hicolor` each goes in, its extension
@@ -142,7 +142,7 @@ fn nudge(data: &Path) {
     }
 }
 
-/// At start, on a thread of its own: the owner's own icons of MunkiMail brought up to this
+/// At start, on a thread of its own: the owner's own icons of Corre brought up to this
 /// program's ([`refresh_in`]). Not in a Flatpak, whose desktop files are its own.
 pub(crate) fn refresh() {
     if std::env::var_os("FLATPAK_ID").is_some() {
@@ -154,13 +154,13 @@ pub(crate) fn refresh() {
     let spawned = std::thread::Builder::new().name("desktop-icons".into()).spawn(move || match refresh_in(&data) {
         Ok(0) => {}
         Ok(n) => {
-            log::info!("brought {n} of the desktop's icons of MunkiMail up to this version's");
+            log::info!("brought {n} of the desktop's icons of Corre up to this version's");
             nudge(&data);
         }
-        Err(e) => log::warn!("the desktop's icons of MunkiMail couldn't be brought up to date: {}", e.kind()),
+        Err(e) => log::warn!("the desktop's icons of Corre couldn't be brought up to date: {}", e.kind()),
     });
     if let Err(e) = spawned {
-        log::warn!("the desktop's icons of MunkiMail weren't looked at: {}", e.kind());
+        log::warn!("the desktop's icons of Corre weren't looked at: {}", e.kind());
     }
 }
 

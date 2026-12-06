@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail's egui front end: an Outlook-style window (title bar with Quick Access Toolbar and
+//! Corre's egui front end: an Outlook-style window (title bar with Quick Access Toolbar and
 //! search, ribbon, module bar, folder pane, message list, reading pane, calendar, people, tasks,
 //! status bar, Backstage, dialogs) over `mailcraft-engine`.
 //!
@@ -318,8 +318,8 @@ pub struct Services {
     pub inbox: Option<Inbox>,
     /// Desktop: open an attachment the owner asked to open (`mail.openAttachment`) with the
     /// system's own program for its kind: the host writes it, under the name given (already
-    /// made safe, and made safe again there), into a folder of MunkiMail's own that only this
-    /// user can read and that is emptied when MunkiMail quits, and asks the system to open it.
+    /// made safe, and made safe again there), into a folder of Corre's own that only this
+    /// user can read and that is emptied when Corre quits, and asks the system to open it.
     /// Only ever called for the owner's own double-click or Open, after the window has refused
     /// programs and scripts and asked about macros. An error means nothing was opened. Absent in
     /// the browser (the file is downloaded instead) and the tests.
@@ -424,7 +424,7 @@ pub struct Services {
     /// The application (client) id this build presents to Microsoft when neither the account nor
     /// the settings name one; empty when the build has none.
     pub microsoft_client_id: String,
-    /// MunkiMail's own Google Desktop OAuth registration, not an account credential.
+    /// Corre's own Google Desktop OAuth registration, not an account credential.
     pub google_client_id: String,
     /// Desktop registration supplied by the host's build or process environment. Kept in
     /// memory, never in UI preferences; not an owner access or refresh token.
@@ -435,7 +435,7 @@ pub struct Services {
     pub google_testers_only: bool,
     /// Desktop: whether the system plays animations (Windows' Animation effects), for
     /// File › Options › Animations › Use system setting (#1183). `None` where the system says
-    /// nothing MunkiMail reads: animations then play unless the owner turns them off.
+    /// nothing Corre reads: animations then play unless the owner turns them off.
     pub animations_enabled: Option<Box<dyn Fn() -> bool>>,
     /// Keep the mailbox where the host stores it (the browser's storage); called a moment after
     /// each change. Desktop saves to the mailbox file instead (see `saver`).
@@ -467,7 +467,7 @@ pub struct Services {
     pub read_ahead: Option<Box<dyn Fn(std::path::PathBuf, std::sync::Arc<mailcraft_engine::io::OpenProgress>) -> Receiver<Result<(), String>>>>,
     /// Desktop: take the lock of another mailbox file for this window (#517), before the window
     /// opens it or saves to it, keeping the lock of the one open until that one is let go of (the
-    /// host then lets go of whichever the window no longer has open). `false`: another MunkiMail
+    /// host then lets go of whichever the window no longer has open). `false`: another Corre
     /// has that file open, and the window leaves it alone ([`opening::OPEN_ELSEWHERE`]). Absent in
     /// the browser and the tests, where nothing is locked.
     pub claim_mailbox: Option<Box<dyn Fn(&std::path::Path) -> bool>>,
@@ -504,12 +504,12 @@ pub struct Services {
     /// arrives through the channel and the host wakes the UI. Absent in the browser and the
     /// tests: subscribed calendars are then listed with what they held and not updated.
     pub subscription: Option<Box<dyn Fn(SubscriptionJob) -> Receiver<SubscriptionDone>>>,
-    /// Desktop: remove everything MunkiMail keeps on this computer, in the folders the host
-    /// itself works in ([`data_removal::DataWipe`], File › Info › Remove MunkiMail's data from
+    /// Desktop: remove everything Corre keeps on this computer, in the folders the host
+    /// itself works in ([`data_removal::DataWipe`], File › Info › Remove Corre's data from
     /// this computer, #177). Absent in the browser and the tests.
     pub data_wipe: Option<Box<dyn data_removal::DataWipe>>,
     /// Desktop: the settings folder, and the host's way of showing a folder in the system's file
-    /// manager ([`data_removal::DataFolder`], File › Info › Open MunkiMail's data folder, #460):
+    /// manager ([`data_removal::DataFolder`], File › Info › Open Corre's data folder, #460):
     /// the window shows the open mailbox's own folder instead when it is kept elsewhere. Absent in
     /// the browser, the tests and a run that keeps nothing.
     pub data_folder: Option<data_removal::DataFolder>,
@@ -559,7 +559,7 @@ pub struct Services {
     /// and the host wakes the UI. Absent in the browser, the tests and a fork's build: the window
     /// then offers Open on GitHub alone.
     pub report_send: Option<Box<dyn Fn(mailcraft_model::report::ProblemReport) -> Receiver<Result<u64, mailcraft_model::report::NotSent>>>>,
-    /// Desktop: ask, on a background thread, which is the newest release of MunkiMail
+    /// Desktop: ask, on a background thread, which is the newest release of Corre
     /// ([`updates`]): GitHub alone is asked, about this build's repository, and is told nothing of
     /// the owner (`mailcraft_net::update::latest`). The argument says whether a pre-release will
     /// do (the running build is one). The release, or why there is none in words that name no
@@ -577,7 +577,7 @@ pub struct Services {
     /// other copy, in the browser and in the tests: the owner is told of new versions, and that
     /// is all.
     pub update_download: Option<Box<dyn Fn(mailcraft_model::update::Release) -> Receiver<Result<std::path::PathBuf, String>>>>,
-    /// The organisation has turned updating MunkiMail by itself off for every user of the
+    /// The organisation has turned updating Corre by itself off for every user of the
     /// computer (a policy in the registry on Windows, a file on macOS and Linux): Install
     /// updates automatically is off and can't be turned on, and only the notice remains.
     pub updates_turned_off_by_organisation: bool,
@@ -720,7 +720,7 @@ pub fn store_trouble_notice(trouble: StoreTrouble) -> String {
         StoreTrouble::Unavailable => tl!("No credential store answered (on Linux, GNOME Keyring or KWallet provides one)"),
         StoreTrouble::Locked => tl!("The system's credential store is locked, or unlocking it was refused"),
     };
-    i18n::fmt(tl!("{why}, so sign-ins aren't remembered: MunkiMail asks again each time it starts."), &[("why", why)])
+    i18n::fmt(tl!("{why}, so sign-ins aren't remembered: Corre asks again each time it starts."), &[("why", why)])
 }
 
 /// The pictures from the web that the host keeps on disk between runs
@@ -908,14 +908,14 @@ pub struct UiState {
     /// The application (client) id Microsoft knows this installation by, for accounts that sign
     /// in on Microsoft's page and name none of their own. An identifier, not a secret.
     pub microsoft_client_id: String,
-    /// Override MunkiMail's Google Desktop client ID from File > Options; empty uses build's.
+    /// Override Corre's Google Desktop client ID from File > Options; empty uses build's.
     pub google_client_id: String,
     /// Keep passwords and sign-ins in the operating system's credential store between runs.
     pub remember_sign_in: bool,
     /// Passwords and sign-ins kept by the system are filed under the servers they go to; the
     /// ones kept before that were moved (once, for the mailbox opened at start).
     pub sign_ins_bound: bool,
-    /// The names (never the secrets) of every entry MunkiMail has put in the credential store,
+    /// The names (never the secrets) of every entry Corre has put in the credential store,
     /// so that removing the data, or turning remembering off, finds the ones of mailboxes that
     /// are no longer open.
     pub remembered_keys: Vec<String>,
@@ -939,7 +939,7 @@ pub struct UiState {
     pub attachment_previews: bool,
     /// The groups of the calendar list that are folded away under their headings.
     pub collapsed_calendar_groups: Vec<String>,
-    /// Whether MunkiMail looks for new versions once a day ([`updates`]): off until the owner says.
+    /// Whether Corre looks for new versions once a day ([`updates`]): off until the owner says.
     pub update_check: updates::UpdateCheck,
     /// How many starts the owner was asked about it at, without an answer.
     pub update_asked: u8,
@@ -953,7 +953,7 @@ pub struct UiState {
     /// A version that isn't installed by itself: the one the owner went back from because it
     /// didn't start ([`updates`]). Newer ones are.
     pub update_skip: String,
-    /// The owner has been told, once, that MunkiMail now installs its updates itself.
+    /// The owner has been told, once, that Corre now installs its updates itself.
     pub update_install_told: bool,
     /// The owner has been told, once, that the window is drawn without the graphics card
     /// ([`software`]).
@@ -1062,7 +1062,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.dialog",
         "Open Dialog",
         "Window",
-        r#"{"name": "commands"|"event"|"meeting"|"editEvent"|"contact"|"editContact"|"task"|"editTask"|"folder"|"goToDate"|"moveItems"|"copyItems"|"openCalendar"|"subscribe"|"link"|"dateTime"|"wordCount"|"account"|"categories"|"rules"|"junkOptions"|"about"|"contributors"|"testers"|"reportProblem"|"proposeTime"|"forwardMeeting"|"proposals", …} (account: "email"?: string to start with, or "id": number for that account's settings, and with "page": "approval" the page that says what to do when its organisation has to approve MunkiMail first (as `ui.approvalHelp` opens it); proposeTime: "id"?: number (an item of the calendar) | "message": number (an invitation in the mail); forwardMeeting: "id"?: number; proposals: "id"?: number | "message": number; moveItems, copyItems: the folder for the selected messages (Move to Folder and Copy to Folder without one), never other messages; junkOptions: "list"?: "safe"|"blocked" (the page it opens on); categories: "account"?: number (whose list it opens on); rules: "folder"?: number, "id"?: number (the New rule filled in to move the mail of that message's sender, default the selected one's, to the folder: Always Move Messages From This Sender) — the first two write to other people only from their own Propose and Send buttons)"#,
+        r#"{"name": "commands"|"event"|"meeting"|"editEvent"|"contact"|"editContact"|"task"|"editTask"|"folder"|"goToDate"|"moveItems"|"copyItems"|"openCalendar"|"subscribe"|"link"|"dateTime"|"wordCount"|"account"|"categories"|"rules"|"junkOptions"|"about"|"contributors"|"testers"|"reportProblem"|"proposeTime"|"forwardMeeting"|"proposals", …} (account: "email"?: string to start with, or "id": number for that account's settings, and with "page": "approval" the page that says what to do when its organisation has to approve Corre first (as `ui.approvalHelp` opens it); proposeTime: "id"?: number (an item of the calendar) | "message": number (an invitation in the mail); forwardMeeting: "id"?: number; proposals: "id"?: number | "message": number; moveItems, copyItems: the folder for the selected messages (Move to Folder and Copy to Folder without one), never other messages; junkOptions: "list"?: "safe"|"blocked" (the page it opens on); categories: "account"?: number (whose list it opens on); rules: "folder"?: number, "id"?: number (the New rule filled in to move the mail of that message's sender, default the selected one's, to the folder: Always Move Messages From This Sender) — the first two write to other people only from their own Propose and Send buttons)"#,
     ),
     ("ui.closeDialog", "Close Dialog", "Window", "{}"),
     ("ui.theme", "Interface Theme", "File › Options", r#"{"value": "light"|"dark"|"system"}"#),
@@ -1104,15 +1104,15 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
     ),
     (
         "ui.removeAllData",
-        "Remove MunkiMail's Data from This Computer",
+        "Remove Corre's Data from This Computer",
         "File › Info",
-        "{} — removes everything MunkiMail keeps on this computer, for an installed or a portable copy alike: every account's mail and the settings (the mailbox file and its content, the settings, the logs), the sign-ins remembered in the system's credential store, the downloaded pictures and the opened attachments; then quits. Mail on the servers is not touched. By hand it asks first; never for an agent",
+        "{} — removes everything Corre keeps on this computer, for an installed or a portable copy alike: every account's mail and the settings (the mailbox file and its content, the settings, the logs), the sign-ins remembered in the system's credential store, the downloaded pictures and the opened attachments; then quits. Mail on the servers is not touched. By hand it asks first; never for an agent",
     ),
     (
         "ui.openDataFolder",
         "Open Data Folder",
         "File › Info",
-        "{} — shows, in the system's file manager, the folder of the mailbox open now when it is kept outside MunkiMail's settings folder, else the settings folder (which holds the mailbox and the settings). Answers {\"opened\": \"mailbox\"|\"settings\"}. Not in the browser; never for an agent",
+        "{} — shows, in the system's file manager, the folder of the mailbox open now when it is kept outside Corre's settings folder, else the settings folder (which holds the mailbox and the settings). Answers {\"opened\": \"mailbox\"|\"settings\"}. Not in the browser; never for an agent",
     ),
     (
         "ui.confirmServers",
@@ -1124,7 +1124,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.sync",
         "Send/Receive All Folders",
         "Send / Receive",
-        r#"{"account"?: number, "password"?: string, "quiet"?: bool (nobody asked: no page of a provider's is put in front of the owner, and no dialog)} — an account without a password asks for it (the "password" dialog); one that signs in with Microsoft and is told there that an administrator of its organisation has to approve MunkiMail first gets the page that says what to do next (the account dialog's "approval" page, as `ui.approvalHelp` opens it), unless "quiet""#,
+        r#"{"account"?: number, "password"?: string, "quiet"?: bool (nobody asked: no page of a provider's is put in front of the owner, and no dialog)} — an account without a password asks for it (the "password" dialog); one that signs in with Microsoft and is told there that an administrator of its organisation has to approve Corre first gets the page that says what to do next (the account dialog's "approval" page, as `ui.approvalHelp` opens it), unless "quiet""#,
     ),
     (
         "ui.cancelSignIn",
@@ -1167,25 +1167,25 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.allowSharedCalendars",
         "Allow Reading Other People's Calendars",
         "File › Info and File › Open & Export",
-        r#"{"account": number (a shared mailbox, or a Microsoft account that opens calendars by address), "confirmed": true} — asks the owner, on Microsoft's page in the browser, to let MunkiMail read the calendars of the shared mailboxes he was given access to, and the calendars people share with him that he opens by address (Calendars.ReadWrite.Shared, one permission for both), by itself and never with a sign-in. The window asks first, when the owner ticks a shared mailbox's calendar for the first time, and File › Info and File › Open & Export has "Ask again". Allowed, the calendars of that shared mailbox are read with the next look at the calendar; refused, or when an administrator has to approve first, the window says what to do next. Answers {"pending": "signIn", "account": the account it is opened through}"#,
+        r#"{"account": number (a shared mailbox, or a Microsoft account that opens calendars by address), "confirmed": true} — asks the owner, on Microsoft's page in the browser, to let Corre read the calendars of the shared mailboxes he was given access to, and the calendars people share with him that he opens by address (Calendars.ReadWrite.Shared, one permission for both), by itself and never with a sign-in. The window asks first, when the owner ticks a shared mailbox's calendar for the first time, and File › Info and File › Open & Export has "Ask again". Allowed, the calendars of that shared mailbox are read with the next look at the calendar; refused, or when an administrator has to approve first, the window says what to do next. Answers {"pending": "signIn", "account": the account it is opened through}"#,
     ),
     (
         "ui.allowTasks",
         "Allow Keeping Tasks in Step with Microsoft To Do",
         "File › Info",
-        r#"{"account": number (a Microsoft account), "confirmed": true} — asks the owner, on Microsoft's page in the browser, to let MunkiMail read and change the To Do lists and tasks (Tasks.ReadWrite), by itself: an account that signed in before this was asked is not asked with a sign-in. The window asks first, when a tasks run finds the sign-in doesn't cover it, and File › Info has "Ask again". Allowed, the tasks are kept in step at the next look; refused, or when an administrator has to approve first, the window says what to do next. Answers {"pending": "signIn", "account": number}"#,
+        r#"{"account": number (a Microsoft account), "confirmed": true} — asks the owner, on Microsoft's page in the browser, to let Corre read and change the To Do lists and tasks (Tasks.ReadWrite), by itself: an account that signed in before this was asked is not asked with a sign-in. The window asks first, when a tasks run finds the sign-in doesn't cover it, and File › Info has "Ask again". Allowed, the tasks are kept in step at the next look; refused, or when an administrator has to approve first, the window says what to do next. Answers {"pending": "signIn", "account": number}"#,
     ),
     (
         "ui.allowRules",
         "Allow Keeping Rules on the Server",
         "File › Info",
-        r#"{"account": number (a Microsoft account), "confirmed": true} — asks the owner, on Microsoft's page in the browser, to let MunkiMail change the rules the account's server keeps (MailboxSettings.ReadWrite), by itself and never with a sign-in. The window asks first, the first time a rule is to go to the server and the sign-in doesn't cover it, and File › Info has "Ask again". Until it is allowed the account's rules stay on this computer and nothing of them is sent. Allowed, the rules waiting go at the next look; refused, or when an administrator has to approve first, the window says what to do next. Answers {"pending": "signIn", "account": number}"#,
+        r#"{"account": number (a Microsoft account), "confirmed": true} — asks the owner, on Microsoft's page in the browser, to let Corre change the rules the account's server keeps (MailboxSettings.ReadWrite), by itself and never with a sign-in. The window asks first, the first time a rule is to go to the server and the sign-in doesn't cover it, and File › Info has "Ask again". Until it is allowed the account's rules stay on this computer and nothing of them is sent. Allowed, the rules waiting go at the next look; refused, or when an administrator has to approve first, the window says what to do next. Answers {"pending": "signIn", "account": number}"#,
     ),
     (
         "ui.allowSharedSend",
         "Allow Sending from Shared Mailboxes",
         "Send / Receive",
-        r#"{"account": number (a shared mailbox)} — asks the owner, on Microsoft's page in the browser, to let MunkiMail send from the shared mailboxes he may send as or on behalf of (Mail.Send.Shared), by itself and never with a sign-in. The window asks first, at the first send from a shared mailbox. Allowed, what waits in its Outbox goes through its own address with the next Send/Receive; refused, it is held there with why, and nothing is sent from another address. Answers {"pending": "signIn", "account": the account it is opened through}"#,
+        r#"{"account": number (a shared mailbox)} — asks the owner, on Microsoft's page in the browser, to let Corre send from the shared mailboxes he may send as or on behalf of (Mail.Send.Shared), by itself and never with a sign-in. The window asks first, at the first send from a shared mailbox. Allowed, what waits in its Outbox goes through its own address with the next Send/Receive; refused, it is held there with why, and nothing is sent from another address. Answers {"pending": "signIn", "account": the account it is opened through}"#,
     ),
     (
         "ui.keepOffline",
@@ -1209,13 +1209,13 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.allowAutomaticReplies",
         "Allow Changing Automatic Replies",
         "File › Info",
-        r#"{"account": number (a Microsoft account), "confirmed": true} — asks the owner, on Microsoft's page in the browser, to let MunkiMail change the mailbox's settings (MailboxSettings.ReadWrite) for its automatic replies, by itself: never with a sign-in. The window asks first, when a change finds the sign-in doesn't cover it, and File › Info has "Ask again". Allowed, the change that waited goes; refused, or when an administrator has to approve first, it is dropped and the window says what to do next. Answers {"pending": "signIn", "account": number}"#,
+        r#"{"account": number (a Microsoft account), "confirmed": true} — asks the owner, on Microsoft's page in the browser, to let Corre change the mailbox's settings (MailboxSettings.ReadWrite) for its automatic replies, by itself: never with a sign-in. The window asks first, when a change finds the sign-in doesn't cover it, and File › Info has "Ask again". Allowed, the change that waited goes; refused, or when an administrator has to approve first, it is dropped and the window says what to do next. Answers {"pending": "signIn", "account": number}"#,
     ),
     (
         "ui.checkCalendar",
         "Check Calendar Connection",
         "File › Info",
-        r#"{"account"?: number, "confirmed": true} — on the account's real server: makes one appointment called "MunkiMail connection check" a year from today in its main calendar, reads it back, changes its time (once as an instant, once said in this computer's time zone), reads it back each time, and deletes it; nothing else is read or changed and nobody is written to. Every step is reported with the server's status and words, in a report dialog ("calendarCheck") and in the log. It asks first; a script says "confirmed": true. Answers {"pending": "calendarCheck", "account"}"#,
+        r#"{"account"?: number, "confirmed": true} — on the account's real server: makes one appointment called "Corre connection check" a year from today in its main calendar, reads it back, changes its time (once as an instant, once said in this computer's time zone), reads it back each time, and deletes it; nothing else is read or changed and nobody is written to. Every step is reported with the server's status and words, in a report dialog ("calendarCheck") and in the log. It asks first; a script says "confirmed": true. Answers {"pending": "calendarCheck", "account"}"#,
     ),
     (
         "ui.connectFavorites",
@@ -1237,7 +1237,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
     ),
     (
         "ui.approvalHelp",
-        "What to Do When Your Organisation Has to Approve MunkiMail",
+        "What to Do When Your Organisation Has to Approve Corre",
         "File › Info",
         r#"{"account"?: number} — opens the page that says what to do when an organisation lets only an administrator approve a new program: in Add Account, while it is at its sign-in with Microsoft, its own page for it (the sign-in that is waiting goes on waiting); for an account that exists (the one named, else the first that signs in with Microsoft), a dialog with the same page. Nothing is asked of anybody. Answers {"dialog": "account", "page": "approval", "account": number (0: the one being set up)}"#,
     ),
@@ -1245,11 +1245,11 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.copyAdminMessage",
         "Copy a Message for My Administrator",
         "File › Info",
-        r#"{"account"?: number} — puts on the clipboard a short, plain message for an administrator of the organisation: what MunkiMail is, that it needs their approval once for the organisation, the address of Microsoft's page for that (the one `ui.copyAdminConsentLink` copies), and that their browser may show a page that can't be reached afterwards. Nothing of the owner is in it, nothing is opened and nothing is sent; the status bar says it was copied. For the account named; else the one Add Account is signing in; else the first that signs in with Microsoft. Answers {"account", "url", "text"}"#,
+        r#"{"account"?: number} — puts on the clipboard a short, plain message for an administrator of the organisation: what Corre is, that it needs their approval once for the organisation, the address of Microsoft's page for that (the one `ui.copyAdminConsentLink` copies), and that their browser may show a page that can't be reached afterwards. Nothing of the owner is in it, nothing is opened and nothing is sent; the status bar says it was copied. For the account named; else the one Add Account is signing in; else the first that signs in with Microsoft. Answers {"account", "url", "text"}"#,
     ),
     (
         "ui.adminConsent",
-        "I'm an Administrator: Approve MunkiMail for My Organisation",
+        "I'm an Administrator: Approve Corre for My Organisation",
         "File › Info",
         r#"{"account"?: number} — opens Microsoft's admin-consent page in the system's browser, for this application and everything it asks an owner for, for the organisation's directory when it is known, and waits for the page to come back to this computer with a yes or a no. Approved: Add Account says so and goes on to the sign-in by itself; an account that exists signs in again (`ui.signInAgain`). Refused: what Microsoft answered is said. A sign-in that Add Account was waiting for gives way to it. Answers {"pending": "adminConsent", "account": number (0: the one being set up)}; `ui.cancelSignIn` gives it up"#,
     ),
@@ -1405,20 +1405,20 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.reportProblem",
         "Report a Problem",
         "Help",
-        r#"{"what": string, "title"?: string, "expected"?: string, "via"?: "github" (the default) | "send", "username"?: string (send), "diagnostics"?: bool, "path"?: string (github: where the diagnostics file is saved), "open"?: bool (default true)} — by hand without `what`: the Report a Problem window. send: the window, filled in with the title, what was typed and the GitHub username, for the owner to read and send with Send report; nothing is sent (only the owner's own click sends a report, never a script or an agent). Answers {"via": "send", "draft": true, "sent": false}. github: opens the repository's new-issue page in the system's browser, filled in with the title, what was typed, the version and the platform, and nothing else (never the diagnostics, never more than 8,000 characters: text that doesn't fit is refused); with `diagnostics`, the same text as `ui.copyDiagnostics` is saved to `path` (without one it is answered as `name` and `data`), to attach on the page. `open: false` only answers what would be opened. MunkiMail posts nothing itself. Answers {"via", "url", "length", "saved"?, "name"?, "data"?}"#,
+        r#"{"what": string, "title"?: string, "expected"?: string, "via"?: "github" (the default) | "send", "username"?: string (send), "diagnostics"?: bool, "path"?: string (github: where the diagnostics file is saved), "open"?: bool (default true)} — by hand without `what`: the Report a Problem window. send: the window, filled in with the title, what was typed and the GitHub username, for the owner to read and send with Send report; nothing is sent (only the owner's own click sends a report, never a script or an agent). Answers {"via": "send", "draft": true, "sent": false}. github: opens the repository's new-issue page in the system's browser, filled in with the title, what was typed, the version and the platform, and nothing else (never the diagnostics, never more than 8,000 characters: text that doesn't fit is refused); with `diagnostics`, the same text as `ui.copyDiagnostics` is saved to `path` (without one it is answered as `name` and `data`), to attach on the page. `open: false` only answers what would be opened. Corre posts nothing itself. Answers {"via", "url", "length", "saved"?, "name"?, "data"?}"#,
     ),
     ("ui.copyLinkAddress", "Copy Link Address", "Message", r#"{"url": string} — a link's address (http, https, mailto or tel) to the clipboard"#),
     (
         "ui.checkForUpdates",
         "Check for Updates",
         "File › About",
-        r#"{} — asks GitHub once which is the newest release of MunkiMail (nothing about the owner or their mail is sent; nothing is downloaded or installed). A script or an agent may ask only while the owner has the daily check on (`ui.updateCheck`); otherwise refused: "The owner hasn't allowed update checks." Answers {"pending": "updateCheck", "version"}; a newer version is then said in the status bar and in File › About"#,
+        r#"{} — asks GitHub once which is the newest release of Corre (nothing about the owner or their mail is sent; nothing is downloaded or installed). A script or an agent may ask only while the owner has the daily check on (`ui.updateCheck`); otherwise refused: "The owner hasn't allowed update checks." Answers {"pending": "updateCheck", "version"}; a newer version is then said in the status bar and in File › About"#,
     ),
     (
         "ui.updateCheck",
         "Check for New Versions",
         "File › About",
-        r#"{"value"?: bool (default: toggle)} — whether MunkiMail asks GitHub once a day which is the newest release (off until the owner turns it on). Answers {"value", "setting": "notAsked"|"on"|"off", "asked": number, "version", "newer": {"version", "security", "page"}|null, "checking": bool, "install": {"value": bool, "setting": "on"|"off"|"needsCheck"|"organisation"|"notThisCopy", "downloading": bool, "downloaded": version|null}}"#,
+        r#"{"value"?: bool (default: toggle)} — whether Corre asks GitHub once a day which is the newest release (off until the owner turns it on). Answers {"value", "setting": "notAsked"|"on"|"off", "asked": number, "version", "newer": {"version", "security", "page"}|null, "checking": bool, "install": {"value": bool, "setting": "on"|"off"|"needsCheck"|"organisation"|"notThisCopy", "downloading": bool, "downloaded": version|null}}"#,
     ),
     (
         "ui.updateInstall",
@@ -1430,7 +1430,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.restartToUpdate",
         "Restart to Update",
         "Status bar · File › About",
-        r#"{} — once a newer version has been downloaded and checked by its release signature: closes the window as quitting does (what is being written is asked about, Send/Receive stops, the mailbox is saved), installs the new version and starts it. The owner's click only: refused for agents and the control channel ("Restart to update is the owner's click."). Not pressed, the new version is installed when MunkiMail is quit. MunkiMail never restarts by itself"#,
+        r#"{} — once a newer version has been downloaded and checked by its release signature: closes the window as quitting does (what is being written is asked about, Send/Receive stops, the mailbox is saved), installs the new version and starts it. The owner's click only: refused for agents and the control channel ("Restart to update is the owner's click."). Not pressed, the new version is installed when Corre is quit. Corre never restarts by itself"#,
     ),
     (
         "ui.goBackVersion",
@@ -1442,7 +1442,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.dismissSettingsNotice",
         "Dismiss Settings Notice",
         "Above the status bar",
-        r#"{} — puts away the line that says the settings file couldn't be read at start, so MunkiMail started with its own settings (for this run). Answers {"dismissed": bool}"#,
+        r#"{} — puts away the line that says the settings file couldn't be read at start, so Corre started with its own settings (for this run). Answers {"dismissed": bool}"#,
     ),
     (
         "ui.dismissSoftwareNotice",
@@ -1454,7 +1454,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.dismissUpdateNotice",
         "Dismiss Update Notice",
         "Above the status bar",
-        r#"{"notice": "installsItself" | "didntStart"} — puts away the line that says MunkiMail now installs its updates itself (said once), or the offer to go back to the previous version (kept for this run)"#,
+        r#"{"notice": "installsItself" | "didntStart"} — puts away the line that says Corre now installs its updates itself (said once), or the offer to go back to the previous version (kept for this run)"#,
     ),
     (
         "ui.toggleCalendarGroup",
@@ -1695,7 +1695,7 @@ pub struct MailApp {
     /// The host hid the main window (put away in the tray, say): it is out of sight as a
     /// minimised one is ([`out_of_sight::window_out_of_sight`]).
     pub window_hidden: bool,
-    /// MunkiMail's data was removed from this computer ([`data_removal`]): nothing is written
+    /// Corre's data was removed from this computer ([`data_removal`]): nothing is written
     /// or remembered from here on, and the window goes when its report is read.
     pub data_removed: bool,
     /// Save the mailbox by itself a moment after each change (on by default).
@@ -1774,7 +1774,7 @@ pub struct MailApp {
     pub(crate) ctx: Option<egui::Context>,
     /// The file dialog the host is showing, and what its answer is for ([`files`]).
     pub(crate) file_dialog: Option<files::PendingDialog>,
-    /// Calendar and contact files the system asked MunkiMail to open, each waiting to be asked
+    /// Calendar and contact files the system asked Corre to open, each waiting to be asked
     /// about ([`files::ask_next`]).
     pub(crate) opened_waiting: std::collections::VecDeque<String>,
     /// The time zone the calendar was shown in when the window was last laid out: what the
@@ -1850,8 +1850,7 @@ pub(crate) enum MailRun {
 }
 
 impl MailApp {
-    pub fn new(mut session: Session, services: Services) -> Self {
-        session.view.munki = Some(Default::default());
+    pub fn new(session: Session, services: Services) -> Self {
         let saved_rev = session.rev();
         let own_mailbox = session.path.as_ref().map(|p| unconfirmed::kept_path(&p.to_string_lossy()));
         MailApp {
@@ -3167,7 +3166,7 @@ impl MailApp {
         }
     }
 
-    /// Delete every entry MunkiMail put in the credential store: those noted in `remembered_keys`
+    /// Delete every entry Corre put in the credential store: those noted in `remembered_keys`
     /// (whichever mailbox they were for), those of this mailbox's accounts, and the old names.
     /// Gives the names of the ones that are still there afterwards.
     pub(crate) fn forget_every_secret(&mut self) -> Vec<String> {
@@ -3449,7 +3448,7 @@ impl MailApp {
             return self.ask_to_confirm_servers();
         }
         if self.data_removed {
-            return Err(tl!("MunkiMail's data has been removed: nothing is sent or received").to_string());
+            return Err(tl!("Corre's data has been removed: nothing is sent or received").to_string());
         }
         // Work Offline: nothing goes to a server; what is sent waits in the Outbox.
         if self.offline() {
@@ -4196,7 +4195,7 @@ impl MailApp {
         if after_sign_in {
             log::warn!("graph mail, account {account}: {why} straight after signing in; not asking again");
             self.status(i18n::fmt(
-                tl!("Signed in, but Microsoft still won't let MunkiMail read the mail of {account}. Try Send/Receive again later."),
+                tl!("Signed in, but Microsoft still won't let Corre read the mail of {account}. Try Send/Receive again later."),
                 &[("account", &owner.email)],
             ));
             return;
@@ -4398,7 +4397,7 @@ impl MailApp {
 
     /// A sign-in of an account that exists (to its mail, or for its calendar and contacts)
     /// brought no tokens: `error` says why, in the status bar. When it is that an administrator
-    /// of the organisation has to approve MunkiMail first, and the owner had asked for the
+    /// of the organisation has to approve Corre first, and the owner had asked for the
     /// sign-in, the page that says what to do next comes up as well ([`approval`]): the owner
     /// has just come back from a page of Microsoft's that said no, and is not left with a line
     /// at the foot of the window. Never for a sign-in nobody asked for, and never over another
@@ -4563,7 +4562,7 @@ impl MailApp {
 
     /// The server let `account`'s run in flight in: the password it went with is worth
     /// remembering (when the owner lets it be), at once, so that a run that has a problem later
-    /// or is cut short by closing MunkiMail keeps it all the same (#802). The system is asked
+    /// or is cut short by closing Corre keeps it all the same (#802). The system is asked
     /// once a run at most (a store that can't keep it is asked again by the next run, as it was
     /// by the end of one), not when it holds that password already (a round by itself comes
     /// every few minutes), and never after a piece of the run said a sign-in was refused: the
@@ -4731,7 +4730,7 @@ impl MailApp {
         files::dropped_path(self, path);
     }
 
-    /// Open what the system handed MunkiMail (the command line, a later start, the Finder): a
+    /// Open what the system handed Corre (the command line, a later start, the Finder): a
     /// `mailto:` link starts a new message, a message file opens read-only in a window of its own
     /// (filed nowhere until the owner says so: Move to Folder, #515), a calendar or contact file is imported only
     /// once the owner says so, and a mailbox or a folder of mail as [`open_path`](Self::open_path).
@@ -4743,14 +4742,14 @@ impl MailApp {
         files::from_system(self, what);
     }
 
-    /// `n` things the system handed over were no mail link and no file MunkiMail opens, and were
+    /// `n` things the system handed over were no mail link and no file Corre opens, and were
     /// left alone: the status bar says so.
     pub fn note_left_alone(&mut self, n: usize) {
         if n > 0 {
             self.status(tln!(
                 n,
-                "MunkiMail was started with {n} thing that isn't a mail link or a file it opens: it was left alone",
-                "MunkiMail was started with {n} things that aren't mail links or files it opens: they were left alone"
+                "Corre was started with {n} thing that isn't a mail link or a file it opens: it was left alone",
+                "Corre was started with {n} things that aren't mail links or files it opens: they were left alone"
             ));
         }
     }
@@ -4951,7 +4950,7 @@ impl MailApp {
         self.poll_free_busy();
         self.poll_sync();
         // (Before any other run can start: a shared mailbox being added goes first.)
-        // Once MunkiMail's data is removed nothing starts by itself any more: no Send/Receive,
+        // Once Corre's data is removed nothing starts by itself any more: no Send/Receive,
         // no calendar run, no check for a new version (#177).
         if !self.data_removed {
             self.shared_check_tick();
@@ -5248,7 +5247,7 @@ impl MailApp {
             // The window closes once the save it waits for is done: closing wins, and nothing
             // else opens on the way out (#134).
             "file.new" | "file.open" if !self.running_after_save && (self.closing_after_save.is_some() || self.close_ready) => {
-                Some(Err(format!("{id} wasn't run: MunkiMail closes once the mailbox is saved")))
+                Some(Err(format!("{id} wasn't run: Corre closes once the mailbox is saved")))
             }
             "file.new" | "file.open" if !self.running_after_save => {
                 if rev != self.saved_rev {
@@ -5327,7 +5326,7 @@ impl MailApp {
             _ => tl!("Saving the mailbox…").to_string(),
         };
         Some(if self.closing_after_save.is_some() {
-            i18n::fmt(tl!("{saving} · MunkiMail closes when it is done"), &[("saving", &text)])
+            i18n::fmt(tl!("{saving} · Corre closes when it is done"), &[("saving", &text)])
         } else if self.after_save.is_some() {
             i18n::fmt(tl!("{saving} · the other mailbox opens when it is done"), &[("saving", &text)])
         } else {
@@ -5466,7 +5465,7 @@ impl MailApp {
         drag_pointer::apply(&ctx);
         self.by_hand = false;
         self.refusal();
-        let title = format!("{} - MunkiMail", self.title_stem());
+        let title = format!("{} - Corre", self.title_stem());
         if title != self.sent_title {
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
             self.sent_title = title;
@@ -5478,7 +5477,7 @@ impl MailApp {
         text_menu::finish(&ctx, menus);
     }
 
-    /// The window's close button. MunkiMail saves by itself, so closing only waits for a message
+    /// The window's close button. Corre saves by itself, so closing only waits for a message
     /// being written: `false` keeps the window open and asks about it.
     pub fn close_requested(&mut self) -> bool {
         #[cfg(not(target_arch = "wasm32"))]
@@ -5560,8 +5559,9 @@ impl MailApp {
             saver.flush();
             let failed = self.collect_saves();
             if unsaved && self.saved_rev < rev {
-                return Err(failed
-                    .unwrap_or_else(|| "it was still being written when MunkiMail stopped waiting; the file is as the last save left it".into()));
+                return Err(
+                    failed.unwrap_or_else(|| "it was still being written when Corre stopped waiting; the file is as the last save left it".into())
+                );
             }
             return Ok(());
         }
@@ -5702,7 +5702,7 @@ fn owner_input(ctx: &egui::Context) -> bool {
 /// available (`not available: …`), was given what it can't take, or had nothing to do is no
 /// refusal: those stay in the status bar.
 /// A problem of a Send/Receive as it is shown: in the interface's language, where it is
-/// MunkiMail's own words, and not too long.
+/// Corre's own words, and not too long.
 fn problem_line(said: &mailcraft_i18n::Text) -> String {
     said.in_lang(i18n::current()).chars().take(MAX_PROBLEM).collect()
 }

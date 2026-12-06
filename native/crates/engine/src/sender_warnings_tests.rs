@@ -340,7 +340,7 @@ fn a_message_with_more_looks_than_are_checked_says_so() {
     assert!(found.contains(&"linksUnchecked".to_string()), "{found:?}");
 }
 
-/// R7, link warnings: a verdict the sender wrote, or one MunkiMail left behind, takes no warning
+/// R7, link warnings: a verdict the sender wrote, or one Corre left behind, takes no warning
 /// away from a link (they are judged by the link alone).
 #[test]
 fn a_forged_verdict_takes_no_link_warning_away() {

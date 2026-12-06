@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Every file of a sender's bytes that MunkiMail writes is marked as from the Internet (AU3-V6):
+//! Every file of a sender's bytes that Corre writes is marked as from the Internet (AU3-V6):
 //! the writers are listed here, each writes through `mailcraft_engine::mark`, and a file of the
 //! program that writes files and isn't listed fails this test until it says which it is.
 
@@ -32,6 +32,7 @@ const OTHER_WRITERS: &[(&str, &str)] = &[
     ("crates/engine/src/store_pack.rs", "the packs of header blocks in the mailbox's content folder"),
     ("crates/engine/src/store_before.rs", "its tests"),
     ("crates/engine/src/words.rs", "the search index"),
+    ("crates/engine/src/vault.rs", "notes the owner writes in their own vault folder, never a sender's bytes"),
     ("crates/engine/src/io.rs", "reads a file named from outside"),
     ("crates/engine/src/import_pst.rs", "the import's own report"),
     ("crates/net/src/update_download.rs", "a new version of the program, checked by its signature"),
@@ -163,7 +164,7 @@ fn assert_marked(path: &std::path::Path) {
         let out = std::process::Command::new("/usr/bin/xattr").arg("-p").arg("com.apple.quarantine").arg(path).output().unwrap();
         assert!(out.status.success(), "{} isn't quarantined", path.display());
         let value = String::from_utf8_lossy(&out.stdout);
-        assert!(value.starts_with("0083;") && value.trim_end().ends_with(";MunkiMail;"), "quarantine value: {value}");
+        assert!(value.starts_with("0083;") && value.trim_end().ends_with(";Corre;"), "quarantine value: {value}");
     }
     #[cfg(not(any(windows, target_os = "macos")))]
     let _ = path;

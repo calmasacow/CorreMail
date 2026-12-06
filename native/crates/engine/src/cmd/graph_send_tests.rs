@@ -107,7 +107,7 @@ fn the_servers_outbox_listed_before_goes_once_the_listing_leaves_it_out() {
 fn a_draft_saved_here_and_queued_is_still_sent() {
     let (mut s, account, outbox) = setup();
     let id = queued(&mut s, account, outbox, "Saved", delivered());
-    // Saved as a draft by MunkiMail (its marker), then queued to send.
+    // Saved as a draft by Corre (its marker), then queued to send.
     s.mailbox.message_mut(id).unwrap().server_draft = Some(ServerDraft { marker: "mailcraft-draft-7".into(), ..Default::default() });
     assert_eq!(subjects(&s, account), ["Saved"]);
 }

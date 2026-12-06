@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// SPDX-FileCopyrightText: MunkiMail contributors
+// SPDX-FileCopyrightText: Corre contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Synthetic accounts only. Special views must never change outgoing sync requests.
 use mailcraft_engine::cmd::account::{apply_sync, sync_request};

@@ -4,7 +4,7 @@
 //!
 //! A draft saved here ([`ServerDraft::pending`]) goes up with the next run: what differs from what
 //! the server last had of it ([`ServerDraft::synced`]), field by field, its attachments when they
-//! changed, everything for one the server hasn't got yet (made with MunkiMail's marker, as an
+//! changed, everything for one the server hasn't got yet (made with Corre's marker, as an
 //! answer or a forward when it was begun as one to a message the server has). What comes back is
 //! taken in by the draft's id here and its marker: the server's id, what went up, its change key.
 //! A draft saved again while its run was under way stays pending for the next one.

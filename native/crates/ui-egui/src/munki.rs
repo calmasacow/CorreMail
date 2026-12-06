@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// SPDX-FileCopyrightText: MunkiMail contributors
+// SPDX-FileCopyrightText: Corre contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! The special views are local projections above the untouched server folder tree.
 use crate::{MailApp, icons, theme::Tokens};
@@ -50,7 +50,7 @@ pub fn navigation(app: &mut MailApp, ui: &mut Ui) {
             .count();
         let selected = app.session.view.munki == Some(view);
         let (r, response) = ui.allocate_exact_size(vec2(ui.available_width(), 36.0), Sense::click());
-        response.widget_info(|| egui::WidgetInfo::selected(egui::Role::TreeItem, true, selected, view.label()));
+        response.widget_info(|| egui::WidgetInfo::selected(egui::Role::TreeItem, true, selected, tl!(view.label())));
         let row = r.shrink2(vec2(8.0, 2.0));
         if selected || response.hovered() {
             ui.painter().rect_filled(row, 6.0, if selected { t.accent_soft } else { t.hover_nav });
@@ -68,7 +68,7 @@ pub fn navigation(app: &mut MailApp, ui: &mut Ui) {
             View::Asides => "archive",
         };
         icons::paint(ui.painter(), Rect::from_center_size(pos2(r.left() + 28.0, r.center().y), vec2(18.0, 18.0)), icon, ink, ink);
-        ui.painter().text(pos2(r.left() + 46.0, r.center().y), Align2::LEFT_CENTER, view.label(), FontId::proportional(14.0), ink);
+        ui.painter().text(pos2(r.left() + 46.0, r.center().y), Align2::LEFT_CENTER, tl!(view.label()), FontId::proportional(14.0), ink);
         if count > 0 {
             let galley = ui.painter().layout_no_wrap(count.to_string(), FontId::proportional(12.0), ink);
             let badge = Rect::from_center_size(pos2(r.right() - 28.0, r.center().y), vec2((galley.size().x + 12.0).max(22.0), 20.0));
@@ -87,6 +87,10 @@ pub fn navigation(app: &mut MailApp, ui: &mut Ui) {
     ui.painter().text(heading.left_center() + vec2(18.0, 0.0), Align2::LEFT_CENTER, tl!("SERVER FOLDERS"), FontId::proportional(11.0), t.text_dim);
 }
 pub fn actions(app: &mut MailApp, ui: &mut Ui) {
+    // Only in Corre's own views (MeBox, Buffers…): a server folder's list keeps its own layout.
+    if app.session.view.munki.is_none() {
+        return;
+    }
     let Some(id) = app.session.sel.messages.first().copied() else { return };
     let Some(m) = app.session.mailbox.message(id) else { return };
     let sender = m.from.email.clone();

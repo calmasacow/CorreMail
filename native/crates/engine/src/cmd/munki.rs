@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// SPDX-FileCopyrightText: MunkiMail contributors
+// SPDX-FileCopyrightText: Corre contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Local organisation commands. No moves, protocol flags, categories or server rules.
 use super::bad;
@@ -10,7 +10,7 @@ use serde_json::{Value, json};
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        CommandSpec::new("munki.view", "MunkiMail View", "Navigation", view)
+        CommandSpec::new("munki.view", "Corre View", "Navigation", view)
             .reads()
             .params(r#"{"view":"me_box"|"buffers"|"feeds"|"trails"|"round2its"|"asides","account"?:number|null}"#),
         CommandSpec::new("munki.screen", "Screen Sender", "Mail", screen)
@@ -21,8 +21,7 @@ pub fn specs() -> Vec<CommandSpec> {
     ]
 }
 fn view(s: &mut Session, v: &Value) -> CmdResult {
-    let view: View =
-        serde_json::from_value(v.get("view").cloned().ok_or_else(|| bad("view is required"))?).map_err(|_| bad("unknown MunkiMail view"))?;
+    let view: View = serde_json::from_value(v.get("view").cloned().ok_or_else(|| bad("view is required"))?).map_err(|_| bad("unknown Corre view"))?;
     let account = if v.get("account").is_none_or(Value::is_null) { None } else { p::id_strict(v, "account")? };
     if account.is_some_and(|a| !s.mailbox.accounts.iter().any(|i| i.id == a)) {
         return Err(bad("account does not exist"));

@@ -191,7 +191,7 @@ pub fn text_hash(text: &str) -> u64 {
 }
 
 /// The header `mailcraft-net` gives a message too large to download, with its size on the server.
-pub const NOT_DOWNLOADED: &str = "X-MunkiMail-Not-Downloaded";
+pub const NOT_DOWNLOADED: &str = "X-Corre-Not-Downloaded";
 /// How the note `mailcraft-net` keeps in place of such a message's text begins.
 pub const NOT_DOWNLOADED_NOTE: &str = "This message is too large to download:";
 
@@ -297,7 +297,7 @@ pub struct Message {
     /// a kind that appears later brings it back.
     #[serde(skip_serializing_if = "Vec::is_empty", deserialize_with = "crate::sync::lenient_list")]
     pub warnings_dismissed: Vec<String>,
-    /// The header lines MunkiMail doesn't model that it reads by name ([`crate::headers::WORKING`],
+    /// The header lines Corre doesn't model that it reads by name ([`crate::headers::WORKING`],
     /// and its own notes), in order; the others are its [`Message::header_block`].
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub headers: Vec<(String, String)>,
@@ -305,7 +305,7 @@ pub struct Message {
     /// the mailbox file and read when the message is written out ([`crate::headers`]).
     #[serde(skip_serializing_if = "HeaderBlock::none_in_memory")]
     pub header_block: HeaderBlock,
-    /// Whether Exchange's stamps in [`Message::headers`] were read from the message by a MunkiMail
+    /// Whether Exchange's stamps in [`Message::headers`] were read from the message by a Corre
     /// that leaves them behind when mail goes to another account (#781). Only then are they
     /// believed: one saved before may be a sender's own, carried in from another account.
     #[serde(skip_serializing_if = "is_false")]

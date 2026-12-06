@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! MunkiMail's MCP server (Model Context Protocol, JSON-RPC 2.0 over stdio).
+//! Corre's MCP server (Model Context Protocol, JSON-RPC 2.0 over stdio).
 //!
 //! Two backends: [`Headless`] runs an in-process session on a mailbox (no window);
-//! [`backend::Remote`] talks to a running MunkiMail app through its control channel
+//! [`backend::Remote`] talks to a running Corre app through its control channel
 //! (`mailcraft --control PORT`), so agents can also click, type and screenshot the real UI.
 //!
 //! Agents get only what the owner allows (`mailcraft_engine::agent`): every command has a class,

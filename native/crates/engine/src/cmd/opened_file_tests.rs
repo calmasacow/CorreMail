@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! A message file the system asked MunkiMail to open (#505), `file.import` with `"opened":
+//! A message file the system asked Corre to open (#505), `file.import` with `"opened":
 //! true`: into the local folder Imported, whatever is in view, as a read, received message that is
 //! never a draft; the same file again finds the copy already there (by Message-ID, else by the
 //! file's SHA-256), and a hash a file brings with it counts for nothing.

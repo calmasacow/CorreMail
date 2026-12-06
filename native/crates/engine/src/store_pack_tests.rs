@@ -263,7 +263,7 @@ fn blocks_a_development_build_kept_a_file_each_are_read_and_moved_into_a_pack() 
 fn a_file_of_format_3_is_upgraded_into_a_pack_end_to_end() {
     let tmp = Temp::new("pack-format-3");
     let path = tmp.file();
-    // As MunkiMail 0.12.0 wrote it: every header line in its message's record.
+    // As Corre 0.12.0 wrote it: every header line in its message's record.
     let mut mb = super::mailbox(8);
     let ids: Vec<Id> = mb.messages.keys().copied().collect();
     for (n, id) in ids.into_iter().enumerate() {
@@ -281,7 +281,7 @@ fn a_file_of_format_3_is_upgraded_into_a_pack_end_to_end() {
     clear_cache();
     open_for_window(&path, &OpenProgress::default()).unwrap();
     assert_eq!(crate::store_before::format_on_disk(&path), Some(INDEX_VERSION));
-    // The file as it was is kept for the MunkiMail before this one, as it was.
+    // The file as it was is kept for the Corre before this one, as it was.
     let before = fs::read_dir(&tmp.0).unwrap().flatten().find(|e| e.file_name().to_string_lossy().contains(".before-")).unwrap();
     assert_eq!(fs::read(before.path()).unwrap(), bytes);
     assert_eq!(packs(&path).len(), 1);

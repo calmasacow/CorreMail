@@ -12,7 +12,7 @@ use std::sync::Arc;
 use crate::Message;
 
 use crate::header::{self, Headers, parse_params};
-use crate::{PLACE_HEADER, parse, transfer};
+use crate::{parse, transfer};
 
 /// The most bytes of the original a Digitally signed or Encrypted message keeps (#30): a
 /// larger one is read as any other message.
@@ -208,8 +208,8 @@ fn canonical(bytes: &[u8]) -> Vec<u8> {
 /// [`parse()`] for a message as its server or a file gave it: a Digitally signed or Encrypted
 /// one ([`protection`]) keeps the bytes it came as ([`Message::original`]), in CRLF lines
 /// ([`canonical`]), up to [`MAX_ORIGINAL`]; any other is read exactly as
-/// [`parse()`] reads it. The line of MunkiMail's own that a copy put on a server carries first
-/// ([`PLACE_HEADER`]) is not kept.
+/// [`parse()`] reads it. The line of Corre's own that a copy put on a server carries first
+/// ([`crate::PLACE_HEADER`]) is not kept.
 pub fn parse_fetched(bytes: &[u8]) -> Message {
     let mut message = parse(bytes);
     // (Measured in CRLF lines before anything is made of it: no more than the cap is ever held.)
@@ -311,12 +311,12 @@ pub(crate) fn content_of(original: &[u8]) -> Option<(Vec<u8>, Vec<u8>)> {
     Some((fields, body))
 }
 
-/// `bytes` without the [`PLACE_HEADER`] lines MunkiMail put first in a copy it made.
+/// `bytes` without the [`crate::PLACE_HEADER`] lines Corre (under any of its names) put first in a copy it made.
 fn without_place(mut bytes: &[u8]) -> &[u8] {
     loop {
         let (line, next) = header::line_at(bytes, 0);
-        let named = line.get(..PLACE_HEADER.len()).is_some_and(|name| name.eq_ignore_ascii_case(PLACE_HEADER.as_bytes()));
-        if !named || line.get(PLACE_HEADER.len()) != Some(&b':') || next == 0 {
+        let name = line.iter().position(|&b| b == b':').and_then(|colon| line.get(..colon)).and_then(|n| std::str::from_utf8(n).ok());
+        if !name.is_some_and(|n| mailcraft_names::is_own_header(n, "Place")) || next == 0 {
             return bytes;
         }
         bytes = bytes.get(next..).unwrap_or_default();

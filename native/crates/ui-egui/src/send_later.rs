@@ -124,7 +124,7 @@ impl Ask {
         }
         ui.label(
             egui::RichText::new(tl!(
-                "The message waits in your Outbox, where you can change or cancel it. MunkiMail sends it at that time; if MunkiMail isn't running then, it goes the next time it runs."
+                "The message waits in your Outbox, where you can change or cancel it. Corre sends it at that time; if Corre isn't running then, it goes the next time it runs."
             ))
             .color(t.text_dim),
         );

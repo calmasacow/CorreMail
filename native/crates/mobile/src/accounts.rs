@@ -70,7 +70,7 @@ pub enum SignInOutcome {
     /// Signed in: the account is in the mailbox (it was there already when the owner signed in
     /// to an account they had).
     SignedIn { account: u64, email: String, name: String },
-    /// An administrator of the organisation has to approve MunkiMail first.
+    /// An administrator of the organisation has to approve Corre first.
     NeedsApproval,
     /// The page came back with a no, or the owner left the page that said an administrator has
     /// to approve first (Microsoft sends the same for both).
@@ -362,7 +362,7 @@ impl Core {
         }
         let endpoints = match signin::client_oauth() {
             Some(o) => self.signins.at(permission_endpoints(&o, permission.into())),
-            None => return Ok(not_granted("this build of MunkiMail has no Microsoft sign-in set up")),
+            None => return Ok(not_granted("this build of Corre has no Microsoft sign-in set up")),
         };
         let page = self.page(endpoints, email.clone(), Why::Permission, place.cancel_flag()).await;
         let tokens = match page {
@@ -453,13 +453,13 @@ impl Core {
         Ok(PermissionState::from(standing))
     }
 
-    /// The address of Microsoft's page where an administrator approves MunkiMail for an
+    /// The address of Microsoft's page where an administrator approves Corre for an
     /// organisation, once for everybody in it, for the owner to pass on. Nothing is opened or
     /// sent. `email` names the organisation's directory by its domain when it can; it may be empty.
     /// The address names the application, the directory and the permissions, and nothing of the owner.
     pub fn admin_approval_link(&self, email: String) -> Result<String, CoreError> {
-        let o = signin::client_oauth()
-            .ok_or_else(|| CoreError::Failed { reason: "this build of MunkiMail has no Microsoft sign-in set up".to_string() })?;
+        let o =
+            signin::client_oauth().ok_or_else(|| CoreError::Failed { reason: "this build of Corre has no Microsoft sign-in set up".to_string() })?;
         admin_consent_url(&o, &signin::tenant_of(&email))
             .map_err(|_| CoreError::Failed { reason: "the address of the approval page could not be made".to_string() })
     }
@@ -509,7 +509,7 @@ impl Core {
         }
         let endpoints = match signin::client_oauth() {
             Some(o) => self.signins.at(Endpoints::for_resource(&o, Resource::GraphMail)),
-            None => return Ok(Err(failed("this build of MunkiMail has no Microsoft sign-in set up"))),
+            None => return Ok(Err(failed("this build of Corre has no Microsoft sign-in set up"))),
         };
         let page = self.page(endpoints, hint, Why::Account, place.cancel_flag()).await;
         // (The place is given up here, before the account is dealt with: the page is over.)

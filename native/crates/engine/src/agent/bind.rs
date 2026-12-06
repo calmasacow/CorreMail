@@ -81,6 +81,8 @@ pub fn object(id: &str) -> Option<Object> {
         | "mail.setSendTime"
         | "mail.dismissWarnings"
         | "junk.blockSender"
+        // Screening decides where a sender's mail goes, from one of their messages.
+        | "munki.screen"
         | "junk.neverBlockSender"
         | "junk.neverBlockDomain"
         | "rules.fromMessage"

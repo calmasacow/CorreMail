@@ -1,4 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-cd -- "$(dirname -- "$(readlink -f -- "$0")")/native"
-exec cargo run --locked -p mailcraft --bin munkimail -- "$@"

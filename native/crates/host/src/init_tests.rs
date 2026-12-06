@@ -46,7 +46,9 @@ fn connect_defaults_to_plain_sockets_and_fails_typed() {
     let port = listener.local_addr().unwrap().port();
     assert!(Fake(None).connect("127.0.0.1", port, Duration::from_secs(2)).is_ok());
     drop(listener);
-    assert!(matches!(Fake(None).connect("127.0.0.1", port, Duration::from_secs(2)), Err(PlatformError::Io(_))));
+    // Nobody listening: refused. Port 1 (tcpmux) is reserved and never bound by these tests, so a
+    // parallel test can't take the port that was just let go of between the two connects.
+    assert!(matches!(Fake(None).connect("127.0.0.1", 1, Duration::from_secs(2)), Err(PlatformError::Io(_))));
     assert!(matches!(Fake(None).connect("", 0, Duration::from_millis(10)), Err(PlatformError::Io(_))));
 }
 

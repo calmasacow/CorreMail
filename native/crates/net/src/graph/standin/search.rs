@@ -50,7 +50,7 @@ enum Clause {
     Importance(&'static str),
 }
 
-/// Whether `text` is one whole address, as MunkiMail's search has it, so that a test of both
+/// Whether `text` is one whole address, as Corre's search has it, so that a test of both
 /// finds the same mail ([`mailcraft_model::search::is_address`]).
 fn is_whole_address(text: &str) -> bool {
     mailcraft_model::search::is_address(text)

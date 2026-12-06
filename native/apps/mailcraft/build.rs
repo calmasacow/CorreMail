@@ -9,17 +9,17 @@
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed=../../assets/munkimail.ico");
+    println!("cargo:rerun-if-changed=../../assets/corre.ico");
     println!("cargo:rerun-if-env-changed=MAILCRAFT_REQUIRE_WINRES");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
     let mut res = winresource::WindowsResource::new();
-    res.set_icon("../../assets/munkimail.ico")
-        .set("ProductName", "MunkiMail")
-        .set("FileDescription", "MunkiMail mail and calendar")
-        .set("CompanyName", "MunkiMail contributors")
-        .set("LegalCopyright", "Copyright (c) MailCraft and MunkiMail contributors. MIT OR Apache-2.0.")
+    res.set_icon("../../assets/corre.ico")
+        .set("ProductName", "Corre")
+        .set("FileDescription", "Corre mail and calendar")
+        .set("CompanyName", "Corre contributors")
+        .set("LegalCopyright", "Copyright (c) MailCraft and Corre contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "mailcraft.exe")
         .set("InternalName", "mailcraft");
     if let Err(e) = res.compile() {

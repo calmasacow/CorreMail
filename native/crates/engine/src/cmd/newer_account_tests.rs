@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! An account a newer MunkiMail added (`AccountKind::Unknown`): its file's account goes back into
+//! An account a newer Corre added (`AccountKind::Unknown`): its file's account goes back into
 //! the file as it came, and nothing here sends, receives or changes its settings. Its mail can be
 //! read, and what is changed in it is kept in the mailbox; no server is told.
 
@@ -10,7 +10,7 @@ use serde_json::{Value, json};
 
 use crate::Session;
 
-/// What a newer MunkiMail would write: a local account, an account of a kind this version doesn't
+/// What a newer Corre would write: a local account, an account of a kind this version doesn't
 /// know (`fromANewerVersion`, which no version has) with settings of its own, one of them in a shape this version would refuse for an
 /// account it knows, and an IMAP account; the newer account's Inbox has a message. The file, and
 /// the ids of the local, the newer and the IMAP account.
@@ -80,7 +80,7 @@ fn it_takes_no_part_in_a_send_receive() {
     // Send/Receive with no account named is the IMAP account's, never the newer one's.
     assert_eq!(s.run("sync.request", &json!({})).unwrap()["account"]["id"].as_u64(), Some(imap));
     let why = refusal(&mut s, "sync.request", json!({"account": newer}));
-    assert!(why.contains("was added by a newer version of MunkiMail, which sends and receives its mail"), "{why}");
+    assert!(why.contains("was added by a newer version of Corre, which sends and receives its mail"), "{why}");
     assert!(crate::cmd::account::sync_request(&s, newer).is_err());
     // An answer for it is refused: no run here asks its server anything.
     let before = s.mailbox.clone();
@@ -138,7 +138,7 @@ fn its_settings_cant_be_changed_here_and_it_can_be_removed() {
         ("signature.set", json!({"name": "Home", "text": "Ada", "default": true, "account": newer})),
     ] {
         let why = refusal(&mut s, id, params);
-        assert!(why.contains("was added by a newer version of MunkiMail"), "{id}: {why}");
+        assert!(why.contains("was added by a newer version of Corre"), "{id}: {why}");
     }
     assert_eq!(as_saved(&s, newer), kept);
     // Nor does what is done to the signatures reach it, though its file names one by that name.

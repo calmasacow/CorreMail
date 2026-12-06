@@ -12,7 +12,7 @@ mod blue;
 pub use accent::{Accent, AccentInk, lenient_bool};
 pub use blue::DarkStyle;
 
-/// MunkiMail's own colour, the teal of its icon (and its darker ink for text on light
+/// Corre's own colour, the teal of its icon (and its darker ink for text on light
 /// backgrounds). The interface itself is neutral greys with a blue accent: see [`Tokens`].
 pub const APP_COLOR: Color32 = Color32::from_rgb(0xF1, 0x77, 0x65);
 pub const APP_INK: Color32 = Color32::from_rgb(0xB6, 0x45, 0x36);
@@ -514,7 +514,7 @@ pub struct Palette {
 }
 
 impl Palette {
-    /// MunkiMail's own look.
+    /// Corre's own look.
     pub fn builtin() -> Palette {
         Palette { light: Tokens::light(), dark: Tokens::dark() }
     }
@@ -1089,7 +1089,7 @@ pub fn install_fonts(ctx: &egui::Context) {
 }
 
 /// [`install_fonts`] with a system font of the caller's choosing ([`SystemFont::none`] draws the
-/// interface in MunkiMail's own fonts).
+/// interface in Corre's own fonts).
 pub fn install_fonts_with(ctx: &egui::Context, system: &SystemFont) {
     ctx.set_fonts(font_definitions_with(system));
 }

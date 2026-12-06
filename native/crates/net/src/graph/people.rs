@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Calendars of other people that the owner opened by address (Open Shared Calendar, #70).
 //!
-//! Graph has no call that adds somebody's calendar to the owner's list, so MunkiMail reads it at
+//! Graph has no call that adds somebody's calendar to the owner's list, so Corre reads it at
 //! `/users/{address}/calendar` with the owner's token (`Calendars.ReadWrite.Shared`) and keeps
 //! the address in its own list. Such a calendar is known here by an id that names the address
 //! ([`mailcraft_model::remote::opened_id`]); every request for it goes to

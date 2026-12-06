@@ -84,7 +84,7 @@ impl Own {
             Own::Edit(EditKey::SelectAll) => "Select All",
             Own::Info => "Info",
             Own::Options => "Options",
-            Own::About => "About MunkiMail",
+            Own::About => "About Corre",
             Own::HelpTab => "Help",
             Own::Settings => "Settings…",
         }
@@ -297,7 +297,7 @@ pub fn app_items() -> Vec<Item> {
 
 /// The tray menu's labels, translated with the interface.
 pub fn tray_text() -> (String, String, String) {
-    (tl!("Show MunkiMail").to_string(), tl!("Send/Receive All Folders").to_string(), tl!("Quit MunkiMail").to_string())
+    (tl!("Show Corre").to_string(), tl!("Send/Receive All Folders").to_string(), tl!("Quit Corre").to_string())
 }
 
 /// The words of the app menu and the Window menu, whose items the system provides.
@@ -311,9 +311,9 @@ pub struct AppText {
 
 pub fn app_text() -> AppText {
     AppText {
-        about: tl!("About MunkiMail").to_string(),
-        hide: tl!("Hide MunkiMail").to_string(),
-        quit: tl!("Quit MunkiMail").to_string(),
+        about: tl!("About Corre").to_string(),
+        hide: tl!("Hide Corre").to_string(),
+        quit: tl!("Quit Corre").to_string(),
         minimize: tl!("Minimize").to_string(),
         zoom: tl!("Zoom").to_string(),
     }

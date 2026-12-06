@@ -50,12 +50,16 @@ mod os {
     use super::{MAX_PIECES, pieces};
 
     /// What the entries are filed under in the system's store. Together with the entry's name
-    /// (`<key>#n`, `<key>#0`…) it is how an entry is found again, so it never changes: on Windows
-    /// the credential is `<key>#0.MunkiMail`, in the macOS keychain a generic password whose
-    /// service is `MunkiMail` and account `<key>#0`, and in the Secret Service an item whose
-    /// `service` and `username` attributes are the two. (keyring 3, which 0.4 used, filed them
-    /// alike; the attributes it added in the Secret Service are not searched on.)
-    pub(super) const SERVICE: &str = "MunkiMail";
+    /// (`<key>#n`, `<key>#0`…) it is how an entry is found again: on Windows the credential is
+    /// `<key>#0.Corre`, in the macOS keychain a generic password whose service is `Corre` and
+    /// account `<key>#0`, and in the Secret Service an item whose `service` and `username`
+    /// attributes are the two.
+    pub(super) const SERVICE: &str = "Corre";
+
+    /// What earlier versions (as MunkiMail) filed entries under. A secret not found under
+    /// [`SERVICE`] is read from here once and kept under [`SERVICE`]; the old entry is left alone,
+    /// so an older build still finds it. ponytail: drop once no MunkiMail install is left.
+    pub(super) const LEGACY_SERVICE: &str = "MunkiMail";
 
     /// Opens the system's store.
     type Connect = Box<dyn Fn() -> keyring_core::Result<Arc<CredentialStore>> + Send + Sync>;
@@ -130,28 +134,61 @@ mod os {
         }
 
         fn build(&self, key: &str, part: &str) -> keyring_core::Result<Entry> {
-            self.store()?.build(SERVICE, &format!("{key}#{part}"), None)
+            self.build_in(SERVICE, key, part)
         }
 
-        fn entry(&self, key: &str, part: &str) -> Option<Entry> {
-            self.build(key, part).map_err(|e| self.note(&e)).ok()
+        fn build_in(&self, service: &str, key: &str, part: &str) -> keyring_core::Result<Entry> {
+            self.store()?.build(service, &format!("{key}#{part}"), None)
         }
 
-        fn read(&self, key: &str, part: &str) -> Option<String> {
-            self.entry(key, part)?.get_password().map_err(|e| self.note(&e)).ok()
+        fn read_in(&self, service: &str, key: &str, part: &str) -> Option<String> {
+            self.build_in(service, key, part).map_err(|e| self.note(&e)).ok()?.get_password().map_err(|e| self.note(&e)).ok()
         }
 
-        fn count(&self, key: &str) -> Option<usize> {
-            self.read(key, "n")?.parse::<usize>().ok().filter(|n| (1..=MAX_PIECES).contains(n))
+        fn count_in(&self, service: &str, key: &str) -> Option<usize> {
+            self.read_in(service, key, "n")?.parse::<usize>().ok().filter(|n| (1..=MAX_PIECES).contains(n))
+        }
+
+        /// Remove everything kept under `key` in `service`.
+        fn delete_in(&self, service: &str, key: &str) {
+            // A failed older write may have stored #0, #1... without ever committing #n.
+            // A damaged or stale #n can also underestimate the parts. Probe #0 or the
+            // first uncounted piece, then sweep the bounded number of parts only if needed.
+            // An ordinary missing entry costs one extra lookup, not sixteen round-trips.
+            let pieces = match self.count_in(service, key) {
+                Some(n) if n < MAX_PIECES && self.read_in(service, key, &n.to_string()).is_some() => MAX_PIECES,
+                Some(n) => n,
+                None if self.read_in(service, key, "0").is_some() => MAX_PIECES,
+                None => 0,
+            };
+            for part in (0..pieces).map(|i| i.to_string()).chain(["n".to_string()]) {
+                if let Ok(e) = self.build_in(service, key, &part).map_err(|e| self.note(&e)) {
+                    // Nothing kept under the key is what deleting wants anyway.
+                    if let Err(err) = e.delete_credential() {
+                        self.note(&err);
+                    }
+                }
+            }
+        }
+
+        /// The secret kept under `key` in `service`, put back together from its pieces.
+        fn get_in(&self, service: &str, key: &str) -> Option<String> {
+            let mut secret = String::new();
+            for i in 0..self.count_in(service, key)? {
+                secret.push_str(&self.read_in(service, key, &i.to_string())?);
+            }
+            Some(secret)
         }
     }
 
     impl SecretStore for OsStore {
         fn get(&self, key: &str) -> Option<String> {
-            let mut secret = String::new();
-            for i in 0..self.count(key)? {
-                secret.push_str(&self.read(key, &i.to_string())?);
+            if let Some(secret) = self.get_in(SERVICE, key) {
+                return Some(secret);
             }
+            // Remembered by an earlier version: copied under the current name, the old entry kept.
+            let secret = self.get_in(LEGACY_SERVICE, key)?;
+            let _ = self.set(key, &secret);
             Some(secret)
         }
 
@@ -166,41 +203,27 @@ mod os {
                 return Ok(());
             }
             let pieces = pieces(secret).ok_or(SecretError::TooLong)?;
-            self.delete(key);
+            self.delete_in(SERVICE, key);
             for (i, piece) in pieces.iter().enumerate() {
                 if let Err(e) = self.build(key, &i.to_string()).and_then(|entry| entry.set_password(piece)) {
                     // The count marker is deliberately written last. Clean up even an
                     // incomplete write so an account removal cannot leave token fragments.
-                    self.delete(key);
+                    self.delete_in(SERVICE, key);
                     return Err(refused(e));
                 }
             }
             if let Err(e) = self.build(key, "n").and_then(|entry| entry.set_password(&pieces.len().to_string())) {
-                self.delete(key);
+                self.delete_in(SERVICE, key);
                 return Err(refused(e));
             }
             Ok(())
         }
 
         fn delete(&self, key: &str) {
-            // A failed older write may have stored #0, #1... without ever committing #n.
-            // A damaged or stale #n can also underestimate the parts. Probe #0 or the
-            // first uncounted piece, then sweep the bounded number of parts only if needed.
-            // An ordinary missing entry costs one extra lookup, not sixteen round-trips.
-            let pieces = match self.count(key) {
-                Some(n) if n < MAX_PIECES && self.read(key, &n.to_string()).is_some() => MAX_PIECES,
-                Some(n) => n,
-                None if self.read(key, "0").is_some() => MAX_PIECES,
-                None => 0,
-            };
-            for part in (0..pieces).map(|i| i.to_string()).chain(["n".to_string()]) {
-                if let Some(e) = self.entry(key, &part) {
-                    // Nothing kept under the key is what deleting wants anyway.
-                    if let Err(err) = e.delete_credential() {
-                        self.note(&err);
-                    }
-                }
-            }
+            // Forgetting forgets everywhere: an entry left under the earlier name would come back
+            // on the next read.
+            self.delete_in(SERVICE, key);
+            self.delete_in(LEGACY_SERVICE, key);
         }
 
         fn take_trouble(&self) -> Option<StoreTrouble> {
@@ -265,9 +288,9 @@ mod tests {
         assert_eq!(store.take_trouble(), None);
     }
 
-    /// What is kept is filed exactly as 0.4 (keyring 3) filed it, service `MunkiMail` and entries
-    /// `<key>#n`, `<key>#0`…, so that what an earlier version remembered is found: in keyring's
-    /// mock store, never the system's.
+    /// What is kept is filed under service `Corre` with entries `<key>#n`, `<key>#0`…, and what an
+    /// earlier version remembered under `MunkiMail` is found, copied under `Corre` and left where
+    /// it was: in keyring's mock store, never the system's.
     #[test]
     #[cfg(any(target_os = "windows", target_os = "macos", target_os = "linux", target_os = "freebsd"))]
     fn entries_keep_the_names_earlier_versions_gave_them() {
@@ -279,15 +302,20 @@ mod tests {
             let mock = mock.clone();
             os::OsStore::with(Box::new(move || Ok(mock.clone())))
         };
-        let entry = |user: &str| mock.build("MunkiMail", user, None).unwrap();
-        assert_eq!(os::SERVICE, "MunkiMail");
+        let entry = |user: &str| mock.build("Corre", user, None).unwrap();
+        let legacy = |user: &str| mock.build("MunkiMail", user, None).unwrap();
+        assert_eq!(os::SERVICE, "Corre");
 
-        // Kept by an earlier version, in two pieces: found and put back together.
+        // Kept by an earlier version under Corre, in two pieces: found, put back together,
+        // copied under Corre, and the old entry left alone.
         let key = "refresh:old@mailcraft.example";
-        entry(&format!("{key}#n")).set_password("2").unwrap();
-        entry(&format!("{key}#0")).set_password("first-").unwrap();
-        entry(&format!("{key}#1")).set_password("second").unwrap();
+        legacy(&format!("{key}#n")).set_password("2").unwrap();
+        legacy(&format!("{key}#0")).set_password("first-").unwrap();
+        legacy(&format!("{key}#1")).set_password("second").unwrap();
         assert_eq!(store.get(key).as_deref(), Some("first-second"));
+        assert_eq!(entry(&format!("{key}#n")).get_password().unwrap(), "1");
+        assert_eq!(entry(&format!("{key}#0")).get_password().unwrap(), "first-second");
+        assert_eq!(legacy(&format!("{key}#0")).get_password().unwrap(), "first-");
 
         // Kept now: under the same names, and nothing left of the longer one before it.
         store.set(key, "new").unwrap();
@@ -298,8 +326,10 @@ mod tests {
 
         // Nothing kept under a key is nothing remembered, not trouble.
         assert_eq!(store.get("password:nobody@mailcraft.example"), None);
+        // Forgetting forgets under both names: the earlier copy can't come back.
         store.delete(key);
         assert_eq!(store.get(key), None);
+        assert!(matches!(legacy(&format!("{key}#0")).get_password(), Err(keyring_core::Error::NoEntry)));
         assert_eq!(store.take_trouble(), None);
     }
 

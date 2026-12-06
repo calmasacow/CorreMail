@@ -278,7 +278,7 @@ impl MailApp {
         let Some(address) = self.session.mailbox.account(account).map(|a| a.email.trim().to_string()) else { return false };
         let text = crate::i18n::fmt(
             tl!(
-                "To keep the tasks of {address} in step with Microsoft To Do, MunkiMail needs your permission to read and change your To Do lists and tasks. Microsoft's page opens in your browser to ask you, once.\n\nUntil you allow it, tasks stay on this computer and nothing of them is sent to Microsoft."
+                "To keep the tasks of {address} in step with Microsoft To Do, Corre needs your permission to read and change your To Do lists and tasks. Microsoft's page opens in your browser to ask you, once.\n\nUntil you allow it, tasks stay on this computer and nothing of them is sent to Microsoft."
             ),
             &[("address", &address)],
         );
@@ -318,7 +318,7 @@ impl MailApp {
         }
         self.session.driver.tasks.asking(account);
         self.session.sync_status =
-            tl!("Allow MunkiMail to keep your tasks in step with Microsoft To Do on the page that opened in your browser…").to_string();
+            tl!("Allow Corre to keep your tasks in step with Microsoft To Do on the page that opened in your browser…").to_string();
         Ok(json!({"pending": "signIn", "account": owner.id}))
     }
 
@@ -351,7 +351,7 @@ impl MailApp {
                 let _ = self.run("ui.approvalHelp", json!({"account": account}));
             }
             Err(e) if e == REFUSED_BY_ORGANISATION || e == REFUSED_FOR_ACCOUNT => {
-                let said = tl!("Your organisation doesn't allow MunkiMail to keep tasks in step with Microsoft To Do");
+                let said = tl!("Your organisation doesn't allow Corre to keep tasks in step with Microsoft To Do");
                 self.session.driver.tasks.refused(account, said.to_string());
                 self.status(said);
             }

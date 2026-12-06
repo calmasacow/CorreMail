@@ -6,8 +6,8 @@
 //! window as they come, and wake it.
 //!
 //! The secret of a job is the one the owner typed, which the window hands over with it. A page that
-//! serves MunkiMail and has signed the owner in itself may instead hold it: it says so before
-//! MunkiMail starts, as
+//! serves Corre and has signed the owner in itself may instead hold it: it says so before
+//! Corre starts, as
 //!
 //! ```js
 //! window.mailcraftJmap = {
@@ -24,7 +24,7 @@
 //! never asks for the credential of one of them (at the server the page named): each job asks the
 //! page for it at its start, and a run the server turns it down for asks the page once more, so
 //! that the page can hand over a renewed one, before the run gives up. A page that hasn't answered
-//! in thirty seconds has none to give. MunkiMail keeps none of it beyond the job. Without
+//! in thirty seconds has none to give. Corre keeps none of it beyond the job. Without
 //! `secret`, the owner types it, as for any other JMAP account.
 //!
 //! Stop, and another mailbox opened, call off the exchange under way at once ([`Fetch`]). What is
@@ -53,7 +53,7 @@ const MAX_ACCOUNTS: usize = 50;
 /// How long the page has to hand over a credential, in milliseconds.
 const PAGE_ANSWERS_MS: i32 = 30_000;
 
-/// What the page that serves MunkiMail says of its JMAP accounts: `window.mailcraftJmap`.
+/// What the page that serves Corre says of its JMAP accounts: `window.mailcraftJmap`.
 pub(crate) struct Hook {
     /// The page's object itself, `this` of `secret`.
     hook: JsValue,

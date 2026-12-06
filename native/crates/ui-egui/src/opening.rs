@@ -40,9 +40,9 @@ use crate::{MailApp, i18n};
 /// What every command and control request is answered while the mailbox opens.
 pub const STILL_OPENING: &str = "the mailbox is still opening";
 
-/// What opening (or saving to) a mailbox file that another MunkiMail window has open is refused
+/// What opening (or saving to) a mailbox file that another Corre window has open is refused
 /// with (#517).
-pub const OPEN_ELSEWHERE: &str = "that mailbox is open in another MunkiMail window; close it there first";
+pub const OPEN_ELSEWHERE: &str = "that mailbox is open in another Corre window; close it there first";
 
 /// How long opening may take before the opening screen shows (a quick open never shows it).
 pub const SHOW_AFTER_MS: f64 = 300.0;
@@ -428,15 +428,13 @@ pub(crate) fn megabytes(bytes: u64, total: u64) -> String {
 /// What was wrong with the mailbox, and Continue: whether it was pressed.
 fn problem(ui: &mut Ui, t: &Tokens, trouble: Option<&Trouble>) -> bool {
     let (heading, why, then) = match trouble {
-        Some(Trouble::Unreadable(why)) => (
-            tl!("Your mailbox couldn't be opened"),
-            tl!(why).to_string(),
-            tl!("MunkiMail starts with an empty mailbox and leaves the file as it is."),
-        ),
+        Some(Trouble::Unreadable(why)) => {
+            (tl!("Your mailbox couldn't be opened"), tl!(why).to_string(), tl!("Corre starts with an empty mailbox and leaves the file as it is."))
+        }
         Some(Trouble::Stopped) | None => (
             tl!("Your mailbox couldn't be opened"),
-            tl!("MunkiMail stopped reading it before it was done.").to_string(),
-            tl!("MunkiMail starts with an empty mailbox and leaves the file as it is."),
+            tl!("Corre stopped reading it before it was done.").to_string(),
+            tl!("Corre starts with an empty mailbox and leaves the file as it is."),
         ),
         Some(Trouble::Damaged) => {
             (tl!("Part of your mailbox is damaged"), crate::damaged_mailbox_notice(), tl!("Everything else in it opens as usual."))
@@ -456,7 +454,7 @@ fn problem(ui: &mut Ui, t: &Tokens, trouble: Option<&Trouble>) -> bool {
     crate::widgets::primary_button(ui, tl!("Continue"), true).clicked()
 }
 
-/// MunkiMail's logo, the app icon itself, as a texture made once and kept in the context.
+/// Corre's logo, the app icon itself, as a texture made once and kept in the context.
 /// `None` when the picture can't be read (the screen then shows no mark).
 pub(crate) fn logo(ctx: &egui::Context) -> Option<egui::TextureHandle> {
     /// The 256 px icon every build ships (`assets/app-icon`, attributed in `ATTRIBUTION.md`).
@@ -496,7 +494,7 @@ pub(crate) fn reads_ahead(app: &MailApp, params: &Value) -> bool {
 }
 
 /// The mailbox file `id` with `params` would open or write, when it isn't the one open, has its
-/// lock taken for this window first (#517): `Some(why)` when another MunkiMail has it open. The
+/// lock taken for this window first (#517): `Some(why)` when another Corre has it open. The
 /// lock of the one open is let go of by the host once the window no longer has it.
 pub(crate) fn claim_refused(app: &MailApp, id: &str, params: &Value) -> Option<String> {
     let claim = app.services.claim_mailbox.as_ref()?;
@@ -562,7 +560,7 @@ pub(crate) fn poll_ahead(app: &mut MailApp, ctx: &egui::Context) {
             return;
         }
         Ok(read) => read,
-        Err(TryRecvError::Disconnected) => Err(tl!("MunkiMail stopped reading it before it was done.").to_string()),
+        Err(TryRecvError::Disconnected) => Err(tl!("Corre stopped reading it before it was done.").to_string()),
     };
     let Some(ahead) = app.reading_ahead.take() else { return };
     match read {

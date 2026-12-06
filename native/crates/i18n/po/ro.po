@@ -509,8 +509,9 @@ msgstr "Un mesaj care cere dezabonarea pleacă de la {from} către {to}, prin Me
 
 #. interface
 #: crates/ui-egui/src/updates.rs
-msgid "A new version is downloaded in the background, kept only when MunkiMail's own release signature says it is ours, and installed when you restart to update or quit."
-msgstr ""
+#, fuzzy
+msgid "A new version is downloaded in the background, kept only when Corre's own release signature says it is ours, and installed when you restart to update or quit."
+msgstr "O versiune nouă se descarcă în fundal, se păstrează doar dacă semnătura de lansare a Corre confirmă că e a noastră și se instalează când reporniți pentru actualizare sau închideți programul."
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/reading/invitation.rs
@@ -538,8 +539,9 @@ msgstr "A deasupra"
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
-msgid "A part of this key is RSA (a subkey for encryption, perhaps), which MunkiMail doesn't use by itself: keep the key in GnuPG, whose agent MunkiMail signs with, and leave it out of here."
-msgstr ""
+#, fuzzy
+msgid "A part of this key is RSA (a subkey for encryption, perhaps), which Corre doesn't use by itself: keep the key in GnuPG, whose agent Corre signs with, and leave it out of here."
+msgstr "O parte a acestei chei este RSA (poate o subcheie pentru criptare), pe care Corre nu o folosește singur: păstrați cheia în GnuPG, cu al cărui agent semnează Corre, și nu o adăugați aici."
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
@@ -603,8 +605,9 @@ msgstr "O serie păstrată de serverul contului nu poate fi mutată de aici în 
 
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
-msgid "A shared mailbox's automatic replies are set by whoever manages it; MunkiMail sets only your own account's"
-msgstr ""
+#, fuzzy
+msgid "A shared mailbox's automatic replies are set by whoever manages it; Corre sets only your own account's"
+msgstr "Răspunsurile automate ale unei cutii poștale partajate sunt setate de cine o administrează; Corre le setează doar pe ale contului dvs."
 
 #. interface
 #: crates/ui-egui/src/ribbon.rs
@@ -644,15 +647,19 @@ msgstr "Despre"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
+#, fuzzy
 msgid ""
 "About\n"
-"MunkiMail"
+"Corre"
 msgstr ""
+"Despre\n"
+"Corre"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
-msgid "About MunkiMail"
-msgstr ""
+#, fuzzy
+msgid "About Corre"
+msgstr "Despre Corre"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -1022,8 +1029,9 @@ msgstr "Adaugă în calendar"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "Added by a newer version of MunkiMail: send and receive with it there"
-msgstr ""
+#, fuzzy
+msgid "Added by a newer version of Corre: send and receive with it there"
+msgstr "Adăugat de o versiune mai nouă a Corre: trimiteți și primiți cu acea versiune"
 
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/merge_contacts.rs crates/ui-egui/src/people_view.rs
@@ -1163,6 +1171,48 @@ msgstr "Permitere"
 msgid "Allow Changing Automatic Replies"
 msgstr "Permiteți modificarea răspunsurilor automate"
 
+#. interface
+#: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
+msgid "Allow Corre to change your automatic replies on the page that opened in your browser…"
+msgstr "Permiteți ca Corre să vă modifice răspunsurile automate, din pagina deschisă în browser…"
+
+#. interface
+#: crates/ui-egui/src/rule_sync.rs
+#, fuzzy
+msgid "Allow Corre to keep your rules on the server on the page that opened in your browser…"
+msgstr "Permiteți ca Corre să vă păstreze regulile pe server, din pagina deschisă în browser…"
+
+#. interface
+#: crates/ui-egui/src/task_sync.rs
+#, fuzzy
+msgid "Allow Corre to keep your tasks in step with Microsoft To Do on the page that opened in your browser…"
+msgstr "Permiteți ca Corre să vă sincronizeze sarcinile cu Microsoft To Do, din pagina deschisă în browser…"
+
+#. interface
+#: crates/ui-egui/src/open_shared.rs
+#, fuzzy
+msgid "Allow Corre to read other people's calendars on the page that opened in your browser…"
+msgstr "Permiteți ca Corre să citească calendarele altor persoane, din pagina deschisă în browser…"
+
+#. interface
+#: crates/ui-egui/src/shared_mailboxes.rs
+#, fuzzy
+msgid "Allow Corre to read shared mailboxes on the page that opened in your browser…"
+msgstr "Permiteți ca Corre să citească cutii poștale partajate, din pagina deschisă în browser…"
+
+#. interface
+#: crates/ui-egui/src/shared_calendars.rs
+#, fuzzy
+msgid "Allow Corre to read shared mailboxes' calendars on the page that opened in your browser…"
+msgstr "Permiteți ca Corre să citească calendarele cutiilor poștale partajate, din pagina deschisă în browser…"
+
+#. interface
+#: crates/ui-egui/src/shared_mailboxes.rs
+#, fuzzy
+msgid "Allow Corre to send from shared mailboxes on the page that opened in your browser…"
+msgstr "Permiteți ca Corre să trimită din cutii poștale partajate, din pagina deschisă în browser…"
+
 #. command label
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
@@ -1174,41 +1224,6 @@ msgstr "Permiteți păstrarea regulilor pe server"
 #, fuzzy
 msgid "Allow Keeping Tasks in Step with Microsoft To Do"
 msgstr "Permiteți sincronizarea sarcinilor cu Microsoft To Do"
-
-#. interface
-#: crates/ui-egui/src/auto_replies.rs
-msgid "Allow MunkiMail to change your automatic replies on the page that opened in your browser…"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/rule_sync.rs
-msgid "Allow MunkiMail to keep your rules on the server on the page that opened in your browser…"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/task_sync.rs
-msgid "Allow MunkiMail to keep your tasks in step with Microsoft To Do on the page that opened in your browser…"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/open_shared.rs
-msgid "Allow MunkiMail to read other people's calendars on the page that opened in your browser…"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/shared_mailboxes.rs
-msgid "Allow MunkiMail to read shared mailboxes on the page that opened in your browser…"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/shared_calendars.rs
-msgid "Allow MunkiMail to read shared mailboxes' calendars on the page that opened in your browser…"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/shared_mailboxes.rs
-msgid "Allow MunkiMail to send from shared mailboxes on the page that opened in your browser…"
-msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -1380,8 +1395,9 @@ msgstr "O autoritate de pe drumul spre una de încredere nu permite folosirea ce
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-msgid "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let MunkiMail remember sign-ins, and otherwise until you quit."
-msgstr ""
+#, fuzzy
+msgid "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let Corre remember sign-ins, and otherwise until you quit."
+msgstr "O adresă https:// sau webcal://. Nu se citește nimic până nu apăsați Abonare. Calendarul apare în Alte calendare, doar pentru citire, și este actualizat de pe web în fiecare oră și când apăsați Trimitere/primire; puteți alege alt interval în Fișier › Informații. Adresa lui este cerută printr-o conexiune criptată, fără nimic care să spună cine sunteți. O adresă privată conține un secret: este păstrată ca o parolă, în depozitul de credențiale al sistemului dacă lăsați Corre să rețină autentificările, iar altfel până la ieșire."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -1478,8 +1494,9 @@ msgstr "Orice alt server de e-mail"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
-msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If MunkiMail can't reach the server, the switch waits until it can."
-msgstr ""
+#, fuzzy
+msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If Corre can't reach the server, the switch waits until it can."
+msgstr "Tot ce încă așteaptă să ajungă pe server pleacă primul: e-mailurile din Mesaje de trimis și marcajele și mutările făcute cât ați fost offline. Dacă Corre nu poate contacta serverul, schimbarea așteaptă până poate."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -1827,8 +1844,9 @@ msgstr "Cereți acum serverului contului calendarul din jurul acestei întâlnir
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
-msgid "Ask the list to stop sending you its mail. MunkiMail asks first and says how."
-msgstr ""
+#, fuzzy
+msgid "Ask the list to stop sending you its mail. Corre asks first and says how."
+msgstr "Cereți listei să nu vă mai trimită mesaje. Corre întreabă înainte și spune cum."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -2079,8 +2097,9 @@ msgstr "Se trimit răspunsuri automate pentru {address}"
 
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
-msgid "Automatic replies are kept on the mail server, and MunkiMail can set them only for accounts that sign in with Microsoft so far: IMAP has no standard way to set them (Sieve vacation replies may come later)"
-msgstr ""
+#, fuzzy
+msgid "Automatic replies are kept on the mail server, and Corre can set them only for accounts that sign in with Microsoft so far: IMAP has no standard way to set them (Sieve vacation replies may come later)"
+msgstr "Răspunsurile automate se păstrează pe serverul de e-mail, iar Corre le poate seta deocamdată doar pentru conturile care se conectează cu Microsoft: IMAP nu are o metodă standard pentru ele (răspunsurile de concediu Sieve pot veni mai târziu)"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -2103,13 +2122,14 @@ msgstr "Răspunsurile automate sunt setate pentru intervalul ales"
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
-msgid "Automatic replies: Microsoft no longer takes the sign-in"
-msgstr "Răspunsuri automate: Microsoft nu mai acceptă conectarea"
+msgid "Automatic replies: Corre needs you to sign in again to read them"
+msgstr "Răspunsuri automate: Corre are nevoie să vă conectați din nou ca să le citească"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
-msgid "Automatic replies: MunkiMail needs you to sign in again to read them"
-msgstr ""
+#, fuzzy
+msgid "Automatic replies: Microsoft no longer takes the sign-in"
+msgstr "Răspunsuri automate: Microsoft nu mai acceptă conectarea"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -2173,8 +2193,9 @@ msgstr "Răspunsuri automate: se citesc…"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
-msgid "Automatic replies: your organisation doesn't let MunkiMail change them"
-msgstr ""
+#, fuzzy
+msgid "Automatic replies: your organisation doesn't let Corre change them"
+msgstr "Răspunsuri automate: organizația dvs. nu permite ca Corre să le modifice"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -2184,8 +2205,9 @@ msgstr "Configurare automată (Autodiscover)"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
-msgid "Automatic setup can't sign in to this server. Type its address in Server settings and MunkiMail will sign in with NTLM."
-msgstr ""
+#, fuzzy
+msgid "Automatic setup can't sign in to this server. Type its address in Server settings and Corre will sign in with NTLM."
+msgstr "Configurarea automată nu se poate conecta la acest server. Scrieți adresa lui în Setări server și Corre se va conecta cu NTLM."
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs/share.rs
@@ -2859,8 +2881,9 @@ msgstr "Verificați ambele servere înainte de a vă conecta."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
-msgid "Check daily for new versions of MunkiMail, and download and install them when you quit? Only GitHub is asked; nothing about you or your mail is sent."
-msgstr ""
+#, fuzzy
+msgid "Check daily for new versions of Corre, and download and install them when you quit? Only GitHub is asked; nothing about you or your mail is sent."
+msgstr "Verificați zilnic dacă există versiuni noi de Corre, cu descărcare și instalare la închidere? Se întreabă doar GitHub; nu se trimite nimic despre dvs. sau despre e-mailurile dvs."
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -3113,6 +3136,12 @@ msgstr "Clipboard"
 msgid "Close"
 msgstr "Închidere"
 
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Close Corre, install the new version and start it again. Otherwise it is installed when you quit."
+msgstr "Închideți Corre, instalați versiunea nouă și porniți-l din nou. Altfel se instalează la închiderea programului."
+
 #. command label
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
@@ -3124,11 +3153,6 @@ msgstr "Închidere fereastră de dialog"
 #, fuzzy
 msgid "Close Message"
 msgstr "Închidere mesaj"
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-msgid "Close MunkiMail, install the new version and start it again. Otherwise it is installed when you quit."
-msgstr ""
 
 #. command label
 #: crates/engine/src/cmd/view.rs
@@ -3394,8 +3418,9 @@ msgstr "Copiat. Lipiți-l într-un e-mail sau într-un mesaj pentru administrato
 
 #. name
 #: crates/engine/src/sync_driver/favorites.rs
-msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves MunkiMail, once for everybody. Nothing is sent: paste it into mail or chat yourself."
-msgstr ""
+#, fuzzy
+msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves Corre, once for everybody. Nothing is sent: paste it into mail or chat yourself."
+msgstr "Copiază un mesaj scurt cu adresa paginii Microsoft unde un administrator al organizației aprobă Corre, o dată pentru toți. Nu se trimite nimic: lipiți-l chiar dvs. într-un e-mail sau chat."
 
 #. command label, interface, name
 #: crates/engine/src/cmd/format.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/view_source.rs
@@ -3493,14 +3518,268 @@ msgstr "Copiați elementele selectate în dosarul:"
 
 #. interface
 #: crates/ui-egui/src/chrome.rs
-msgid "Copy the version, the platform and the end of MunkiMail's own record, to paste into a problem report. No message, address, password or token is in it, and nothing is sent."
-msgstr ""
+#, fuzzy
+msgid "Copy the version, the platform and the end of Corre's own record, to paste into a problem report. No message, address, password or token is in it, and nothing is sent."
+msgstr "Copiază versiunea, platforma și finalul jurnalului propriu Corre, ca să le lipiți într-un raport de problemă. Nu conține niciun mesaj, adresă, parolă sau token și nu se trimite nimic."
 
 #. command label, interface
 #: crates/engine/src/cmd/mail.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Copy to Folder"
 msgstr "Copiere în dosar"
+
+#. command label
+#: crates/engine/src/cmd/munki.rs
+msgid "Corre View"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/graph_switch.rs
+#, fuzzy
+msgid "Corre can now keep {account} in step with Microsoft through Microsoft Graph, the way Outlook on the web does, instead of IMAP. Your folders, flags, categories and drafts then match what you see in Outlook, and your mail keeps coming even where your organisation has turned IMAP off."
+msgstr "Corre poate acum să sincronizeze {account} cu Microsoft prin Microsoft Graph, așa cum face Outlook pe web, în loc de IMAP. Dosarele, marcajele, categoriile și ciornele se vor potrivi cu ce vedeți în Outlook, iar e-mailurile vor continua să vină chiar și acolo unde organizația a dezactivat IMAP."
+
+#. name
+#: crates/engine/src/cmd/rules.rs
+#, fuzzy
+msgid "Corre can't keep this account's rules on its server"
+msgstr "Corre nu poate păstra regulile acestui cont pe serverul lui"
+
+#. interface
+#: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
+msgid "Corre can't sign in to this server this way yet (it wants Kerberos). Ask your administrator whether it can take a user name and password over an encrypted connection."
+msgstr "Corre nu se poate conecta încă la acest server în acest fel (cere Kerberos). Întrebați administratorul dacă poate accepta un nume de utilizator și o parolă printr-o conexiune criptată."
+
+#. interface
+#: crates/ui-egui/src/approval.rs
+#, fuzzy
+msgid "Corre couldn't open your browser for Microsoft's approval page. Copy the message instead: the link in it opens the same page."
+msgstr "Corre nu a putut deschide browserul pentru pagina de aprobare Microsoft. Copiați în schimb mesajul: linkul din el deschide aceeași pagină."
+
+#. what a command says
+#: crates/model/src/mailbox.rs
+#, fuzzy
+msgid "Corre doesn't delete a JMAP account's folders yet: the next Send/Receive would bring them back"
+msgstr "Corre nu șterge încă folderele unui cont JMAP: următoarea Trimitere/primire le-ar readuce"
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+#, fuzzy
+msgid "Corre doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
+msgstr "Corre nu cunoaște setările pentru această adresă. Serverele de mai jos sunt doar o presupunere făcută după domeniu: verificați-le cu furnizorul sau administratorul înainte de conectare."
+
+#. what a command says
+#: crates/model/src/mailbox.rs
+#, fuzzy
+msgid "Corre doesn't rename or move a JMAP account's folders yet: its server wouldn't be told"
+msgstr "Corre nu redenumește și nu mută încă dosarele unui cont JMAP: serverul lui nu ar fi anunțat"
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+#, fuzzy
+msgid "Corre doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993)."
+msgstr "Corre nu acceptă încă POP. Folosiți în schimb serverul IMAP al furnizorului (de obicei imap.<domeniul dvs.>, portul 993)."
+
+#. interface
+#: crates/ui-egui/src/software.rs
+#, fuzzy
+msgid "Corre is drawing without the graphics card, which uses a lot of processor time. Installing or updating the graphics driver usually fixes this."
+msgstr "Corre desenează fără placa grafică, ceea ce consumă mult timp de procesor. Instalarea sau actualizarea driverului grafic rezolvă de obicei această problemă."
+
+#. interface
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid "Corre is open source (MIT or Apache-2.0). Every button here runs a command that scripts and agents can run too: see Search Commands."
+msgstr "Corre este open source (MIT sau Apache-2.0). Fiecare buton de aici rulează o comandă pe care o pot rula și scripturile și agenții: vedeți Căutare comenzi."
+
+#. interface
+#: crates/ui-egui/src/credits.rs
+#, fuzzy
+msgid "Corre is tested on real mail, by people who use it every day and tell us what goes wrong. Thank you."
+msgstr "Corre este testat pe e-mailuri reale, de oameni care îl folosesc zilnic și ne spun ce nu merge. Vă mulțumim."
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Corre is up to date ({version})."
+msgstr "Corre este la zi ({version})."
+
+#. interface
+#: crates/ui-egui/src/open_shared.rs
+#, fuzzy
+msgid "Corre isn't allowed to read other people's calendars yet."
+msgstr "Corre nu are încă voie să citească calendarele altor persoane."
+
+#. interface
+#: crates/ui-egui/src/security.rs
+#, fuzzy
+msgid "Corre keeps at most {n} keys imported here, and has that many: remove one you don't use, then import this one."
+msgstr "Corre păstrează cel mult {n} chei importate aici și are deja atâtea: eliminați una pe care nu o folosiți, apoi importați-o pe aceasta."
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dialogs.rs
+#, fuzzy
+msgid "Corre keeps it in memory until you close the app. It is never written to disk."
+msgstr "Corre o păstrează în memorie până închideți aplicația. Nu este scrisă niciodată pe disc."
+
+#. interface
+#: crates/ui-egui/src/security.rs
+#, fuzzy
+msgid "Corre keeps the file, still protected by its passphrase, in the system's credential store. Only an ECDSA certificate (P-256 or P-384) is kept this way: an RSA one belongs on a smartcard or token (PKCS#11)."
+msgstr "Corre păstrează fișierul, protejat în continuare de fraza de acces, în depozitul de acreditări al sistemului. Doar un certificat ECDSA (P-256 sau P-384) se păstrează astfel: unul RSA trebuie ținut pe un smartcard sau token (PKCS#11)."
+
+#. interface
+#: crates/ui-egui/src/forms.rs
+#, fuzzy
+msgid "Corre keeps this account's rules on this computer: the rule runs while Corre is open."
+msgstr "Corre păstrează regulile acestui cont pe acest computer: regula rulează cât timp Corre e deschis."
+
+#. what a command says
+#: crates/model/src/mailbox.rs crates/model/src/mailbox_bulk.rs
+#, fuzzy
+msgid "Corre moves a JMAP account's mail only between the folders its server has: the next Send/Receive would bring it back"
+msgstr "Corre mută e-mailurile unui cont JMAP doar între folderele pe care le are serverul său: următoarea Trimitere/primire le-ar readuce"
+
+#. interface
+#: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
+msgid "Corre needs you to sign in again to read your automatic replies: Microsoft's page opens in your browser. Mail and your calendar work as they are meanwhile."
+msgstr "Corre are nevoie să vă conectați din nou ca să citească răspunsurile automate: pagina Microsoft se deschide în browser. Între timp, e-mailul și calendarul funcționează ca până acum."
+
+#. interface
+#: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
+msgid "Corre needs your permission to change your automatic replies first: File › Info › Ask again."
+msgstr "Corre are nevoie întâi de permisiunea dvs. ca să modifice răspunsurile automate: Fișier › Informații › Întrebați din nou."
+
+#. interface
+#: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
+msgid "Corre needs your system browser to sign in. You can also use a Google app password."
+msgstr "Corre are nevoie de browserul sistemului pentru conectare. Puteți folosi și o parolă de aplicație Google."
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Corre now installs its updates itself. Turn this off in File › About."
+msgstr "Corre își instalează acum singur actualizările. Opriți asta din Fișier › Despre."
+
+#. name
+#: crates/engine/src/cmd/rules.rs
+#, fuzzy
+msgid "Corre reaches this account's rules on the server once it switches to Microsoft Graph"
+msgstr "Corre ajunge la regulile de pe server ale acestui cont după ce trece la Microsoft Graph"
+
+#. interface
+#: crates/ui-egui/src/security.rs
+#, fuzzy
+msgid "Corre reads the key without its passphrase and keeps the file, still protected by it, in the system's credential store. The key must have a passphrase and sign with Ed25519 or ECDSA; Corre asks for the passphrase when you sign."
+msgstr "Corre citește cheia fără fraza de acces și păstrează fișierul, protejat în continuare de ea, în depozitul de acreditări al sistemului. Cheia trebuie să aibă o frază de acces și să semneze cu Ed25519 sau ECDSA; Corre cere fraza de acces la semnare."
+
+#. interface
+#: crates/ui-egui/src/reading/unsubscribe.rs
+#, fuzzy
+msgid "Corre sends {host} the address this list gave for unsubscribing, which may identify you to it, and nothing else: no cookies, no sign-in. Like any connection, it also shows your internet address."
+msgstr "Corre trimite către {host} adresa pe care lista a dat-o pentru dezabonare, care vă poate identifica în fața ei, și nimic altceva: niciun cookie, nicio autentificare. Ca orice conexiune, arată și adresa dvs. de internet."
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+#, fuzzy
+msgid "Corre starts with an empty mailbox and leaves the file as it is."
+msgstr "Corre pornește cu o cutie poștală goală și lasă fișierul neatins."
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+#, fuzzy
+msgid "Corre stopped reading it before it was done."
+msgstr "Corre a oprit citirea înainte de final."
+
+#. what a command says
+#: crates/engine/src/import_pst.rs
+#, fuzzy
+msgid "Corre stopped reading the .pst file before it was done: what came in is kept"
+msgstr "Corre a oprit citirea fișierului .pst înainte de final: ce a intrat se păstrează"
+
+#. interface
+#: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
+msgid "Corre tries the usual places for your address."
+msgstr "Corre încearcă locurile obișnuite pentru adresa dvs."
+
+#. interface
+#: crates/ui-egui/src/lib.rs
+msgid "Corre was started with {n} thing that isn't a mail link or a file it opens: it was left alone"
+msgid_plural "Corre was started with {n} things that aren't mail links or files it opens: they were left alone"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+#, fuzzy
+msgid "Corre will have no account afterwards: File › Add Account sets one up again."
+msgstr "Corre nu va mai avea niciun cont după aceea: Fișier › Adăugare cont configurează din nou unul."
+
+#. interface
+#: crates/ui-egui/src/close_to_tray.rs
+#, fuzzy
+msgid "Corre will keep running"
+msgstr "Corre va continua să ruleze"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+#, fuzzy
+msgid "Corre will make one appointment called \"Corre connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
+msgstr "Corre va crea o programare numită „Verificare conexiune Corre” în calendarul lui {account}, peste un an de azi. O citește înapoi, îi schimbă ora de două ori (a doua oară exprimată în fusul orar al acestui computer), o citește după fiecare schimbare și o șterge din nou. Nimic altceva din calendar nu este citit sau modificat, nimeni nu este invitat sau anunțat și nu se setează niciun memento. Apoi vedeți ce a răspuns serverul la fiecare pas și dacă ce s-a trimis coincide cu ce are serverul."
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Corre {version} didn't start."
+msgstr "Corre {version} nu a pornit."
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Corre {version} is available"
+msgstr "Este disponibil Corre {version}"
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Corre {version} is available and fixes a security problem"
+msgstr "Este disponibil Corre {version}, care rezolvă o problemă de securitate"
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Corre {version} wasn't installed: this version is still the one here."
+msgstr "Corre {version} nu a fost instalat: aici a rămas tot această versiune."
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+#, fuzzy
+msgid "Corre's Google Desktop registration is not yet configured for this build."
+msgstr "Înregistrarea Google Desktop a Corre nu este încă configurată pentru această versiune."
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs
+#, fuzzy
+msgid "Corre's data has been removed already"
+msgstr "Datele Corre au fost deja eliminate"
+
+#. interface
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Corre's data has been removed: nothing is sent or received"
+msgstr "Datele Corre au fost eliminate: nu se trimite și nu se primește nimic"
+
+#. interface
+#: crates/ui-egui/src/security.rs
+#, fuzzy
+msgid "Corre's search for your keys stopped without an answer. Try again."
+msgstr "Căutarea cheilor dvs. de către Corre s-a oprit fără răspuns. Încercați din nou."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -4139,8 +4418,9 @@ msgstr "Alerte pe desktop"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
-msgid "Desktop alerts are turned off for MunkiMail in System Settings."
-msgstr ""
+#, fuzzy
+msgid "Desktop alerts are turned off for Corre in System Settings."
+msgstr "Alertele pe desktop sunt dezactivate pentru Corre în Setări sistem."
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
@@ -4514,8 +4794,9 @@ msgstr "Descărcate automat"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-msgid "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove MunkiMail's data from this computer clears them."
-msgstr ""
+#, fuzzy
+msgid "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove Corre's data from this computer clears them."
+msgstr "Imaginile descărcate și atașamentele deschise nu pot fi separate pe conturi: Fișier › Informații › Eliminare date Corre de pe acest computer le șterge."
 
 #. interface
 #: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/files.rs
@@ -5091,8 +5372,9 @@ msgstr "Restul conținutului se deschide ca de obicei."
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "Everything else is gone. MunkiMail quits when you close this."
-msgstr ""
+#, fuzzy
+msgid "Everything else is gone. Corre quits when you close this."
+msgstr "Restul a dispărut. Corre se închide când închideți această fereastră."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -5624,13 +5906,15 @@ msgstr "Pentru conturile IMAP. Conturile Microsoft și de server Exchange păstr
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
-msgid "For a mail server your organisation runs itself. MunkiMail looks for the server from your address, or you can type its address in Server settings. Nothing is sent until you press Connect."
-msgstr ""
+#, fuzzy
+msgid "For a mail server your organisation runs itself. Corre looks for the server from your address, or you can type its address in Server settings. Nothing is sent until you press Connect."
+msgstr "Pentru un server de e-mail administrat chiar de organizația dvs. Corre caută serverul după adresa dvs. sau puteți scrie adresa lui în Setări server. Nu se trimite nimic până nu apăsați Conectare."
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
-msgid "For an account that signs in with Microsoft: the folders you keep under Favorites in Outlook, in the same order. They are read from the server and never changed there. Without this, the favourites you mark in MunkiMail are shown."
-msgstr ""
+#, fuzzy
+msgid "For an account that signs in with Microsoft: the folders you keep under Favorites in Outlook, in the same order. They are read from the server and never changed there. Without this, the favourites you mark in Corre are shown."
+msgstr "Pentru un cont care se conectează cu Microsoft: dosarele pe care le țineți la Favorite în Outlook, în aceeași ordine. Sunt citite de pe server și nu sunt modificate niciodată acolo. Fără aceasta, se afișează favoritele marcate în Corre."
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -5942,13 +6226,15 @@ msgstr "Pagina GitHub are cât poate duce un link: copiați restul de aici în e
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
-msgid "GitHub's page is open: attach the diagnostics file there, then submit. MunkiMail sent nothing."
-msgstr ""
+#, fuzzy
+msgid "GitHub's page is open: attach the diagnostics file there, then submit. Corre sent nothing."
+msgstr "Pagina GitHub este deschisă: atașați acolo fișierul de diagnostic, apoi trimiteți. Corre nu a trimis nimic."
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
-msgid "GitHub's page is open: check it, then submit. MunkiMail sent nothing."
-msgstr ""
+#, fuzzy
+msgid "GitHub's page is open: check it, then submit. Corre sent nothing."
+msgstr "Pagina GitHub este deschisă: verificați-o, apoi trimiteți. Corre nu a trimis nimic."
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
@@ -6082,8 +6368,9 @@ msgstr "Duce la {host}"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
-msgid "Going back to MunkiMail {version} didn't happen: this version is still the one here."
-msgstr ""
+#, fuzzy
+msgid "Going back to Corre {version} didn't happen: this version is still the one here."
+msgstr "Revenirea la Corre {version} nu a avut loc: aici a rămas tot această versiune."
 
 #. name
 #: crates/model/src/mailbox.rs crates/ui-egui/src/account_setup.rs
@@ -6111,13 +6398,15 @@ msgstr "Tokenurile de acces OAuth Google pot fi trimise doar serverelor IMAP și
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "Google blocked access to MunkiMail"
-msgstr ""
+#, fuzzy
+msgid "Google blocked access to Corre"
+msgstr "Google a blocat accesul la Corre"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "Google did not authorize MunkiMail. Your mailbox was not changed. You can retry or choose an app password."
-msgstr ""
+#, fuzzy
+msgid "Google did not authorize Corre. Your mailbox was not changed. You can retry or choose an app password."
+msgstr "Google nu a autorizat Corre. Cutia poștală nu a fost modificată. Puteți reîncerca sau alege o parolă de aplicație."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -6133,8 +6422,9 @@ msgstr "Google nu a confirmat acest cont neschimbat. Conectarea și e-mailurile 
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "Google did not return to MunkiMail. If you saw Error 403 or Access blocked because the app is in testing, ask the developer to add you as a test user. If your organization blocked it, ask its Workspace administrator. Otherwise, retry. Mail and settings are unchanged."
-msgstr ""
+#, fuzzy
+msgid "Google did not return to Corre. If you saw Error 403 or Access blocked because the app is in testing, ask the developer to add you as a test user. If your organization blocked it, ask its Workspace administrator. Otherwise, retry. Mail and settings are unchanged."
+msgstr "Google nu s-a întors la Corre. Dacă ați văzut eroarea 403 sau Acces blocat pentru că aplicația este în testare, cereți dezvoltatorului să vă adauge ca utilizator de test. Dacă organizația dvs. a blocat-o, întrebați administratorul Workspace. Altfel, reîncercați. E-mailurile și setările nu s-au schimbat."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -6179,8 +6469,9 @@ msgstr "Conectarea Google nu este configurată pentru această versiune. Folosi�
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "Google sign-in is open only to invited testers while Google reviews MunkiMail."
-msgstr ""
+#, fuzzy
+msgid "Google sign-in is open only to invited testers while Google reviews Corre."
+msgstr "Autentificarea Google este deschisă doar testerilor invitați cât timp Google evaluează Corre."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -6271,6 +6562,30 @@ msgstr "Răspunsurile să fie trimise la alte adrese"
 msgid "Held:"
 msgstr "Reținut:"
 
+#. interface
+#: crates/ui-egui/src/approval.rs
+#, fuzzy
+msgid ""
+"Hello,\n"
+"\n"
+"I would like to use Corre with my work account. Corre is an open-source mail and calendar program that runs on my own computer. Our organisation lets only an administrator approve a new program, so it needs your approval once, for the whole organisation. Microsoft's page for that is here:\n"
+"\n"
+"{link}\n"
+"\n"
+"After you approve, your browser may show a page that can't be reached. That is expected: it is an address on your own computer, where nothing is listening, and the approval has been given by then.\n"
+"\n"
+"Thank you"
+msgstr ""
+"Bună ziua,\n"
+"\n"
+"Aș vrea să folosesc Corre cu contul de serviciu. Corre este un program open source de e-mail și calendar care rulează pe propriul meu computer. Organizația noastră permite doar unui administrator să aprobe un program nou, așa că are nevoie de aprobarea dvs. o singură dată, pentru toată organizația. Pagina Microsoft pentru asta este aici:\n"
+"\n"
+"{link}\n"
+"\n"
+"După ce aprobați, browserul poate afișa o pagină care nu poate fi accesată. E normal: este o adresă de pe propriul dvs. computer, unde nu ascultă nimic, iar aprobarea a fost dată deja.\n"
+"\n"
+"Vă mulțumesc"
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 #, fuzzy
@@ -6294,20 +6609,6 @@ msgstr ""
 "După ce aprobați, browserul poate afișa o pagină care nu poate fi accesată. Este normal: este o adresă de pe propriul dvs. computer, unde nu ascultă nimic, iar aprobarea a fost deja dată.\n"
 "\n"
 "Vă mulțumesc"
-
-#. interface
-#: crates/ui-egui/src/approval.rs
-msgid ""
-"Hello,\n"
-"\n"
-"I would like to use MunkiMail with my work account. MunkiMail is an open-source mail and calendar program that runs on my own computer. Our organisation lets only an administrator approve a new program, so it needs your approval once, for the whole organisation. Microsoft's page for that is here:\n"
-"\n"
-"{link}\n"
-"\n"
-"After you approve, your browser may show a page that can't be reached. That is expected: it is an address on your own computer, where nothing is listening, and the approval has been given by then.\n"
-"\n"
-"Thank you"
-msgstr ""
 
 #. command label, interface, name, ribbon, ribbon location
 #: crates/engine/src/cmd/help.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs
@@ -6334,15 +6635,16 @@ msgid "Hide Cc and Bcc"
 msgstr "Ascundeți Cc și Bcc"
 
 #. interface
+#: crates/ui-egui/src/menubar.rs
+#, fuzzy
+msgid "Hide Corre"
+msgstr "Ascundere Corre"
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "Hide Details"
 msgstr "Ascundere detalii"
-
-#. interface
-#: crates/ui-egui/src/menubar.rs
-msgid "Hide MunkiMail"
-msgstr ""
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -6466,8 +6768,9 @@ msgstr "Câte mesaje are fiecare dosar și cât spațiu ocupă"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
-msgid "I'm an Administrator: Approve MunkiMail for My Organisation"
-msgstr ""
+#, fuzzy
+msgid "I'm an Administrator: Approve Corre for My Organisation"
+msgstr "Sunt administrator: aprob Corre pentru organizația mea"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -6483,13 +6786,15 @@ msgstr "Pictograme"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "If Google says the app is in testing, ask the developer to add your email as a test user. If your organization blocks MunkiMail, ask its Workspace administrator. Those pages may not return here: cancel, then retry when access is granted or use an app password if allowed."
-msgstr ""
+#, fuzzy
+msgid "If Corre is still in Google's testing mode, ask its developer to add this address to the Test users list. If your organization blocked access, ask your Google Workspace administrator. Your mailbox was not changed."
+msgstr "Dacă Corre este încă în modul de testare Google, cereți dezvoltatorului să adauge această adresă în lista de utilizatori de test. Dacă organizația dvs. a blocat accesul, întrebați administratorul Google Workspace. Cutia poștală nu a fost modificată."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "If MunkiMail is still in Google's testing mode, ask its developer to add this address to the Test users list. If your organization blocked access, ask your Google Workspace administrator. Your mailbox was not changed."
-msgstr ""
+#, fuzzy
+msgid "If Google says the app is in testing, ask the developer to add your email as a test user. If your organization blocks Corre, ask its Workspace administrator. Those pages may not return here: cancel, then retry when access is granted or use an app password if allowed."
+msgstr "Dacă Google spune că aplicația este în testare, cereți dezvoltatorului să vă adauge adresa ca utilizator de test. Dacă organizația dvs. blochează Corre, întrebați administratorul Workspace. Paginile acelea s-ar putea să nu revină aici: anulați, apoi reîncercați după ce primiți acces sau folosiți o parolă de aplicație, dacă e permisă."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -6760,8 +7065,9 @@ msgstr "S-a importat {what}; oprit după {count}: fișierul are mai mult decât 
 
 #. interface
 #: crates/ui-egui/src/security.rs
-msgid "Imported: MunkiMail keeps it in the system's credential store, still protected by its passphrase."
-msgstr ""
+#, fuzzy
+msgid "Imported: Corre keeps it in the system's credential store, still protected by its passphrase."
+msgstr "Importat: Corre îl păstrează în depozitul de acreditări al sistemului, protejat în continuare de fraza sa de acces."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -7065,8 +7371,9 @@ msgstr "Pleacă drept e-mail din Mesaje de trimis la următoarea Trimitere/primi
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "It goes to the server once MunkiMail may change the server's rules (File › Info › Ask again); until then it runs on this computer, while MunkiMail is open."
-msgstr ""
+#, fuzzy
+msgid "It goes to the server once Corre may change the server's rules (File › Info › Ask again); until then it runs on this computer, while Corre is open."
+msgstr "Ajunge pe server după ce Corre are voie să modifice regulile serverului (Fișier › Informații › Întrebați din nou); până atunci rulează pe acest computer, cât timp Corre e deschis."
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -7076,8 +7383,9 @@ msgstr "Pleacă la următoarea Trimitere/primire; apoi lista vă scoate."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "It is an identifier, not a secret. MunkiMail keeps it in its settings (File › Options)."
-msgstr ""
+#, fuzzy
+msgid "It is an identifier, not a secret. Corre keeps it in its settings (File › Options)."
+msgstr "Este un identificator, nu un secret. Corre îl păstrează în setările sale (Fișier › Opțiuni)."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -7123,23 +7431,27 @@ msgstr "Este eliminat și de pe serverul de e-mail, iar asta nu poate fi anulat.
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "It is the same for an installed and a portable copy. MunkiMail quits afterwards."
-msgstr ""
+#, fuzzy
+msgid "It is the same for an installed and a portable copy. Corre quits afterwards."
+msgstr "Este la fel pentru o copie instalată și una portabilă. Corre se închide după aceea."
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "It runs on this computer, while MunkiMail is open."
-msgstr ""
+#, fuzzy
+msgid "It runs on this computer, while Corre is open."
+msgstr "Rulează pe acest computer, cât timp Corre este deschis."
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "It runs there whether MunkiMail is open or not, and shows in Outlook on the web and on your phone."
-msgstr ""
+#, fuzzy
+msgid "It runs there whether Corre is open or not, and shows in Outlook on the web and on your phone."
+msgstr "Rulează acolo indiferent dacă Corre e deschis sau nu și apare în Outlook pe web și pe telefon."
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
-msgid "It uses an algorithm MunkiMail doesn't know."
-msgstr ""
+#, fuzzy
+msgid "It uses an algorithm Corre doesn't know."
+msgstr "Folosește un algoritm pe care Corre nu îl cunoaște."
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
@@ -7342,16 +7654,17 @@ msgstr "Doar aceasta"
 msgid "Keep Both"
 msgstr "Le păstrez pe amândouă"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Keep Corre running for mail and reminders when you close its window. Click its icon beside the clock to show it again, or choose Quit from the icon's menu. If no system tray is available, closing exits Corre."
+msgstr "Păstrați Corre în rulare pentru e-mailuri și mementouri când închideți fereastra. Faceți clic pe pictograma sa de lângă ceas pentru a o afișa din nou sau alegeți Ieșire din meniul pictogramei. Dacă nu este disponibilă o zonă de notificare, închiderea oprește Corre."
+
 #. command label
 #: crates/engine/src/cmd/device_limits.rs
 #, fuzzy
 msgid "Keep Mail Within This Device's Limits"
 msgstr "Păstrare e-mailuri în limitele acestui dispozitiv"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-msgid "Keep MunkiMail running for mail and reminders when you close its window. Click its icon beside the clock to show it again, or choose Quit from the icon's menu. If no system tray is available, closing exits MunkiMail."
-msgstr ""
 
 #. command label
 #: crates/engine/src/cmd/rules.rs
@@ -7432,13 +7745,15 @@ msgstr "Păstrez aceasta"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "Keep this rule on an account's server: choose which. It then runs there whether MunkiMail is open or not, for that account's mail"
-msgstr ""
+#, fuzzy
+msgid "Keep this rule on an account's server: choose which. It then runs there whether Corre is open or not, for that account's mail"
+msgstr "Păstrați această regulă pe serverul unui cont: alegeți care. Va rula acolo indiferent dacă Corre e deschis sau nu, pentru e-mailurile acelui cont"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "Keep this rule on the server of {address}: it then runs there whether MunkiMail is open or not, for that account's mail"
-msgstr ""
+#, fuzzy
+msgid "Keep this rule on the server of {address}: it then runs there whether Corre is open or not, for that account's mail"
+msgstr "Păstrați această regulă pe serverul lui {address}: va rula acolo indiferent dacă Corre e deschis sau nu, pentru e-mailurile acelui cont"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
@@ -7448,8 +7763,9 @@ msgstr "Păstrez această versiune"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
-msgid "Keep waiting, and the switch goes ahead by itself once MunkiMail can reach the server. Or switch without them, if the server can't be reached any more (for example, your organisation has turned IMAP off):"
-msgstr ""
+#, fuzzy
+msgid "Keep waiting, and the switch goes ahead by itself once Corre can reach the server. Or switch without them, if the server can't be reached any more (for example, your organisation has turned IMAP off):"
+msgstr "Așteptați, iar schimbarea are loc singură imediat ce Corre poate contacta serverul. Sau schimbați fără ele, dacă serverul nu mai poate fi contactat (de exemplu, organizația dvs. a dezactivat IMAP):"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -7477,8 +7793,9 @@ msgstr "Cheie publică păstrată"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "Kept in the system's credential store, never in the mailbox or its settings. Without it you sign in again each time MunkiMail starts."
-msgstr ""
+#, fuzzy
+msgid "Kept in the system's credential store, never in the mailbox or its settings. Without it you sign in again each time Corre starts."
+msgstr "Păstrată în depozitul de acreditări al sistemului, niciodată în cutia poștală sau în setările ei. Fără ea, vă conectați din nou de fiecare dată când pornește Corre."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -7818,8 +8135,9 @@ msgstr "Realizat de contribuitorii săi:"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "Made in another program or on the web, with parts MunkiMail can't show"
-msgstr ""
+#, fuzzy
+msgid "Made in another program or on the web, with parts Corre can't show"
+msgstr "Creat în alt program sau pe web, cu părți pe care Corre nu le poate afișa"
 
 #. android, command label, interface, name, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MainActivity.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/munki.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs
@@ -7835,8 +8153,9 @@ msgstr "E-mailuri păstrate pe acest dispozitiv"
 
 #. interface
 #: crates/ui-egui/src/close_to_tray.rs
-msgid "Mail and reminders will keep running. To bring the window back, click MunkiMail's system tray icon and choose Show MunkiMail. On Windows, the icon may be under the arrow for hidden icons beside the clock. On macOS, use the menu-bar icon or click MunkiMail in the Dock. Choose Quit MunkiMail from the icon's menu to exit."
-msgstr ""
+#, fuzzy
+msgid "Mail and reminders will keep running. To bring the window back, click Corre's system tray icon and choose Show Corre. On Windows, the icon may be under the arrow for hidden icons beside the clock. On macOS, use the menu-bar icon or click Corre in the Dock. Choose Quit Corre from the icon's menu to exit."
+msgstr "E-mailurile și mementourile vor continua să ruleze. Pentru a readuce fereastra, faceți clic pe pictograma Corre din zona de notificare și alegeți Afișare Corre. În Windows, pictograma poate fi sub săgeata pentru pictogramele ascunse de lângă ceas. În macOS, folosiți pictograma din bara de meniu sau faceți clic pe Corre în Dock. Alegeți Ieșire din Corre din meniul pictogramei pentru a închide."
 
 #. what a command says
 #: crates/engine/src/io.rs
@@ -8373,8 +8692,9 @@ msgstr "Microsoft 365"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
-msgid "Microsoft 365 mail is added as a Microsoft account: you sign in on Microsoft's own page in your browser, and MunkiMail never sees your password."
-msgstr ""
+#, fuzzy
+msgid "Microsoft 365 mail is added as a Microsoft account: you sign in on Microsoft's own page in your browser, and Corre never sees your password."
+msgstr "E-mailul Microsoft 365 se adaugă drept cont Microsoft: vă conectați pe pagina Microsoft din browser, iar Corre nu vă vede niciodată parola."
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -8432,8 +8752,9 @@ msgstr "Microsoft nu mai acceptă conectarea dvs. Conectați-vă din nou ca să 
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "Microsoft only lets a registered application show its sign-in page, and this build of MunkiMail has no registration of its own yet."
-msgstr ""
+#, fuzzy
+msgid "Microsoft only lets a registered application show its sign-in page, and this build of Corre has no registration of its own yet."
+msgstr "Microsoft permite doar unei aplicații înregistrate să-și afișeze pagina de conectare, iar această versiune Corre nu are încă o înregistrare proprie."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
@@ -8763,219 +9084,6 @@ msgstr "Mutarea le pune în calendarul contului, unde le au și Outlook, și cel
 msgid "Mozilla's ISP database names {hosts} as the mail server of {domain}, which isn't in your address's own domain."
 msgstr "Baza de date ISP Mozilla indică {hosts} ca server de e-mail pentru {domain}, care nu se află în domeniul propriu al adresei dvs."
 
-#. command label
-#: crates/engine/src/cmd/munki.rs
-msgid "MunkiMail View"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/graph_switch.rs
-msgid "MunkiMail can now keep {account} in step with Microsoft through Microsoft Graph, the way Outlook on the web does, instead of IMAP. Your folders, flags, categories and drafts then match what you see in Outlook, and your mail keeps coming even where your organisation has turned IMAP off."
-msgstr ""
-
-#. name
-#: crates/engine/src/cmd/rules.rs
-msgid "MunkiMail can't keep this account's rules on its server"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/account_setup/exchange.rs
-msgid "MunkiMail can't sign in to this server this way yet (it wants Kerberos). Ask your administrator whether it can take a user name and password over an encrypted connection."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/approval.rs
-msgid "MunkiMail couldn't open your browser for Microsoft's approval page. Copy the message instead: the link in it opens the same page."
-msgstr ""
-
-#. what a command says
-#: crates/model/src/mailbox.rs
-msgid "MunkiMail doesn't delete a JMAP account's folders yet: the next Send/Receive would bring them back"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/account_setup.rs
-msgid "MunkiMail doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
-msgstr ""
-
-#. what a command says
-#: crates/model/src/mailbox.rs
-msgid "MunkiMail doesn't rename or move a JMAP account's folders yet: its server wouldn't be told"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/account_setup.rs
-msgid "MunkiMail doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993)."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/software.rs
-msgid "MunkiMail is drawing without the graphics card, which uses a lot of processor time. Installing or updating the graphics driver usually fixes this."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/ribbon.rs
-msgid "MunkiMail is open source (MIT or Apache-2.0). Every button here runs a command that scripts and agents can run too: see Search Commands."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/credits.rs
-msgid "MunkiMail is tested on real mail, by people who use it every day and tell us what goes wrong. Thank you."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-msgid "MunkiMail is up to date ({version})."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/open_shared.rs
-msgid "MunkiMail isn't allowed to read other people's calendars yet."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/security.rs
-msgid "MunkiMail keeps at most {n} keys imported here, and has that many: remove one you don't use, then import this one."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dialogs.rs
-msgid "MunkiMail keeps it in memory until you close the app. It is never written to disk."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/security.rs
-msgid "MunkiMail keeps the file, still protected by its passphrase, in the system's credential store. Only an ECDSA certificate (P-256 or P-384) is kept this way: an RSA one belongs on a smartcard or token (PKCS#11)."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/forms.rs
-msgid "MunkiMail keeps this account's rules on this computer: the rule runs while MunkiMail is open."
-msgstr ""
-
-#. what a command says
-#: crates/model/src/mailbox.rs crates/model/src/mailbox_bulk.rs
-msgid "MunkiMail moves a JMAP account's mail only between the folders its server has: the next Send/Receive would bring it back"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/auto_replies.rs
-msgid "MunkiMail needs you to sign in again to read your automatic replies: Microsoft's page opens in your browser. Mail and your calendar work as they are meanwhile."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/auto_replies.rs
-msgid "MunkiMail needs your permission to change your automatic replies first: File › Info › Ask again."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/account_setup/help.rs
-msgid "MunkiMail needs your system browser to sign in. You can also use a Google app password."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-msgid "MunkiMail now installs its updates itself. Turn this off in File › About."
-msgstr ""
-
-#. name
-#: crates/engine/src/cmd/rules.rs
-msgid "MunkiMail reaches this account's rules on the server once it switches to Microsoft Graph"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/security.rs
-msgid "MunkiMail reads the key without its passphrase and keeps the file, still protected by it, in the system's credential store. The key must have a passphrase and sign with Ed25519 or ECDSA; MunkiMail asks for the passphrase when you sign."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/reading/unsubscribe.rs
-msgid "MunkiMail sends {host} the address this list gave for unsubscribing, which may identify you to it, and nothing else: no cookies, no sign-in. Like any connection, it also shows your internet address."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/opening.rs
-msgid "MunkiMail starts with an empty mailbox and leaves the file as it is."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/opening.rs
-msgid "MunkiMail stopped reading it before it was done."
-msgstr ""
-
-#. what a command says
-#: crates/engine/src/import_pst.rs
-msgid "MunkiMail stopped reading the .pst file before it was done: what came in is kept"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/account_setup/exchange.rs
-msgid "MunkiMail tries the usual places for your address."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/lib.rs
-msgid "MunkiMail was started with {n} thing that isn't a mail link or a file it opens: it was left alone"
-msgid_plural "MunkiMail was started with {n} things that aren't mail links or files it opens: they were left alone"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-msgid "MunkiMail will have no account afterwards: File › Add Account sets one up again."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/close_to_tray.rs
-msgid "MunkiMail will keep running"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-msgid "MunkiMail will make one appointment called \"MunkiMail connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-msgid "MunkiMail {version} didn't start."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-msgid "MunkiMail {version} is available"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-msgid "MunkiMail {version} is available and fixes a security problem"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-msgid "MunkiMail {version} wasn't installed: this version is still the one here."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/account_setup.rs
-msgid "MunkiMail's Google Desktop registration is not yet configured for this build."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-msgid "MunkiMail's data has been removed already"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/lib.rs
-msgid "MunkiMail's data has been removed: nothing is sent or received"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/security.rs
-msgid "MunkiMail's search for your keys stopped without an answer. Try again."
-msgstr ""
-
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
@@ -8990,8 +9098,9 @@ msgstr "Sarcinile mele"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "My organisation has to approve MunkiMail first: what to do"
-msgstr ""
+#, fuzzy
+msgid "My organisation has to approve Corre first: what to do"
+msgstr "Organizația mea trebuie întâi să aprobe Corre: ce trebuie făcut"
 
 #. interface, name
 #: crates/engine/src/session.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/meeting_dialogs/share.rs
@@ -9947,8 +10056,9 @@ msgstr "Nu acum"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
-msgid "Not now: it is installed when you quit MunkiMail."
-msgstr ""
+#, fuzzy
+msgid "Not now: it is installed when you quit Corre."
+msgstr "Nu acum: se instalează când închideți Corre."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10222,8 +10332,9 @@ msgstr "Pe"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "On Wayland, restart MunkiMail after enabling this option. A reachable X11/XWayland server and a system tray are required."
-msgstr ""
+#, fuzzy
+msgid "On Wayland, restart Corre after enabling this option. A reachable X11/XWayland server and a system tray are required."
+msgstr "În Wayland, reporniți Corre după activarea acestei opțiuni. Sunt necesare un server X11/XWayland accesibil și o zonă de notificare."
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -10503,8 +10614,9 @@ msgstr "Doar când cer"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
-msgid "Only while MunkiMail isn't the window in front, and only for the Inboxes of your own accounts."
-msgstr ""
+#, fuzzy
+msgid "Only while Corre isn't the window in front, and only for the Inboxes of your own accounts."
+msgstr "Doar cât timp Corre nu este fereastra din față și doar pentru dosarele Mesaje primite ale propriilor conturi."
 
 #. android, interface, ribbon
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/reading.rs crates/ui-egui/src/ribbon.rs
@@ -10540,6 +10652,12 @@ msgstr "Deschidere atașament"
 msgid "Open Calendar"
 msgstr "Deschidere calendar"
 
+#. interface
+#: crates/ui-egui/src/data_removal.rs
+#, fuzzy
+msgid "Open Corre's data folder"
+msgstr "Deschideți dosarul de date al Corre"
+
 #. command label
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
@@ -10574,11 +10692,6 @@ msgstr "Deschidere cutie poștală"
 #, fuzzy
 msgid "Open Mailbox File"
 msgstr "Deschidere fișier cutie poștală"
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-msgid "Open MunkiMail's data folder"
-msgstr ""
 
 #. command label
 #: crates/engine/src/cmd/vault.rs crates/ui-egui/src/lib.rs
@@ -10756,8 +10869,9 @@ msgstr "S-a deschis calendarul lui {name}. Apare la Calendare partajate, doar pe
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-msgid "Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let MunkiMail read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."
-msgstr ""
+#, fuzzy
+msgid "Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let Corre read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."
+msgstr "Deschis cu conectarea lui {owner}. Necesită Acces deplin la cutia poștală, pe care îl acordă administratorul organizației. Microsoft vă întreabă o dată dacă permiteți ca Corre să citească și să modifice cutii poștale partajate. Ce modificați în ea ajunge la ea. E-mailurile pe care le scrieți din ea sunt de la adresa ei, iar trimiterea în numele ei necesită permisiunea Trimitere ca sau Trimitere în numele: Microsoft vă mai întreabă o dată la prima trimitere."
 
 #. interface
 #: crates/ui-egui/src/attachment_open.rs
@@ -10929,8 +11043,9 @@ msgstr "Favorite Outlook"
 
 #. interface
 #: crates/ui-egui/src
-msgid "Outlook's Favorites are now read through Microsoft Graph. To show MunkiMail's own instead, turn them off in File › Options."
-msgstr ""
+#, fuzzy
+msgid "Outlook's Favorites are now read through Microsoft Graph. To show Corre's own instead, turn them off in File › Options."
+msgstr "Favoritele Outlook sunt citite acum prin Microsoft Graph. Ca să le afișați în schimb pe cele ale Corre, opriți-le din Fișier › Opțiuni."
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
@@ -10940,8 +11055,9 @@ msgstr "Favoritele Outlook sunt oprite din Fișier › Opțiuni"
 
 #. interface
 #: crates/ui-egui/src/nav.rs
-msgid "Outlook's Favorites can't be shown for this account, so the ones kept in MunkiMail are. File › Options can ask again."
-msgstr ""
+#, fuzzy
+msgid "Outlook's Favorites can't be shown for this account, so the ones kept in Corre are. File › Options can ask again."
+msgstr "Favoritele Outlook nu pot fi afișate pentru acest cont, deci se afișează cele păstrate în Corre. Fișier › Opțiuni poate întreba din nou."
 
 #. name
 #: crates/ui-egui/src/account_setup.rs
@@ -11565,8 +11681,9 @@ msgstr "Acces rapid"
 
 #. interface
 #: crates/ui-egui/src/menubar.rs
-msgid "Quit MunkiMail"
-msgstr ""
+#, fuzzy
+msgid "Quit Corre"
+msgstr "Ieșire din Corre"
 
 #. command label
 #: crates/engine/src/cmd/followup.rs
@@ -11617,8 +11734,9 @@ msgstr "Citiți acum din nou Favoritele din Outlook"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
-msgid "Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let MunkiMail read other people's calendars."
-msgstr ""
+#, fuzzy
+msgid "Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let Corre read other people's calendars."
+msgstr "Citit cu conectarea lui {owner}, cât timp îl păstrați: persoana trebuie să-și fi partajat calendarul cu dvs. Se păstrează doar pe acest computer: nu va apărea în Outlook sau pe celelalte dispozitive. Microsoft vă întreabă o dată dacă permiteți ca Corre să citească calendarele altor persoane."
 
 #. interface
 #: crates/ui-egui/src/people_view.rs
@@ -11897,6 +12015,24 @@ msgstr "Eliminare atașament"
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
+msgid "Remove Corre's Data"
+msgstr "Eliminare date Corre"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Remove Corre's Data from This Computer"
+msgstr "Eliminare date Corre de pe acest computer"
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs
+#, fuzzy
+msgid "Remove Corre's data from this computer…"
+msgstr "Eliminare date Corre de pe acest computer…"
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs
+#, fuzzy
 msgid "Remove Everything"
 msgstr "Eliminare totală"
 
@@ -11911,21 +12047,6 @@ msgstr "Eliminare duplicate importate"
 #, fuzzy
 msgid "Remove Link"
 msgstr "Eliminare link"
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-msgid "Remove MunkiMail's Data"
-msgstr ""
-
-#. command label
-#: crates/ui-egui/src/lib.rs
-msgid "Remove MunkiMail's Data from This Computer"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-msgid "Remove MunkiMail's data from this computer…"
-msgstr ""
 
 #. command label
 #: crates/engine/src/cmd/offline.rs
@@ -12077,8 +12198,9 @@ msgstr "Eliminați această condiție"
 
 #. interface
 #: crates/ui-egui/src/security.rs
-msgid "Remove your {format} key for {who} from this computer? It is deleted from the system's credential store, and MunkiMail can't sign with it any more. Keep a copy of the file if you may need it again."
-msgstr ""
+#, fuzzy
+msgid "Remove your {format} key for {who} from this computer? It is deleted from the system's credential store, and Corre can't sign with it any more. Keep a copy of the file if you may need it again."
+msgstr "Eliminați de pe acest computer cheia {format} pentru {who}? Este ștearsă din depozitul de acreditări al sistemului, iar Corre nu mai poate semna cu ea. Păstrați o copie a fișierului dacă vă poate mai trebui."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
@@ -12094,8 +12216,9 @@ msgstr "Elimină e-mailul, calendarele, contactele și sarcinile păstrate pe ac
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "Removing MunkiMail's data isn't available here"
-msgstr ""
+#, fuzzy
+msgid "Removing Corre's data isn't available here"
+msgstr "Eliminarea datelor Corre nu este disponibilă aici"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -12563,13 +12686,15 @@ msgstr "Rulare reguli acum"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "Run by MunkiMail as mail arrives, while it is open"
-msgstr ""
+#, fuzzy
+msgid "Run by Corre as mail arrives, while it is open"
+msgstr "Rulată de Corre la sosirea e-mailurilor, cât timp e deschis"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "Run by the server as mail arrives, whether MunkiMail is open or not"
-msgstr ""
+#, fuzzy
+msgid "Run by the server as mail arrives, whether Corre is open or not"
+msgstr "Rulată de server la sosirea e-mailurilor, indiferent dacă Corre e deschis sau nu"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -12889,8 +13014,9 @@ msgstr "Spuneți ce să se deschidă: `message` sau `event` după ID, `compose` 
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
-msgid "Say what went wrong. MunkiMail sends nothing by itself: you check the report and send it."
-msgstr ""
+#, fuzzy
+msgid "Say what went wrong. Corre sends nothing by itself: you check the report and send it."
+msgstr "Spuneți ce nu a mers. Corre nu trimite nimic singur: verificați raportul și îl trimiteți."
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
@@ -12930,8 +13056,9 @@ msgstr "Spuneți da doar dacă i-ați cerut agentului asta. Textul dintr-un mesa
 
 #. name
 #: crates/engine/src/sync_driver/favorites.rs
-msgid "Says what you and your organisation's administrator can do, and lets an administrator approve MunkiMail on Microsoft's page from here."
-msgstr ""
+#, fuzzy
+msgid "Says what you and your organisation's administrator can do, and lets an administrator approve Corre on Microsoft's page from here."
+msgstr "Arată ce puteți face dvs. și administratorul organizației și îi permite unui administrator să aprobe Corre de aici, pe pagina Microsoft."
 
 #. command label
 #: crates/engine/src/cmd/munki.rs
@@ -13589,8 +13716,9 @@ msgstr "Se trimite…"
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
-msgid "Sends the report to the MunkiMail team, as this window shows it."
-msgstr ""
+#, fuzzy
+msgid "Sends the report to the Corre team, as this window shows it."
+msgstr "Trimite raportul echipei Corre, așa cum îl arată această fereastră."
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -13618,8 +13746,9 @@ msgstr "Trimis către"
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
-msgid "Sent to the MunkiMail team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
-msgstr ""
+#, fuzzy
+msgid "Sent to the Corre team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
+msgstr "Trimis confidențial echipei Corre. Dacă e o problemă reală, îl putem face public pe GitHub, cu ce ați scris și diagnosticul, ca s-o putem urmări. Nu includeți nimic privat."
 
 #. what a command says
 #: crates/model/src/sync/progress.rs
@@ -13815,15 +13944,16 @@ msgid "Show Contributors"
 msgstr "Afișare contribuitori"
 
 #. interface
+#: crates/ui-egui/src/menubar.rs
+#, fuzzy
+msgid "Show Corre"
+msgstr "Afișare Corre"
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Show Gmail's categories under the Inbox"
 msgstr "Afișați categoriile Gmail sub Mesaje primite"
-
-#. interface
-#: crates/ui-egui/src/menubar.rs
-msgid "Show MunkiMail"
-msgstr ""
 
 #. command label, interface
 #: crates/engine/src/cmd/calendar_settings.rs crates/ui-egui/src/calendar_view.rs
@@ -14083,8 +14213,9 @@ msgstr "Afișează în managerul de fișiere {path}, care conține cutia poștal
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "Shows {path}, which holds the mailbox open now, in your file manager. MunkiMail's settings are in a folder of their own."
-msgstr ""
+#, fuzzy
+msgid "Shows {path}, which holds the mailbox open now, in your file manager. Corre's settings are in a folder of their own."
+msgstr "Afișează în managerul de fișiere {path}, care conține cutia poștală deschisă acum. Setările Corre sunt într-un dosar separat."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -14170,28 +14301,33 @@ msgstr "Conectați-vă pe pagina deschisă în browser…"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "Sign in once more to let MunkiMail read and change your mail, send, and show your calendar and contacts through Microsoft."
-msgstr ""
+#, fuzzy
+msgid "Sign in once more to let Corre read and change your mail, send, and show your calendar and contacts through Microsoft."
+msgstr "Conectați-vă încă o dată ca Corre să vă poată citi și modifica e-mailurile, să trimită și să vă afișeze calendarul și contactele prin Microsoft."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "Sign in once more to let MunkiMail send through Microsoft and show your calendar and contacts. Mail works without it."
-msgstr ""
+#, fuzzy
+msgid "Sign in once more to let Corre send through Microsoft and show your calendar and contacts. Mail works without it."
+msgstr "Conectați-vă încă o dată ca Corre să poată trimite prin Microsoft și să vă afișeze calendarul și contactele. E-mailul funcționează și fără."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
-msgid "Sign in once more, so that MunkiMail may read the categories and the working hours your mailbox has. Your calendar works as it is."
-msgstr ""
+#, fuzzy
+msgid "Sign in once more, so that Corre may read the categories and the working hours your mailbox has. Your calendar works as it is."
+msgstr "Conectați-vă încă o dată ca Corre să poată citi categoriile și programul de lucru ale cutiei poștale. Calendarul funcționează ca până acum."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
-msgid "Sign in once more, so that MunkiMail may show and change your calendar"
-msgstr ""
+#, fuzzy
+msgid "Sign in once more, so that Corre may show and change your calendar"
+msgstr "Conectați-vă încă o dată ca Corre să vă poată afișa și modifica calendarul"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "Sign in securely with Google in your browser. Your Google password is never entered in MunkiMail."
-msgstr ""
+#, fuzzy
+msgid "Sign in securely with Google in your browser. Your Google password is never entered in Corre."
+msgstr "Conectați-vă securizat cu Google în browser. Parola Google nu se introduce niciodată în Corre."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -14237,8 +14373,9 @@ msgstr "Autentificare cu Microsoft"
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs crates/ui-egui/src/nav.rs
-msgid "Sign in with Microsoft once more to let MunkiMail read the folders you keep under Favorites in Outlook. They are only read, never changed, and everything else stays as it is."
-msgstr ""
+#, fuzzy
+msgid "Sign in with Microsoft once more to let Corre read the folders you keep under Favorites in Outlook. They are only read, never changed, and everything else stays as it is."
+msgstr "Conectați-vă încă o dată cu Microsoft ca Corre să poată citi dosarele pe care le țineți la Favorite în Outlook. Sunt doar citite, niciodată modificate, iar restul rămâne cum este."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -14302,8 +14439,9 @@ msgstr "Semnat de:"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
-msgid "Signed in, but Microsoft still won't let MunkiMail read the mail of {account}. Try Send/Receive again later."
-msgstr ""
+#, fuzzy
+msgid "Signed in, but Microsoft still won't let Corre read the mail of {account}. Try Send/Receive again later."
+msgstr "Conectat, dar Microsoft tot nu permite ca Corre să citească e-mailurile lui {account}. Încercați Trimitere/primire mai târziu."
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -14451,8 +14589,9 @@ msgstr "Unele caractere din acest mesaj nu au putut fi citite: programul expedit
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "Some of it is still there, as listed above. MunkiMail quits when you close this."
-msgstr ""
+#, fuzzy
+msgid "Some of it is still there, as listed above. Corre quits when you close this."
+msgstr "O parte din ele sunt încă acolo, așa cum se vede mai sus. Corre se închide când închideți această fereastră."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
@@ -14917,8 +15056,9 @@ msgstr "Retrageți confirmarea că ați verificat-o"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "Take everything MunkiMail keeps here with you when you are done: for a shared or work computer, or before deleting a portable copy."
-msgstr ""
+#, fuzzy
+msgid "Take everything Corre keeps here with you when you are done: for a shared or work computer, or before deleting a portable copy."
+msgstr "Luați cu dvs. tot ce păstrează Corre aici când terminați: pentru un computer partajat sau de serviciu ori înainte de a șterge o copie portabilă."
 
 #. interface
 #: crates/ui-egui/src/reading/invitation.rs
@@ -15036,8 +15176,9 @@ msgstr "Întâlnire Teams"
 
 #. interface
 #: crates/ui-egui/src/chrome.rs
-msgid "Tell MunkiMail's makers what went wrong, on GitHub or by email. You check the report and send it yourself."
-msgstr ""
+#, fuzzy
+msgid "Tell Corre's makers what went wrong, on GitHub or by email. You check the report and send it yourself."
+msgstr "Spuneți-le autorilor Corre ce nu a mers, pe GitHub sau prin e-mail. Verificați raportul și îl trimiteți chiar dvs."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -15113,8 +15254,9 @@ msgstr "Text de căutat"
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
-msgid "Thank you. The MunkiMail team has it under this reference."
-msgstr ""
+#, fuzzy
+msgid "Thank you. The Corre team has it under this reference."
+msgstr "Vă mulțumim. Echipa Corre l-a primit cu această referință."
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -15370,8 +15512,9 @@ msgstr "Contul nu mai există"
 
 #. interface
 #: crates/ui-egui/src/approval.rs
-msgid "The account that signed in on Microsoft's page is not an administrator of your organisation, so it could not approve MunkiMail. Copy the message for an administrator instead."
-msgstr ""
+#, fuzzy
+msgid "The account that signed in on Microsoft's page is not an administrator of your organisation, so it could not approve Corre. Copy the message for an administrator instead."
+msgstr "Contul conectat pe pagina Microsoft nu este administrator al organizației dvs., deci nu a putut aproba Corre. Copiați în schimb mesajul pentru un administrator."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar_opened.rs
@@ -15741,8 +15884,9 @@ msgstr "Diagnosticul nu a fost salvat, deci pagina GitHub nu s-a deschis. Încer
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
-msgid "The domain {domain} names a server for Exchange's automatic setup (Autodiscover), so this looks like an Exchange server account. Type your password and press Connect: MunkiMail looks for the server and checks the account. Nothing is sent until then."
-msgstr ""
+#, fuzzy
+msgid "The domain {domain} names a server for Exchange's automatic setup (Autodiscover), so this looks like an Exchange server account. Type your password and press Connect: Corre looks for the server and checks the account. Nothing is sent until then."
+msgstr "Domeniul {domain} indică un server pentru configurarea automată Exchange (Autodiscover), deci pare un cont de server Exchange. Introduceți parola și apăsați Conectare: Corre caută serverul și verifică contul. Nu se trimite nimic până atunci."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -15965,8 +16109,9 @@ msgstr "Lista de expeditori este plină: eliminați câțiva din Fișier › Op�
 
 #. what a command says
 #: crates/mobile/src/core.rs
-msgid "The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for MunkiMail let you clear what it keeps."
-msgstr ""
+#, fuzzy
+msgid "The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for Corre let you clear what it keeps."
+msgstr "Lista autentificărilor păstrate pe acest telefon era deteriorată, așa că unele autentificări mai vechi ar putea fi încă păstrate. Setările telefonului pentru Corre vă permit să ștergeți ce păstrează."
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -16090,13 +16235,15 @@ msgstr "Mesajul nu mai există"
 
 #. interface
 #: crates/ui-egui/src/send_later.rs
-msgid "The message waits in your Outbox, where you can change or cancel it. MunkiMail sends it at that time; if MunkiMail isn't running then, it goes the next time it runs."
-msgstr ""
+#, fuzzy
+msgid "The message waits in your Outbox, where you can change or cancel it. Corre sends it at that time; if Corre isn't running then, it goes the next time it runs."
+msgstr "Mesajul așteaptă în Mesaje de trimis, unde îl puteți schimba sau anula. Corre îl trimite la acea oră; dacă Corre nu rulează atunci, pleacă la următoarea rulare."
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
-msgid "The message was downloaded before MunkiMail kept the bytes it came as. Check Again downloads them."
-msgstr ""
+#, fuzzy
+msgid "The message was downloaded before Corre kept the bytes it came as. Check Again downloads them."
+msgstr "Mesajul a fost descărcat înainte ca Corre să păstreze octeții cu care a sosit. Verificare din nou îi descarcă."
 
 #. interface
 #: crates/ui-egui/src/opened_message.rs crates/ui-egui/src/windows.rs
@@ -16214,8 +16361,9 @@ msgstr "Portul; lăsați gol pentru cel obișnuit"
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
-msgid "The private key in this file isn't encrypted, so MunkiMail doesn't keep it: export it again with its key encrypted (AES), protected by a passphrase."
-msgstr ""
+#, fuzzy
+msgid "The private key in this file isn't encrypted, so Corre doesn't keep it: export it again with its key encrypted (AES), protected by a passphrase."
+msgstr "Cheia privată din acest fișier nu este criptată, deci Corre nu o păstrează: exportați-o din nou cu cheia criptată (AES), protejată de o frază de acces."
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
@@ -16267,8 +16415,9 @@ msgstr "Serviciul de rapoarte nu funcționează acum. Încercați din nou mai t�
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
-msgid "The report service's answer wasn't one MunkiMail understands, so the report may have arrived. Try again later, or open it on GitHub."
-msgstr ""
+#, fuzzy
+msgid "The report service's answer wasn't one Corre understands, so the report may have arrived. Try again later, or open it on GitHub."
+msgstr "Răspunsul serviciului de rapoarte nu este unul pe care Corre îl înțelege, deci raportul poate să fi ajuns. Încercați din nou mai târziu sau deschideți-l pe GitHub."
 
 #. interface
 #: crates/ui-egui/src/rule_sync.rs
@@ -16440,8 +16589,9 @@ msgstr "Serverul sau organizația nu a vrut să-și dea setările. Cereți admin
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
-msgid "The server sent the setup somewhere that isn't encrypted, which MunkiMail never follows. Type the server's address in Server settings."
-msgstr ""
+#, fuzzy
+msgid "The server sent the setup somewhere that isn't encrypted, which Corre never follows. Type the server's address in Server settings."
+msgstr "Serverul a trimis configurarea într-un loc necriptat, pe care Corre nu îl urmează niciodată. Scrieți adresa serverului în Setări server."
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -16493,18 +16643,21 @@ msgstr "Certificatul serverului s-a schimbat"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
-msgid "The server's certificate has expired, so MunkiMail won't connect to it. Ask your administrator to renew it."
-msgstr ""
+#, fuzzy
+msgid "The server's certificate has expired, so Corre won't connect to it. Ask your administrator to renew it."
+msgstr "Certificatul serverului a expirat, deci Corre nu se conectează la el. Cereți administratorului să-l reînnoiască."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
-msgid "The server's certificate is for another server's name, so MunkiMail won't connect to it. Check the address in Server settings."
-msgstr ""
+#, fuzzy
+msgid "The server's certificate is for another server's name, so Corre won't connect to it. Check the address in Server settings."
+msgstr "Certificatul serverului este pentru numele altui server, deci Corre nu se conectează la el. Verificați adresa în Setări server."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
-msgid "The server's certificate isn't valid yet, so MunkiMail won't connect to it. Check this computer's date and time, or ask your administrator."
-msgstr ""
+#, fuzzy
+msgid "The server's certificate isn't valid yet, so Corre won't connect to it. Check this computer's date and time, or ask your administrator."
+msgstr "Certificatul serverului nu este încă valabil, deci Corre nu se conectează la el. Verificați data și ora acestui computer sau întrebați administratorul."
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -16682,8 +16835,9 @@ msgstr "Spațiul pe care îl ocupă pe acest computer mesajele proprii ale dosar
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
-msgid "The switch of {account} to Microsoft Graph waits until MunkiMail can reach the server."
-msgstr ""
+#, fuzzy
+msgid "The switch of {account} to Microsoft Graph waits until Corre can reach the server."
+msgstr "Trecerea lui {account} la Microsoft Graph așteaptă până când Corre poate contacta serverul."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
@@ -16711,8 +16865,9 @@ msgstr "Depozitul de acreditări al sistemului: {key}"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
-msgid "The test appointment (\"MunkiMail connection check\", a year from today) could not be deleted: please delete it in the calendar. Nothing else was read or changed."
-msgstr ""
+#, fuzzy
+msgid "The test appointment (\"Corre connection check\", a year from today) could not be deleted: please delete it in the calendar. Nothing else was read or changed."
+msgstr "Programarea de test („Verificare conexiune Corre”, peste un an de azi) nu a putut fi ștearsă: ștergeți-o din calendar. Nimic altceva nu a fost citit sau modificat."
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -16824,8 +16979,9 @@ msgstr "Nu există un astfel de cont"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
-msgid "There's more in this Digital signature than MunkiMail checks for one message."
-msgstr ""
+#, fuzzy
+msgid "There's more in this Digital signature than Corre checks for one message."
+msgstr "Această semnătură digitală conține mai mult decât verifică Corre pentru un singur mesaj."
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
@@ -16931,8 +17087,9 @@ msgstr "Acest cont nu își păstrează regulile pe server"
 
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
-msgid "This account doesn't send mail from MunkiMail, so it can't unsubscribe by mail."
-msgstr ""
+#, fuzzy
+msgid "This account doesn't send mail from Corre, so it can't unsubscribe by mail."
+msgstr "Acest cont nu trimite e-mail din Corre, deci nu se poate dezabona prin e-mail."
 
 #. interface
 #: crates/ui-egui/src/approval.rs crates/ui-egui/src/calendar_sync.rs crates/ui-egui/src/favorites_sync.rs crates/ui-egui/src/lib.rs
@@ -16984,8 +17141,9 @@ msgstr "Acest cont nu mai folosește o parolă de aplicație"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "This account was added by a newer version of MunkiMail. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
-msgstr ""
+#, fuzzy
+msgid "This account was added by a newer version of Corre. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
+msgstr "Acest cont a fost adăugat de o versiune mai nouă a Corre. Această versiune îl păstrează cum este și nu trimite sau primește cu el: folosiți versiunea mai nouă pentru asta și pentru modificarea setărilor."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -17001,8 +17159,9 @@ msgstr "Acest cont a fost eliminat cât timp conectarea Google era deschisă"
 
 #. what a command says
 #: crates/engine/src/cmd/folder.rs
-msgid "This account's Favorites come from Outlook and are changed there (File › Options can show the ones kept in MunkiMail instead)"
-msgstr ""
+#, fuzzy
+msgid "This account's Favorites come from Outlook and are changed there (File › Options can show the ones kept in Corre instead)"
+msgstr "Favoritele acestui cont vin din Outlook și se modifică acolo (Fișier › Opțiuni poate afișa în schimb pe cele păstrate în Corre)"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -17156,8 +17315,9 @@ msgstr "Acest calendar nu este încă conectat la contul dvs. Ce se schimbă în
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
-msgid "This certificate's key is of a kind MunkiMail doesn't use: only ECDSA on P-256 or P-384 is imported here."
-msgstr ""
+#, fuzzy
+msgid "This certificate's key is of a kind Corre doesn't use: only ECDSA on P-256 or P-384 is imported here."
+msgstr "Cheia acestui certificat este de un tip pe care Corre nu îl folosește: aici se importă doar ECDSA pe P-256 sau P-384."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -17191,8 +17351,9 @@ msgstr "Acest contact va fi șters definitiv."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
-msgid "This copy of MunkiMail doesn't update itself."
-msgstr ""
+#, fuzzy
+msgid "This copy of Corre doesn't update itself."
+msgstr "Această copie a Corre nu se actualizează singură."
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -17334,13 +17495,15 @@ msgstr "Este vorba doar despre apariția din {day}."
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
-msgid "This is an RSA certificate, which MunkiMail doesn't use by itself on this system: put it on a smartcard or token (PKCS#11), where MunkiMail finds it."
-msgstr ""
+#, fuzzy
+msgid "This is an RSA certificate, which Corre doesn't use by itself on this system: put it on a smartcard or token (PKCS#11), where Corre finds it."
+msgstr "Acesta este un certificat RSA, pe care Corre nu îl folosește singur pe acest sistem: puneți-l pe un smartcard sau token (PKCS#11), unde îl găsește Corre."
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
-msgid "This is an RSA key, which MunkiMail doesn't use by itself: keep it in GnuPG, whose agent MunkiMail signs with, and leave it out of here."
-msgstr ""
+#, fuzzy
+msgid "This is an RSA key, which Corre doesn't use by itself: keep it in GnuPG, whose agent Corre signs with, and leave it out of here."
+msgstr "Aceasta este o cheie RSA, pe care Corre nu o folosește singur: păstrați-o în GnuPG, cu al cărui agent semnează Corre, și nu o adăugați aici."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -17392,13 +17555,15 @@ msgstr "Această cheie nu poate crea semnături digitale: niciuna dintre cheile 
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
-msgid "This key has no passphrase, so MunkiMail doesn't keep it. Add one in GnuPG (gpg --edit-key <key>, then passwd) and import it again."
-msgstr ""
+#, fuzzy
+msgid "This key has no passphrase, so Corre doesn't keep it. Add one in GnuPG (gpg --edit-key <key>, then passwd) and import it again."
+msgstr "Această cheie nu are frază de acces, deci Corre nu o păstrează. Adăugați una în GnuPG (gpg --edit-key <cheie>, apoi passwd) și importați-o din nou."
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
-msgid "This key signs with an algorithm MunkiMail doesn't use: only Ed25519 and ECDSA keys are imported here."
-msgstr ""
+#, fuzzy
+msgid "This key signs with an algorithm Corre doesn't use: only Ed25519 and ECDSA keys are imported here."
+msgstr "Această cheie semnează cu un algoritm pe care Corre nu îl folosește: aici se importă doar chei Ed25519 și ECDSA."
 
 #. what a command says
 #: crates/mobile/src/sync.rs
@@ -17630,8 +17795,9 @@ msgstr "Acest mesaj nu este încă pe acest computer. Se va descărca atunci câ
 
 #. interface
 #: crates/ui-egui/src/reading/warnings.rs
-msgid "This message lays itself out in more ways than MunkiMail could check, so a link in one of them may go somewhere other than its text says."
-msgstr ""
+#, fuzzy
+msgid "This message lays itself out in more ways than Corre could check, so a link in one of them may go somewhere other than its text says."
+msgstr "Acest mesaj se poate așeza în mai multe feluri decât a putut verifica Corre, deci un link din unul dintre ele poate duce în altă parte decât spune textul lui."
 
 #. interface
 #: crates/ui-egui/src/reading/warnings.rs
@@ -17707,8 +17873,9 @@ msgstr "Această imagine a fost descărcată, dar nu poate fi afișată."
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "This removes everything MunkiMail keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
-msgstr ""
+#, fuzzy
+msgid "This removes everything Corre keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
+msgstr "Aceasta elimină tot ce păstrează Corre pe acest computer: e-mailurile, atașamentele, contactele, calendarul și setările tuturor conturilor, conectările memorate în depozitul de acreditări al sistemului, imaginile descărcate, atașamentele deschise și jurnalele."
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
@@ -17718,8 +17885,9 @@ msgstr "Acest raport este prea lung pentru a fi trimis: scurtați ce ați scris 
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "This rule can't be kept on the server: {why}. It runs on this computer, while MunkiMail is open."
-msgstr ""
+#, fuzzy
+msgid "This rule can't be kept on the server: {why}. It runs on this computer, while Corre is open."
+msgstr "Această regulă nu poate fi păstrată pe server: {why}. Rulează pe acest computer, cât timp Corre e deschis."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs
@@ -17753,8 +17921,9 @@ msgstr "Această sincronizare necesită aproximativ {needed}. Acest telefon are 
 
 #. interface
 #: crates/ui-egui/src/security.rs
-msgid "This system has no place MunkiMail knows for S/MIME certificates with a private key."
-msgstr ""
+#, fuzzy
+msgid "This system has no place Corre knows for S/MIME certificates with a private key."
+msgstr "Acest sistem nu are un loc cunoscut de Corre pentru certificatele S/MIME cu cheie privată."
 
 #. what a command says
 #: crates/engine/src/cmd/remote.rs
@@ -17910,35 +18079,51 @@ msgstr "Ca să adăugați altă adresă Google, reveniți și începeți o confi
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
+#, fuzzy
 msgid ""
-"To answer or send meetings from {address}, MunkiMail needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n"
+"To answer or send meetings from {address}, Corre needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Whether the answer goes as {address} or on its behalf is your organisation's choice. Until you allow it, the answer waits on this computer, and nothing is sent from your own address."
 msgstr ""
+"Ca să răspundă la întâlniri sau să le trimită din {address}, Corre are nevoie de permisiunea dvs. de a trimite din cutii poștale partajate. Pagina Microsoft se deschide în browser ca să vă întrebe, o singură dată.\n"
+"\n"
+"Dacă răspunsul pleacă ca {address} sau în numele ei decide organizația dvs. Până permiteți, răspunsul așteaptă pe acest computer și nu se trimite nimic de la propria dvs. adresă."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgid ""
-"To change the automatic replies of {address}, MunkiMail needs your permission to change your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
+"To change the automatic replies of {address}, Corre needs your permission to change your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
-"MunkiMail changes only your automatic replies and the rules of your Inbox with it, never your categories or working hours. Reading your automatic replies doesn't need it."
+"Corre changes only your automatic replies and the rules of your Inbox with it, never your categories or working hours. Reading your automatic replies doesn't need it."
 msgstr ""
+"Ca să modifice răspunsurile automate ale {address}, Corre are nevoie de permisiunea dvs. de a modifica setările cutiei poștale. Pagina Microsoft se deschide în browser ca să vă întrebe, o singură dată.\n"
+"\n"
+"Corre modifică astfel doar răspunsurile automate și regulile dosarului Mesaje primite, niciodată categoriile sau programul de lucru. Pentru citirea răspunsurilor automate nu e nevoie."
 
 #. interface
 #: crates/ui-egui/src/rule_sync.rs
+#, fuzzy
 msgid ""
-"To keep the rules of {address} on its server, where they run even while MunkiMail is closed and show in Outlook on the web and on your phone, MunkiMail needs your permission to change your mailbox settings, where Microsoft keeps the rules. Microsoft's page opens in your browser to ask you, once.\n"
+"To keep the rules of {address} on its server, where they run even while Corre is closed and show in Outlook on the web and on your phone, Corre needs your permission to change your mailbox settings, where Microsoft keeps the rules. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, your rules stay on this computer and nothing of them is sent to Microsoft."
 msgstr ""
+"Ca să păstreze regulile lui {address} pe server, unde rulează chiar și când Corre e închis și apar în Outlook pe web și pe telefon, Corre are nevoie de permisiunea dvs. de a modifica setările cutiei poștale, unde Microsoft păstrează regulile. Pagina Microsoft se deschide în browser ca să vă întrebe, o singură dată.\n"
+"\n"
+"Până permiteți, regulile rămân pe acest computer și nu se trimite nimic din ele către Microsoft."
 
 #. interface
 #: crates/ui-egui/src/task_sync.rs
+#, fuzzy
 msgid ""
-"To keep the tasks of {address} in step with Microsoft To Do, MunkiMail needs your permission to read and change your To Do lists and tasks. Microsoft's page opens in your browser to ask you, once.\n"
+"To keep the tasks of {address} in step with Microsoft To Do, Corre needs your permission to read and change your To Do lists and tasks. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, tasks stay on this computer and nothing of them is sent to Microsoft."
 msgstr ""
+"Ca să sincronizeze sarcinile lui {address} cu Microsoft To Do, Corre are nevoie de permisiunea dvs. de a citi și modifica listele și sarcinile To Do. Pagina Microsoft se deschide în browser ca să vă întrebe, o singură dată.\n"
+"\n"
+"Până permiteți, sarcinile rămân pe acest computer și nu se trimite nimic din ele către Microsoft."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MailListModel.kt
@@ -17948,27 +18133,39 @@ msgstr "Mie"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
+#, fuzzy
 msgid ""
-"To open other people's calendars, MunkiMail needs your permission to read the calendars people share with you. Microsoft's page opens in your browser to ask you, once.\n"
+"To open other people's calendars, Corre needs your permission to read the calendars people share with you. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "What you open is kept on this computer only: it doesn't appear in Outlook or on your other devices."
 msgstr ""
+"Ca să deschidă calendarele altor persoane, Corre are nevoie de permisiunea dvs. de a citi calendarele pe care vi le partajează alții. Pagina Microsoft se deschide în browser ca să vă întrebe, o singură dată.\n"
+"\n"
+"Ce deschideți se păstrează doar pe acest computer: nu apare în Outlook sau pe celelalte dispozitive."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
+#, fuzzy
 msgid ""
-"To send from {address}, MunkiMail needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n"
+"To send from {address}, Corre needs your permission to send from shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Whether your mail goes as {address} or on its behalf is your organisation's choice. Until you allow it, the mail waits in its Outbox, and nothing is sent from your own address."
 msgstr ""
+"Ca să trimită din {address}, Corre are nevoie de permisiunea dvs. de a trimite din cutii poștale partajate. Pagina Microsoft se deschide în browser ca să vă întrebe, o singură dată.\n"
+"\n"
+"Dacă e-mailul pleacă ca {address} sau în numele ei decide organizația dvs. Până permiteți, e-mailul așteaptă în Mesaje de trimis și nu se trimite nimic de la propria dvs. adresă."
 
 #. interface
 #: crates/ui-egui/src/shared_calendars.rs
+#, fuzzy
 msgid ""
-"To show the calendars of {address}, MunkiMail needs your permission to read the calendars of shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n"
+"To show the calendars of {address}, Corre needs your permission to read the calendars of shared mailboxes. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "What you may see of a calendar is for its owner and your organisation to decide: this changes nothing about that. Until you allow it, nothing of {address}'s calendars is read."
 msgstr ""
+"Ca să afișeze calendarele lui {address}, Corre are nevoie de permisiunea dvs. de a citi calendarele cutiilor poștale partajate. Pagina Microsoft se deschide în browser ca să vă întrebe, o singură dată.\n"
+"\n"
+"Ce puteți vedea dintr-un calendar decid proprietarul lui și organizația dvs.: asta nu schimbă nimic din aceasta. Până permiteți, nu se citește nimic din calendarele lui {address}."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -18187,13 +18384,15 @@ msgstr "Scrieți ce vreți să faceți"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "Type your address. MunkiMail finds your mail servers and how you sign in."
-msgstr ""
+#, fuzzy
+msgid "Type your address. Corre finds your mail servers and how you sign in."
+msgstr "Scrieți adresa dvs. Corre găsește serverele de e-mail și modul de conectare."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "Type your e-mail address and MunkiMail finds the rest: Microsoft 365, Outlook.com, Google and other providers, or a mailbox on this device only"
-msgstr ""
+#, fuzzy
+msgid "Type your e-mail address and Corre finds the rest: Microsoft 365, Outlook.com, Google and other providers, or a mailbox on this device only"
+msgstr "Scrieți adresa de e-mail și Corre găsește restul: Microsoft 365, Outlook.com, Google și alți furnizori sau o cutie poștală doar pe acest dispozitiv"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -18497,8 +18696,9 @@ msgstr "Folosiți setarea sistemului"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "Use system setting follows Animation effects in Windows' settings. Where MunkiMail can't read the system's setting yet, animations play until you choose Never play."
-msgstr ""
+#, fuzzy
+msgid "Use system setting follows Animation effects in Windows' settings. Where Corre can't read the system's setting yet, animations play until you choose Never play."
+msgstr "„Folosiți setarea sistemului” urmează efectele de animație din setările Windows. Acolo unde Corre nu poate citi încă setarea sistemului, animațiile se redau până când alegeți „Nu redați niciodată”."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -18652,8 +18852,9 @@ msgstr "În așteptare"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "Waiting for MunkiMail's Google registration"
-msgstr ""
+#, fuzzy
+msgid "Waiting for Corre's Google registration"
+msgstr "Se așteaptă înregistrarea Google a Corre"
 
 #. interface
 #: crates/ui-egui/src/approval.rs
@@ -18759,8 +18960,9 @@ msgstr "Ce li se cere invitaților decide organizatorul."
 
 #. command label
 #: crates/ui-egui/src/lib.rs
-msgid "What to Do When Your Organisation Has to Approve MunkiMail"
-msgstr ""
+#, fuzzy
+msgid "What to Do When Your Organisation Has to Approve Corre"
+msgstr "Ce trebuie făcut când organizația dvs. trebuie să aprobe Corre"
 
 #. android, interface, name
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt crates/engine/src/sync_driver/favorites.rs crates/ui-egui/src/account_setup/help.rs
@@ -18850,8 +19052,9 @@ msgstr "Unde"
 
 #. interface
 #: crates/ui-egui/src/security.rs
-msgid "Where the card says the key is: MunkiMail doesn't fetch it."
-msgstr ""
+#, fuzzy
+msgid "Where the card says the key is: Corre doesn't fetch it."
+msgstr "Acolo unde spune fișa că se află cheia: Corre nu o preia."
 
 #. interface
 #: crates/ui-egui/src/merge_contacts.rs
@@ -18867,8 +19070,9 @@ msgstr "Dacă are loc online decide organizatorul."
 
 #. interface
 #: crates/ui-egui/src/security.rs
-msgid "Which keys your GnuPG trusts fully, last read: {when}. It is read again when MunkiMail comes back to the front, and by Refresh."
-msgstr ""
+#, fuzzy
+msgid "Which keys your GnuPG trusts fully, last read: {when}. It is read again when Corre comes back to the front, and by Refresh."
+msgstr "Cheile în care GnuPG are încredere deplină, citite ultima dată: {when}. Se citesc din nou când Corre revine în față și la Reîmprospătare."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -18908,13 +19112,15 @@ msgstr "Depozitul de certificate Windows"
 
 #. interface
 #: crates/ui-egui/src/security.rs
-msgid "Windows keeps the certificate and its private key in your certificate store, and asks you before MunkiMail uses it."
-msgstr ""
+#, fuzzy
+msgid "Windows keeps the certificate and its private key in your certificate store, and asks you before Corre uses it."
+msgstr "Windows păstrează certificatul și cheia lui privată în depozitul dvs. de certificate și vă întreabă înainte ca Corre să le folosească."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
-msgid "Without this, the calendar uses the working hours your Microsoft 365 mailbox has, once MunkiMail may read them. The ones above are used until then."
-msgstr ""
+#, fuzzy
+msgid "Without this, the calendar uses the working hours your Microsoft 365 mailbox has, once Corre may read them. The ones above are used until then."
+msgstr "Fără aceasta, calendarul folosește programul de lucru al cutiei poștale Microsoft 365, după ce Corre are voie să-l citească. Până atunci se folosește cel de mai sus."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -19151,8 +19357,9 @@ msgstr "Ați marcat această cheie ca verificată."
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
-msgid "You may be asked to sign in with Microsoft again, to let MunkiMail read and change your mail there."
-msgstr ""
+#, fuzzy
+msgid "You may be asked to sign in with Microsoft again, to let Corre read and change your mail there."
+msgstr "Vi se poate cere să vă conectați din nou cu Microsoft, ca Corre să vă poată citi și modifica e-mailurile acolo."
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
@@ -19246,8 +19453,9 @@ msgstr "DNS-ul domeniului dvs. nu a putut fi interogat. Verificați conexiunea l
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
-msgid "Your domain's DNS names no server for automatic setup. MunkiMail still tries the usual places for your address."
-msgstr ""
+#, fuzzy
+msgid "Your domain's DNS names no server for automatic setup. Corre still tries the usual places for your address."
+msgstr "DNS-ul domeniului dvs. nu indică niciun server pentru configurarea automată. Corre încearcă totuși locurile obișnuite pentru adresa dvs."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -19257,8 +19465,9 @@ msgstr "DNS-ul domeniului dvs. indică numele autodiscover către {host}, dar nu
 
 #. interface
 #: crates/ui-egui/src/security.rs
-msgid "Your keychain keeps the certificate and its private key, and macOS asks you before MunkiMail uses it."
-msgstr ""
+#, fuzzy
+msgid "Your keychain keeps the certificate and its private key, and macOS asks you before Corre uses it."
+msgstr "Keychain păstrează certificatul și cheia lui privată, iar macOS vă întreabă înainte ca Corre să le folosească."
 
 #. what a command says
 #: crates/mobile/src/sync.rs
@@ -19286,8 +19495,9 @@ msgstr "Serverul de e-mail a verificat de unde a venit acest mesaj și verificar
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
-msgid "Your mail server didn't confirm that this message came from {sender}, so MunkiMail won't remember them: a sender's address can be faked."
-msgstr ""
+#, fuzzy
+msgid "Your mail server didn't confirm that this message came from {sender}, so Corre won't remember them: a sender's address can be faked."
+msgstr "Serverul dvs. de e-mail nu a confirmat că acest mesaj provine de la {sender}, deci Corre nu îl va memora: adresa unui expeditor poate fi falsificată."
 
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
@@ -19332,65 +19542,76 @@ msgid "Your name"
 msgstr "Numele dvs."
 
 #. interface
+#: crates/ui-egui/src/rule_sync.rs
+#, fuzzy
+msgid "Your organisation doesn't allow Corre to keep rules on the server"
+msgstr "Organizația dvs. nu permite ca Corre să păstreze reguli pe server"
+
+#. interface
+#: crates/ui-egui/src/task_sync.rs
+#, fuzzy
+msgid "Your organisation doesn't allow Corre to keep tasks in step with Microsoft To Do"
+msgstr "Organizația dvs. nu permite ca Corre să sincronizeze sarcinile cu Microsoft To Do"
+
+#. interface
+#: crates/ui-egui/src/shared_calendars.rs
+#, fuzzy
+msgid "Your organisation doesn't allow Corre to read shared mailboxes' calendars"
+msgstr "Organizația dvs. nu permite ca Corre să citească calendarele cutiilor poștale partajate"
+
+#. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
 msgid "Your organisation doesn't allow Exchange Web Services for this account. Ask your administrator."
 msgstr "Organizația dvs. nu permite Exchange Web Services pentru acest cont. Întrebați administratorul."
 
 #. interface
-#: crates/ui-egui/src/rule_sync.rs
-msgid "Your organisation doesn't allow MunkiMail to keep rules on the server"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/task_sync.rs
-msgid "Your organisation doesn't allow MunkiMail to keep tasks in step with Microsoft To Do"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/shared_calendars.rs
-msgid "Your organisation doesn't allow MunkiMail to read shared mailboxes' calendars"
-msgstr ""
+#: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
+msgid "Your organisation doesn't let Corre change automatic replies"
+msgstr "Organizația dvs. nu permite ca Corre să modifice răspunsurile automate"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
-msgid "Your organisation doesn't let MunkiMail change automatic replies"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/auto_replies.rs
-msgid "Your organisation doesn't let MunkiMail change your automatic replies. Ask your administrator."
-msgstr ""
+#, fuzzy
+msgid "Your organisation doesn't let Corre change your automatic replies. Ask your administrator."
+msgstr "Organizația dvs. nu permite ca Corre să vă modifice răspunsurile automate. Întrebați administratorul."
 
 #. interface
 #: crates/ui-egui/src/approval.rs
-msgid "Your organisation has approved MunkiMail"
-msgstr ""
+#, fuzzy
+msgid "Your organisation has approved Corre"
+msgstr "Organizația dvs. a aprobat Corre"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "Your organisation has approved MunkiMail. Now sign in with your own account."
-msgstr ""
+#, fuzzy
+msgid "Your organisation has approved Corre. Now sign in with your own account."
+msgstr "Organizația dvs. a aprobat Corre. Acum conectați-vă cu propriul cont."
 
 #. what a command says
 #: crates/mobile/src/sync_api.rs
-msgid "Your organisation has to approve MunkiMail before you can sign in. Ask an administrator."
-msgstr ""
+#, fuzzy
+msgid "Your organisation has to approve Corre before you can sign in. Ask an administrator."
+msgstr "Organizația dvs. trebuie să aprobe Corre înainte de a vă putea autentifica. Cereți unui administrator."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "Your organisation has to approve MunkiMail first"
-msgstr ""
+#, fuzzy
+msgid "Your organisation has to approve Corre first"
+msgstr "Organizația dvs. trebuie întâi să aprobe Corre"
 
 #. interface
 #: crates/ui-egui/src/nav.rs
-msgid "Your organisation keeps this permission for its administrators to give. Once one of them has approved it, choose it again here. Until then the Favorites kept in MunkiMail are shown."
-msgstr ""
+#, fuzzy
+msgid "Your organisation keeps this permission for its administrators to give. Once one of them has approved it, choose it again here. Until then the Favorites kept in Corre are shown."
+msgstr "Organizația dvs. lasă această permisiune în grija administratorilor. După ce unul dintre ei a aprobat-o, alegeți-o din nou aici. Până atunci se afișează favoritele păstrate în Corre."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "Your organisation lets only an administrator approve a new program, and none has approved MunkiMail yet. Nothing is wrong with your account or your password."
-msgstr ""
+#, fuzzy
+msgid "Your organisation lets only an administrator approve a new program, and none has approved Corre yet. Nothing is wrong with your account or your password."
+msgstr "Organizația dvs. permite doar unui administrator să aprobe un program nou, iar niciunul nu a aprobat încă Corre. Contul și parola dvs. sunt în regulă."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -19418,8 +19639,9 @@ msgstr "Organizația dvs. permite în acest caz doar unui administrator să apro
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
-msgid "Your organisation's administrator has to approve MunkiMail changing automatic replies once: File › Info"
-msgstr ""
+#, fuzzy
+msgid "Your organisation's administrator has to approve Corre changing automatic replies once: File › Info"
+msgstr "Administratorul organizației trebuie să aprobe o dată ca Corre să modifice răspunsurile automate: Fișier › Informații"
 
 #. interface
 #: crates/ui-egui/src/rule_sync.rs
@@ -19471,8 +19693,9 @@ msgstr "Regulile organizației dvs. nu permit aceasta pentru contul dvs. Aceasta
 
 #. interface
 #: crates/ui-egui/src/security.rs
-msgid "Your own certificates and keys are used by MunkiMail's desktop program: here Digital signatures are checked, and nothing is signed or decrypted."
-msgstr ""
+#, fuzzy
+msgid "Your own certificates and keys are used by Corre's desktop program: here Digital signatures are checked, and nothing is signed or decrypted."
+msgstr "Certificatele și cheile dvs. sunt folosite de programul desktop Corre: aici se verifică semnăturile digitale și nu se semnează sau decriptează nimic."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -19965,8 +20188,9 @@ msgstr "colectat din e-mailuri"
 
 #. why a command can't run
 #: crates/engine/src/gmail.rs
-msgid "comes once Google has reviewed MunkiMail"
-msgstr ""
+#, fuzzy
+msgid "comes once Google has reviewed Corre"
+msgstr "vine după ce Google analizează Corre"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/lib.rs
@@ -20157,13 +20381,15 @@ msgstr "este în afara dosarului care se golește: lăsat neatins"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "is part of a mailbox you opened from outside MunkiMail's own folder: it is yours and was not touched"
-msgstr ""
+#, fuzzy
+msgid "is part of a mailbox you opened from outside Corre's own folder: it is yours and was not touched"
+msgstr "face parte dintr-o cutie poștală deschisă din afara dosarului propriu al Corre: este a dvs. și nu a fost atinsă"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "isn't a folder MunkiMail keeps its data in: left alone"
-msgstr ""
+#, fuzzy
+msgid "isn't a folder Corre keeps its data in: left alone"
+msgstr "nu este un dosar în care Corre își păstrează datele: lăsat neatins"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -20977,8 +21203,9 @@ msgstr "aceasta nu este parola acestui fișier .pst: nu s-a importat nimic"
 
 #. interface
 #: crates/ui-egui/src
-msgid "that mailbox is open in another MunkiMail window; close it there first"
-msgstr ""
+#, fuzzy
+msgid "that mailbox is open in another Corre window; close it there first"
+msgstr "acea cutie poștală este deschisă în altă fereastră Corre; închideți-o întâi acolo"
 
 #. what a command says
 #: crates/engine/src/cmd/compose.rs
@@ -21540,8 +21767,9 @@ msgstr "serverul a acceptat o parolă care nu a fost trimisă"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
-msgid "the server and MunkiMail found no encryption in common; often the server offers only older encryption (CBC suites) that MunkiMail doesn't use, and its administrator can turn on the AES-GCM suites"
-msgstr ""
+#, fuzzy
+msgid "the server and Corre found no encryption in common; often the server offers only older encryption (CBC suites) that Corre doesn't use, and its administrator can turn on the AES-GCM suites"
+msgstr "serverul și Corre nu au găsit nicio criptare comună; adesea serverul oferă doar criptare mai veche (suite CBC) pe care Corre nu o folosește, iar administratorul lui poate activa suitele AES-GCM"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/imap/idle.rs crates/proto/src/imap/mod.rs crates/proto/src/imap/status.rs
@@ -21707,8 +21935,9 @@ msgstr "serverul nu oferă nicio metodă de conectare cu token de acces"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
-msgid "the server offers only older encryption (CBC suites) that MunkiMail doesn't use; its administrator can turn on the AES-GCM suites"
-msgstr ""
+#, fuzzy
+msgid "the server offers only older encryption (CBC suites) that Corre doesn't use; its administrator can turn on the AES-GCM suites"
+msgstr "serverul oferă doar criptare mai veche (suite CBC) pe care Corre nu o folosește; administratorul lui poate activa suitele AES-GCM"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
@@ -21784,13 +22013,15 @@ msgstr "serverul a trimis prea mult ca răspuns la o singură comandă"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/imap/mod.rs
-msgid "the server sent {claimed} bytes in one piece, more than the {mb} MB MunkiMail accepts"
-msgstr ""
+#, fuzzy
+msgid "the server sent {claimed} bytes in one piece, more than the {mb} MB Corre accepts"
+msgstr "serverul a trimis {claimed} octeți dintr-o bucată, mai mult decât cei {mb} MB acceptați de Corre"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/line.rs
-msgid "the server sent {n} bytes in one piece, more than MunkiMail accepts"
-msgstr ""
+#, fuzzy
+msgid "the server sent {n} bytes in one piece, more than Corre accepts"
+msgstr "serverul a trimis {n} octeți dintr-o bucată, mai mult decât acceptă Corre"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
@@ -22298,26 +22529,29 @@ msgstr "care își trimite e-mailurile: trimiteți acest mesaj din alt cont sau 
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgctxt "why automatic replies weren't changed"
+msgid "Corre needs your permission first (File › Info › Ask again)."
+msgstr "Corre are nevoie întâi de permisiunea dvs. (Fișier › Informații › Întrebați din nou)."
+
+#. interface
+#: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
+msgctxt "why automatic replies weren't changed"
+msgid "Corre wasn't allowed to change them."
+msgstr "Corre nu a avut voie să le modifice."
+
+#. interface
+#: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
+msgctxt "why automatic replies weren't changed"
 msgid "Microsoft no longer takes your sign-in."
 msgstr "Microsoft nu mai acceptă conectarea dvs."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgctxt "why automatic replies weren't changed"
-msgid "MunkiMail needs your permission first (File › Info › Ask again)."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/auto_replies.rs
-msgctxt "why automatic replies weren't changed"
-msgid "MunkiMail wasn't allowed to change them."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/auto_replies.rs
-msgctxt "why automatic replies weren't changed"
-msgid "sign in again to let MunkiMail read them (File › Info)."
-msgstr ""
+msgid "sign in again to let Corre read them (File › Info)."
+msgstr "conectați-vă din nou ca Corre să le poată citi (Fișier › Informații)."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -22328,9 +22562,10 @@ msgstr "lucrați offline."
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
 msgctxt "why automatic replies weren't changed"
-msgid "your organisation doesn't let MunkiMail change them."
-msgstr ""
+msgid "your organisation doesn't let Corre change them."
+msgstr "organizația dvs. nu permite ca Corre să le modifice."
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
@@ -22341,15 +22576,17 @@ msgstr "niciun serviciu de notificări nu răspunde pe acest desktop."
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
+#, fuzzy
 msgctxt "why desktop alerts can't be shown"
-msgid "this copy doesn't run from the MunkiMail app."
-msgstr ""
+msgid "this copy doesn't run from the Corre app."
+msgstr "această copie nu rulează din aplicația Corre."
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
+#, fuzzy
 msgctxt "why desktop alerts can't be shown"
-msgid "this copy of MunkiMail wasn't installed with its installer (.msi), so Windows doesn't know it."
-msgstr ""
+msgid "this copy of Corre wasn't installed with its installer (.msi), so Windows doesn't know it."
+msgstr "această copie a Corre nu a fost instalată cu programul de instalare (.msi), deci Windows nu o cunoaște."
 
 #. interface
 #: crates/ui-egui/src/send_later.rs
@@ -22383,8 +22620,9 @@ msgstr "{account} nu a putut trece la Microsoft Graph: {why}"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
-msgid "{account} is switching to Microsoft Graph, but MunkiMail can't reach its IMAP server to send what is waiting there first."
-msgstr ""
+#, fuzzy
+msgid "{account} is switching to Microsoft Graph, but Corre can't reach its IMAP server to send what is waiting there first."
+msgstr "{account} trece la Microsoft Graph, dar Corre nu poate contacta serverul IMAP pentru a trimite întâi ce așteaptă acolo."
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
@@ -22661,8 +22899,9 @@ msgstr "{large} mesaje mari se descarcă la deschidere"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
-msgid "{line} · MunkiMail may change them"
-msgstr ""
+#, fuzzy
+msgid "{line} · Corre may change them"
+msgstr "{line} · Corre le poate modifica"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -22839,6 +23078,12 @@ msgid "{name} is the name of someone you know, but this message came from {real}
 msgstr "{name} este numele cuiva pe care îl cunoașteți, dar acest mesaj a venit de la {real}, care nu este una dintre adresele acelei persoane."
 
 #. what a command says
+#: crates/engine/src/cmd/file.rs
+#, fuzzy
+msgid "{name} isn't a Corre mailbox"
+msgstr "{name} nu este o cutie poștală Corre"
+
+#. what a command says
 #: crates/engine/src/cmd/graph_switch.rs
 #, fuzzy
 msgid "{name} isn't a Microsoft account kept in step by IMAP"
@@ -22849,11 +23094,6 @@ msgstr "{name} nu este un cont Microsoft sincronizat prin IMAP"
 #, fuzzy
 msgid "{name} isn't a Microsoft or Exchange server account"
 msgstr "{name} nu este un cont Microsoft sau de server Exchange"
-
-#. what a command says
-#: crates/engine/src/cmd/file.rs
-msgid "{name} isn't a MunkiMail mailbox"
-msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/file.rs
@@ -22983,8 +23223,9 @@ msgstr "{name}: nu este un fișier de mesaj"
 
 #. what a command says
 #: crates/engine/src/io.rs
-msgid "{name}: not a message, calendar or contact file MunkiMail reads"
-msgstr ""
+#, fuzzy
+msgid "{name}: not a message, calendar or contact file Corre reads"
+msgstr "{name}: nu este un fișier de mesaj, calendar sau contact pe care îl citește Corre"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -23864,8 +24105,8 @@ msgstr[2] "{n} de rezultate în {scope}"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "{n} rule deleted here is still on the server until MunkiMail may change the server's rules (File › Info › Ask again)."
-msgid_plural "{n} rules deleted here are still on the server until MunkiMail may change the server's rules (File › Info › Ask again)."
+msgid "{n} rule deleted here is still on the server until Corre may change the server's rules (File › Info › Ask again)."
+msgid_plural "{n} rules deleted here are still on the server until Corre may change the server's rules (File › Info › Ask again)."
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
@@ -24079,8 +24320,9 @@ msgstr "{said}; {left}{more}"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
-msgid "{saving} · MunkiMail closes when it is done"
-msgstr ""
+#, fuzzy
+msgid "{saving} · Corre closes when it is done"
+msgstr "{saving} · Corre se închide când termină"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -24174,8 +24416,9 @@ msgstr "{what} ({already})"
 
 #. what a command says
 #: crates/engine/src/cmd/account.rs
-msgid "{who} was added by a newer version of MunkiMail, {then}"
-msgstr ""
+#, fuzzy
+msgid "{who} was added by a newer version of Corre, {then}"
+msgstr "{who} a fost adăugat de o versiune mai nouă a Corre, {then}"
 
 #. interface
 #: crates/ui-egui/src/import_pst.rs
@@ -24185,8 +24428,9 @@ msgstr "{why} Ce a intrat înainte rămâne; importați din nou fișierul pentru
 
 #. interface
 #: crates/ui-egui/src/lib.rs
-msgid "{why}, so sign-ins aren't remembered: MunkiMail asks again each time it starts."
-msgstr ""
+#, fuzzy
+msgid "{why}, so sign-ins aren't remembered: Corre asks again each time it starts."
+msgstr "{why}, deci conectările nu sunt memorate: Corre întreabă din nou la fiecare pornire."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs

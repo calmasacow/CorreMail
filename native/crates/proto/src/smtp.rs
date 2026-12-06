@@ -230,7 +230,7 @@ impl<S: Read + Write> Smtp<S> {
             let reply = self.command(&format!("RCPT TO:<{rcpt}>"))?;
             if reply.class() != 2 {
                 let refused = match self.refused(&reply) {
-                    // (The address, then what the server said of it: no words of MunkiMail's to say.)
+                    // (The address, then what the server said of it: no words of Corre's to say.)
                     ProtoError::Rejected(text) => {
                         ProtoError::Rejected(Text::new("{rcpt}: {text}", vec![("rcpt", Arg::Plain(rcpt.to_string())), ("text", Arg::said(text))]))
                     }

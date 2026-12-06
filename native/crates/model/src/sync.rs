@@ -1225,7 +1225,7 @@ pub enum MessageChange {
         to_folder: Option<Id>,
     },
     /// The message was copied here into another folder of the account (`copy` is the copy here):
-    /// the server copies it, after giving the source MunkiMail's invisible marker of the value
+    /// the server copies it, after giving the source Corre's invisible marker of the value
     /// `marker`, by which a copy whose answer was lost is found (S21).
     #[serde(rename_all = "camelCase")]
     Copy {

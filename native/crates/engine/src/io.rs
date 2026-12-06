@@ -32,19 +32,19 @@ pub const MAILBOX_EXT: &str = "mailcraft";
 pub const INDEX_MAGIC: &[u8; 16] = b"MailCraft index\n";
 
 /// How every mailbox file that isn't JSON begins, whatever its form: format 3's
-/// [`INDEX_MAGIC`], and whatever a newer MunkiMail writes. A file that begins so but isn't a form
+/// [`INDEX_MAGIC`], and whatever a newer Corre writes. A file that begins so but isn't a form
 /// this program reads was written by a newer one, and is said to be.
 pub const FAMILY: &[u8] = b"MailCraft ";
 
-/// What the owner is told about a mailbox file of a form a newer MunkiMail writes.
-pub const NEWER: &str = "this mailbox was written by a newer MunkiMail";
+/// What the owner is told about a mailbox file of a form a newer Corre writes.
+pub const NEWER: &str = "this mailbox was written by a newer Corre";
 
 /// The message for a mailbox file that keeps its content in a folder beside it, read without it.
 const KEPT_BESIDE: &str = "this mailbox file keeps its messages' content in a folder beside it; open it where it is kept, or save it as one file first (File › Open & Export › Save Mailbox As)";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
-    /// A MunkiMail mailbox (`.mailcraft`: one JSON file, or a log of records with a content folder
+    /// A Corre mailbox (`.mailcraft`: one JSON file, or a log of records with a content folder
     /// beside it, `crate::store`).
     Mailbox,
     /// One Internet message.
@@ -119,11 +119,11 @@ pub fn read_mailbox(bytes: &[u8]) -> Result<Mailbox, String> {
     // built, and a file that would cost more memory than it may is refused before it does.)
     let budget = mailbox_budget();
     let mut mb: Mailbox = mailcraft_model::load_limit::read_json(bytes, &budget)
-        .map_err(|e| if let Some(why) = budget.spent() { why.to_string() } else { format!("this isn't a MunkiMail mailbox ({e})") })?;
+        .map_err(|e| if let Some(why) = budget.spent() { why.to_string() } else { format!("this isn't a Corre mailbox ({e})") })?;
     match mb.version {
         0 | 1 => {}
         2 => return Err(KEPT_BESIDE.into()),
-        newer => return Err(format!("this mailbox was written by a newer MunkiMail (format {newer})")),
+        newer => return Err(format!("this mailbox was written by a newer Corre (format {newer})")),
     }
     for line in mb.repair() {
         log::warn!("mailbox repaired: {line}");
@@ -374,7 +374,7 @@ fn file_sha256(bytes: &[u8]) -> Option<String> {
     }
 }
 
-/// A message file the system asked MunkiMail to open (a double click, a later start; #505):
+/// A message file the system asked Corre to open (a double click, a later start; #505):
 /// brought into the local folder Imported (never a server's folder, Drafts, the Outbox, Sent,
 /// Junk or Deleted Items), as a received message that is read, never a draft. Opened again, the
 /// same message (by its Message-ID in that folder, else by the file's SHA-256) is the one there,
@@ -461,7 +461,7 @@ fn kind_name(kind: AccountKind) -> &'static str {
         AccountKind::Microsoft => "a Microsoft account",
         AccountKind::Jmap => "a JMAP account",
         AccountKind::Exchange => "an Exchange server account",
-        AccountKind::Unknown => "an account of a newer MunkiMail",
+        AccountKind::Unknown => "an account of a newer Corre",
     }
 }
 
@@ -532,7 +532,7 @@ pub fn lands_in(mb: &mailcraft_model::Mailbox, aimed: Id) -> Lands {
 /// Bring a file's contents into the mailbox: messages go to `folder` (default: the folder in
 /// view, or the Inbox), events to a calendar on this computer (#1050), contacts and to-dos to their lists.
 pub fn import(s: &mut Session, name: &str, bytes: &[u8], folder: Option<Id>) -> Result<Value, CmdError> {
-    let format = Format::detect(name, bytes).ok_or_else(|| failed!("{name}: not a message, calendar or contact file MunkiMail reads", name))?;
+    let format = Format::detect(name, bytes).ok_or_else(|| failed!("{name}: not a message, calendar or contact file Corre reads", name))?;
     let folder = mail_aimed_at(&s.mailbox, s.view.folder, folder, matches!(format, Format::Eml | Format::Mbox))?;
     let now = s.now();
     match format {
