@@ -80,57 +80,6 @@ Right-click **YOUR SPACE** to choose **All** (combined mail) or a configured acc
 The filter applies to mailbox views, search and drafts; message actions retain the
 owning account. Clicking the heading also opens this menu for keyboard access.
 
-### Experimental GPUI application (development paused)
-
-Tauri is the primary interface for continued desktop/mobile development.
-The retained experimental native Rust interface is built with
-[Ely GPUI Components](https://github.com/ELY-Open-Source/Ely-GPUI-Components),
-pinned to `9efab23a1db2f54c327a150e6870db65e3a8adfd` and GPUI `0.3.11`.
-Rust 1.98 or newer is required.
-
-```sh
-cargo run -p corre-gpui
-```
-
-Launch opens the existing encrypted `mail.db` through the same backend and
-OS keyring used by the Tauri application. No data conversion is performed.
-Normal builds do not permit synthetic demo mode. Synthetic data is restricted
-to the explicit `ui-check` build below.
-
-The native interface includes account-scoped mail/search, multi-select sender routing,
-read status, Round2its/Asides, subject renaming and thread merging. Compose supports
-reply/forward, draft autosave, attachments and queued sending. Account connection,
-provider OAuth/sync, recovery decisions, calendar/contact editing and import/export,
-DAV sync/conflicts, RSVP, appearance/privacy preferences and opt-in AI use the same
-validated dispatcher as Tauri. Keyboard shortcuts: `c` compose, `/` search, `j`/`k`
-message navigation. Calendar times in the editor are UTC; all-day ends are exclusive.
-Recurring events remain read-only.
-
-HTML renders with native GPUI elements from backend-sanitized markup; browser CSS
-layout is not reproduced. Remote images require explicit consent. Provider sign-in,
-real mail delivery, DAV servers and OS file dialogs still need live integration
-verification. The Tauri application remains available during migration.
-
-```sh
-cargo test -p corre-gpui --locked
-cargo clippy -p corre-gpui --all-targets --features ui-check --locked -- -D warnings
-cargo run -p corre-gpui --features ui-check -- --demo --ui-check /tmp/corre-gpui-shots
-```
-
-The UI check requires a desktop display. It dispatches pointer events through
-Ely's native list, captures this app's frames where GPUI supports capture, then
-exits. GPUI's Linux backend currently reports capture unsupported; native event
-assertions still run there. Storage
-checks cover two accounts, aggregate paging, search and account ownership. Native
-workflow assertions cover draft autosave, calendar/contact create-delete, and
-preferences saving. Linux frame capture is unavailable; these checks do not
-provide visual screenshots.
-
-Ely is MIT licensed; its embedded Lucide icons are ISC licensed and its fonts
-use SIL OFL 1.1. Upstream notices remain in the pinned dependency: see
-[Ely LICENSE](https://github.com/ELY-Open-Source/Ely-GPUI-Components/blob/9efab23a1db2f54c327a150e6870db65e3a8adfd/LICENSE)
-and the font/icon notices in that source. Retain them with packaged builds.
-
 ### Connect accounts
 
 Use the desktop account form with your email, transport, server hosts/ports,

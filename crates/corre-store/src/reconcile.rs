@@ -1,8 +1,8 @@
 //! Server reconciliation checks pending edits while holding the write lock.
-use crate::{dest_str, Store};
+use crate::{Store, dest_str};
 use anyhow::Result;
 use corre_core::{AccountId, Destination};
-use rusqlite::{params, OptionalExtension, TransactionBehavior};
+use rusqlite::{OptionalExtension, TransactionBehavior, params};
 use std::collections::HashSet;
 
 #[derive(Debug, Clone)]
@@ -220,8 +220,8 @@ mod tests {
         assert!(!st.message(a, protected).unwrap().seen);
         assert_eq!(st.highest_modseq(a, "INBOX").unwrap(), Some(11));
         st.reset_folder(a, "INBOX").unwrap();
-        assert!(st
-            .search(
+        assert!(
+            st.search(
                 a,
                 &Query {
                     text: vec!["reconcileneedle".into()],
@@ -230,7 +230,8 @@ mod tests {
                 10
             )
             .unwrap()
-            .is_empty());
+            .is_empty()
+        );
     }
     #[test]
     fn reset_parks_only_old_folder_uid_operations_atomically() {

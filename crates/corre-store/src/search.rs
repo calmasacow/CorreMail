@@ -8,7 +8,7 @@ use anyhow::Result;
 use corre_core::{AccountId, Message, Query};
 use rusqlite::types::Value;
 
-use crate::{dest_str, row_to_message, Store};
+use crate::{Store, dest_str, row_to_message};
 
 impl Store {
     /// Run a parsed query, newest first.

@@ -1,8 +1,8 @@
 //! Build once, persist once, send the exact stored bytes.
-use anyhow::{ensure, Result};
-use corre_core::{compose::Draft, AccountId};
+use anyhow::{Result, ensure};
+use corre_core::{AccountId, compose::Draft};
 use corre_store::Store;
-use mail_builder::{headers::content_type::ContentType, MessageBuilder};
+use mail_builder::{MessageBuilder, headers::content_type::ContentType};
 
 fn mailbox(value: &str) -> Result<()> {
     // ponytail: ASCII dot-atom mailboxes only; add SMTPUTF8/quoted localparts
@@ -148,11 +148,13 @@ pub fn queue(
 pub fn reply(from: &str, original: &crate::parse::Parsed) -> Draft {
     Draft {
         from: from.into(),
-        to: vec![original
-            .reply_to
-            .as_ref()
-            .unwrap_or(&original.from)
-            .to_string()],
+        to: vec![
+            original
+                .reply_to
+                .as_ref()
+                .unwrap_or(&original.from)
+                .to_string(),
+        ],
         subject: if original.subject.to_ascii_lowercase().starts_with("re:") {
             original.subject.clone()
         } else {

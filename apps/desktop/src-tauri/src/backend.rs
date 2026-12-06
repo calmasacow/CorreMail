@@ -1,13 +1,67 @@
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{Context, Result, bail, ensure};
 use base64::Engine;
-use corre_core::{compose::Draft, query, triage::Stack, Address, Destination, SenderVerdict};
+use corre_core::{Address, Destination, SenderVerdict, compose::Draft, query, triage::Stack};
 use corre_store::{NewMessage, Store};
-use rusqlite::{params, OptionalExtension};
-use serde::{de::DeserializeOwned, Deserialize, Serialize};
-use serde_json::{json, Value};
+use rusqlite::{OptionalExtension, params};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
+use serde_json::{Value, json};
 use std::path::PathBuf;
 
 pub const SERVICE: &str = "com.corre.desktop";
+const LEGACY_SERVICE: &str = "com.munkimail.desktop";
+
+/// One-shot MunkiMail -> Corre upgrade. Copies keyring secrets first, then
+/// moves the data dir; any failure leaves the MunkiMail install untouched.
+/// Legacy secrets are kept so the old build still works if needed.
+/// ponytail: delete once no MunkiMail installs remain.
+pub fn migrate_legacy(dir: &std::path::Path) -> Result<bool> {
+    let legacy = dir.with_file_name(LEGACY_SERVICE);
+    if dir.join("mail.db").exists() || !legacy.join("mail.db").exists() {
+        return Ok(false);
+    }
+    let db_key = |d: &std::path::Path| format!("database:{}", d.join("mail.db").display());
+    let key = corre_auth::secret::get(LEGACY_SERVICE, &db_key(&legacy))?
+        .context("MunkiMail database key missing; unlock your keychain and retry")?;
+    let bytes: Vec<u8> = serde_json::from_str(&key)?;
+    let conn = rusqlite::Connection::open(legacy.join("mail.db"))?;
+    conn.pragma_update(
+        None,
+        "key",
+        bytes.iter().map(|b| format!("{b:02x}")).collect::<String>(),
+    )?;
+    let accounts = conn
+        .prepare("SELECT account, config FROM account_connections")?
+        .query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))?
+        .collect::<rusqlite::Result<Vec<_>>>()
+        .context("Cannot read MunkiMail database")?;
+    drop(conn);
+    let oauth = (
+        format!("{LEGACY_SERVICE}.oauth"),
+        format!("{SERVICE}.oauth"),
+    );
+    let plain = (LEGACY_SERVICE.to_owned(), SERVICE.to_owned());
+    corre_auth::secret::set(SERVICE, &db_key(dir), &key)?;
+    let mut copies = vec![
+        (&plain, "ai-key".to_owned()),
+        (&plain, "dav-password".to_owned()),
+    ];
+    for (id, config) in accounts {
+        let provider = serde_json::from_str::<AccountConfig>(&config)?.oauth_provider;
+        copies.push((&plain, format!("account-{id}")));
+        copies.push((&oauth, format!("{provider}:{id}")));
+    }
+    for ((from, to), name) in copies {
+        if let Some(secret) = corre_auth::secret::get(from, &name)? {
+            corre_auth::secret::set(to, &name, &secret)?;
+        }
+    }
+    if dir.exists() {
+        // Corre ran before without mail (caches only): keep it aside, not deleted.
+        std::fs::rename(dir, dir.with_file_name(format!("{SERVICE}.pre-migration")))?;
+    }
+    std::fs::rename(&legacy, dir)?;
+    Ok(true)
+}
 
 #[derive(Clone, Serialize, Deserialize)]
 pub struct AccountConfig {
@@ -428,7 +482,12 @@ impl Backend {
             config.transport == old.transport,
             "Changing transport requires a new account"
         );
-        ensure!(config.auth_kind==old.auth_kind && config.oauth_provider==old.oauth_provider && config.oauth_client_id==old.oauth_client_id,"Change authentication through provider sign-in; reconnect cannot replace OAuth identity settings");
+        ensure!(
+            config.auth_kind == old.auth_kind
+                && config.oauth_provider == old.oauth_provider
+                && config.oauth_client_id == old.oauth_client_id,
+            "Change authentication through provider sign-in; reconnect cannot replace OAuth identity settings"
+        );
         let password = p["password"].as_str().unwrap_or("");
         let tx = self.store.conn().unchecked_transaction()?;
         ensure!(
@@ -469,7 +528,9 @@ impl Backend {
             )
         } else {
             let filter=match view {"reply_later"=>"m.reply_later=1".to_string(),"set_aside"=>"m.set_aside=1".to_string(),"sent"=>"m.folder IN (SELECT json_extract(config,'$.sent_folder') FROM account_connections WHERE account=m.account)".to_string(),"all"=>"1=1".to_string(),"imbox"|"feed"|"paper_trail"|"screener"=>format!("m.folder='INBOX' AND m.destination='{view}'"),_=>bail!("Unknown mail view")};
-            let where_clause=format!("FROM messages m LEFT JOIN senders s ON s.account=m.account AND s.address=m.from_addr WHERE m.account=?1 AND {filter} AND (s.verdict IS NULL OR s.verdict<>'dismiss')");
+            let where_clause = format!(
+                "FROM messages m LEFT JOIN senders s ON s.account=m.account AND s.address=m.from_addr WHERE m.account=?1 AND {filter} AND (s.verdict IS NULL OR s.verdict<>'dismiss')"
+            );
             let total = self.store.conn().query_row(
                 &format!("SELECT COUNT(*) {where_clause}"),
                 params![account],
@@ -768,6 +829,105 @@ mod folder_tests {
             backend.local("messages", json!({"account":second,"view":"feed"}))?["total"],
             1
         );
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod migrate_tests {
+    use super::*;
+    use keyring::credential::{Credential, CredentialApi, CredentialBuilderApi};
+    use std::{
+        collections::HashMap,
+        sync::{Arc, Mutex},
+    };
+
+    type Vault = Arc<Mutex<HashMap<(String, String), Vec<u8>>>>;
+    struct Cred(Vault, (String, String));
+    impl CredentialApi for Cred {
+        fn set_secret(&self, s: &[u8]) -> keyring::Result<()> {
+            self.0.lock().unwrap().insert(self.1.clone(), s.to_vec());
+            Ok(())
+        }
+        fn get_secret(&self) -> keyring::Result<Vec<u8>> {
+            self.0
+                .lock()
+                .unwrap()
+                .get(&self.1)
+                .cloned()
+                .ok_or(keyring::Error::NoEntry)
+        }
+        fn delete_credential(&self) -> keyring::Result<()> {
+            self.0.lock().unwrap().remove(&self.1);
+            Ok(())
+        }
+        fn as_any(&self) -> &dyn std::any::Any {
+            self
+        }
+    }
+    struct Builder(Vault);
+    impl CredentialBuilderApi for Builder {
+        fn build(&self, _: Option<&str>, s: &str, u: &str) -> keyring::Result<Box<Credential>> {
+            Ok(Box::new(Cred(self.0.clone(), (s.into(), u.into()))))
+        }
+        fn as_any(&self) -> &dyn std::any::Any {
+            self
+        }
+    }
+
+    #[test]
+    fn munkimail_install_migrates_and_opens() -> Result<()> {
+        let vault = Vault::default();
+        keyring::set_default_credential_builder(Box::new(Builder(vault.clone())));
+        let tmp = tempfile::tempdir()?;
+        let legacy = tmp.path().join(LEGACY_SERVICE);
+        let dir = tmp.path().join(SERVICE);
+        // Seed a MunkiMail install: encrypted DB under the legacy keyring service.
+        let old_key = corre_auth::secret::database_key(
+            LEGACY_SERVICE,
+            &format!("database:{}", legacy.join("mail.db").display()),
+        )?;
+        std::fs::create_dir_all(&legacy)?;
+        let hex: String = old_key.iter().map(|b| format!("{b:02x}")).collect();
+        {
+            let store = Store::open(&legacy.join("mail.db"), Some(&hex))?;
+            let id = store.add_account("me@test", "Me", "imap")?;
+            store.conn().execute_batch("CREATE TABLE account_connections(account INTEGER PRIMARY KEY, config TEXT NOT NULL)")?;
+            store.conn().execute(
+                "INSERT INTO account_connections VALUES(?1, ?2)",
+                params![id, r#"{"oauth_provider":"gmail"}"#],
+            )?;
+            corre_auth::secret::set(LEGACY_SERVICE, &format!("account-{id}"), "pw")?;
+            corre_auth::secret::set(
+                &format!("{LEGACY_SERVICE}.oauth"),
+                &format!("gmail:{id}"),
+                "tok",
+            )?;
+            corre_auth::secret::set(LEGACY_SERVICE, "ai-key", "ai")?;
+        }
+        std::fs::create_dir_all(&dir)?; // webview cache dir, no mail.db
+        assert!(migrate_legacy(&dir)?);
+        assert!(!legacy.exists() && tmp.path().join("com.corre.desktop.pre-migration").exists());
+        let b = Backend::open(dir.join("mail.db"), false)?;
+        assert_eq!(
+            b.store
+                .conn()
+                .query_row("SELECT count(*) FROM accounts", [], |r| r.get::<_, i64>(0))?,
+            1
+        );
+        assert_eq!(
+            corre_auth::secret::get(SERVICE, "account-1")?.as_deref(),
+            Some("pw")
+        );
+        assert_eq!(
+            corre_auth::secret::get(&format!("{SERVICE}.oauth"), "gmail:1")?.as_deref(),
+            Some("tok")
+        );
+        assert_eq!(
+            corre_auth::secret::get(SERVICE, "ai-key")?.as_deref(),
+            Some("ai")
+        );
+        assert!(!migrate_legacy(&dir)?, "second run is a no-op");
         Ok(())
     }
 }

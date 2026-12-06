@@ -7,17 +7,17 @@
 use std::fmt::Debug;
 use std::sync::Arc;
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use async_imap::types::Flag;
 use async_imap::{Client, Session};
-use corre_core::{triage, triage::Stack, AccountId, Destination, OpKind};
-use corre_store::{reconcile::ServerFlags, Cursor, NewMessage, Store};
+use corre_core::{AccountId, Destination, OpKind, triage, triage::Stack};
+use corre_store::{Cursor, NewMessage, Store, reconcile::ServerFlags};
 use futures::TryStreamExt;
 use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::net::TcpStream;
+use tokio_rustls::TlsConnector;
 use tokio_rustls::rustls::pki_types::ServerName;
 use tokio_rustls::rustls::{ClientConfig, RootCertStore};
-use tokio_rustls::TlsConnector;
 
 use crate::parse;
 
@@ -49,7 +49,7 @@ pub enum Auth<'a> {
 /// Uses the `aws-lc-rs` rustls provider so TLS 1.3 can negotiate hybrid
 /// `X25519MLKEM768` key exchange and verify ML-DSA peer certificates when
 /// the peer supports them (classical Web PKI peers still work).
-pub async fn connect_tls(host: &str, port: u16) -> Result<Client<impl Stream>> {
+pub async fn connect_tls(host: &str, port: u16) -> Result<Client<impl Stream + use<>>> {
     crate::tls::install_default_crypto_provider();
     let tcp = TcpStream::connect((host, port))
         .await
@@ -67,7 +67,7 @@ pub async fn connect_tls(host: &str, port: u16) -> Result<Client<impl Stream>> {
 }
 
 /// Plaintext. Test servers only; credentials cross the wire in clear.
-pub async fn connect_insecure(host: &str, port: u16) -> Result<Client<impl Stream>> {
+pub async fn connect_insecure(host: &str, port: u16) -> Result<Client<impl Stream + use<>>> {
     let tcp = TcpStream::connect((host, port)).await?;
     greet(Client::new(tcp)).await
 }
@@ -94,7 +94,7 @@ pub fn oauth_bearer(user: &str, token: &str, host: &str, port: u16) -> Result<St
 pub async fn login<S: Stream>(c: Client<S>, auth: Auth<'_>) -> Result<Session<S>> {
     let (mechanism, blob) = match auth {
         Auth::Password { user, pass } => {
-            return c.login(user, pass).await.map_err(|(e, _)| e.into())
+            return c.login(user, pass).await.map_err(|(e, _)| e.into());
         }
         Auth::OAuth2 { user, access_token } => {
             anyhow::ensure!(
@@ -214,7 +214,10 @@ pub fn sent_folder(store: &Store, account: AccountId, configured: &str) -> Resul
         .iter()
         .filter(|(name, _, _)| candidates.contains(name))
         .collect();
-    anyhow::ensure!(found.len()==1,"Sent folder '{configured}' was not found. Choose an existing server Sent folder in account settings; the message will not be sent again");
+    anyhow::ensure!(
+        found.len() == 1,
+        "Sent folder '{configured}' was not found. Choose an existing server Sent folder in account settings; the message will not be sent again"
+    );
     Ok(found[0].0.clone())
 }
 /// Only retarget already-delivered Sent copies. Submit operations are never changed.
@@ -790,7 +793,9 @@ mod tests {
                                 if missing_body && uid == 1 {
                                     socket.write_all(b"* 1 FETCH (UID 1 FLAGS ())\r\n").unwrap();
                                 } else {
-                                    let raw=format!("From: a@test\r\nSubject: mail {uid}\r\nMessage-ID: <{uid}@test>\r\n\r\nbody {uid}\r\n");
+                                    let raw = format!(
+                                        "From: a@test\r\nSubject: mail {uid}\r\nMessage-ID: <{uid}@test>\r\n\r\nbody {uid}\r\n"
+                                    );
                                     write!(socket,"* {uid} FETCH (UID {uid} FLAGS () BODY[] {{{}}}\r\n{raw})\r\n",raw.len()).unwrap();
                                 }
                             }
@@ -847,11 +852,13 @@ mod tests {
             .unwrap()
             .unwrap();
         assert!(store.message(account, id).unwrap().seen);
-        assert!(commands
-            .lock()
-            .unwrap()
-            .iter()
-            .any(|c| c.contains("SELECT") && c.contains("INBOX") && c.contains("(CONDSTORE)")));
+        assert!(
+            commands
+                .lock()
+                .unwrap()
+                .iter()
+                .any(|c| c.contains("SELECT") && c.contains("INBOX") && c.contains("(CONDSTORE)"))
+        );
         drop(session);
         thread.join().unwrap();
     }
@@ -861,14 +868,18 @@ mod tests {
         let (mut session, _, thread) = scripted(true).await;
         let mut store = Store::open_in_memory().unwrap();
         let account = store.add_account("test@test", "", "imap").unwrap();
-        assert!(sync_folder(&mut session, &mut store, account, "INBOX")
-            .await
-            .is_err());
+        assert!(
+            sync_folder(&mut session, &mut store, account, "INBOX")
+                .await
+                .is_err()
+        );
         assert_eq!(store.cursor(account, "INBOX").unwrap().last_uid, 0);
-        assert!(store
-            .folder_message_id(account, "INBOX", 2)
-            .unwrap()
-            .is_none());
+        assert!(
+            store
+                .folder_message_id(account, "INBOX", 2)
+                .unwrap()
+                .is_none()
+        );
         drop(session);
         thread.join().unwrap();
     }

@@ -4,10 +4,10 @@ mod network;
 mod pim;
 mod runtime;
 mod theme;
-use anyhow::{ensure, Context, Result};
+use anyhow::{Context, Result, ensure};
 use backend::Backend;
-use runtime::{dispatch_inner, with_backend, AppState};
-use serde_json::{json, Value};
+use runtime::{AppState, dispatch_inner, with_backend};
+use serde_json::{Value, json};
 use std::sync::Arc;
 use tauri::{Emitter, Manager};
 use tauri_plugin_notification::NotificationExt;
@@ -30,7 +30,8 @@ fn main() {
     // Prefer hybrid TLS 1.3 KEX (X25519MLKEM768) via aws-lc-rs for IMAP/SMTP/HTTPS.
     corre_net::tls::install_default_crypto_provider();
     #[cfg(target_os = "linux")]
-    {
+    // SAFETY: first thing in main, before any other thread exists.
+    unsafe {
         // Match WaveSink: avoid WebKitGTK's DMA-BUF protocol crash on Wayland.
         if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
             std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
@@ -47,6 +48,15 @@ fn main() {
         return;
     }
     let demo = std::env::args().any(|a| a == "--demo");
+    // Before Tauri starts, so the webview can't create the new data dir first.
+    // Matches Tauri's app_data_dir(): data_dir()/identifier.
+    if !demo
+        && let Some(dir) = dirs::data_dir()
+        && let Err(error) = backend::migrate_legacy(&dir.join(backend::SERVICE))
+    {
+        eprintln!("MunkiMail data migration failed; MunkiMail data left in place: {error:#}");
+        std::process::exit(1);
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {

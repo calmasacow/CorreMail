@@ -5,8 +5,8 @@ use std::{
     io::{BufRead, BufReader, Read, Write},
     net::{TcpListener, TcpStream},
     sync::{
-        atomic::{AtomicBool, Ordering},
         Arc, Mutex,
+        atomic::{AtomicBool, Ordering},
     },
     thread,
     time::Duration,
@@ -118,7 +118,11 @@ fn serve(mut stream: TcpStream, state: &Mutex<State>) {
             } else {
                 body="<d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/dav/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>".into();
                 for (href, (_, tag)) in &state.resources {
-                    body+=&format!("<d:response><d:href>{}</d:href><d:propstat><d:prop><d:getetag>{}</d:getetag><d:resourcetype/></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>",escape(href),escape(tag));
+                    body += &format!(
+                        "<d:response><d:href>{}</d:href><d:propstat><d:prop><d:getetag>{}</d:getetag><d:resourcetype/></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>",
+                        escape(href),
+                        escape(tag)
+                    );
                 }
                 body += "</d:multistatus>";
             }
@@ -161,11 +165,7 @@ fn serve(mut stream: TcpStream, state: &Mutex<State>) {
                 if !state.omit_put_etag {
                     etag = Some(tag);
                 }
-                if exists {
-                    204
-                } else {
-                    201
-                }
+                if exists { 204 } else { 201 }
             }
         }
         _ => 405,
@@ -180,7 +180,9 @@ fn serve(mut stream: TcpStream, state: &Mutex<State>) {
     stream.flush().unwrap();
 }
 fn ics(uid: &str, title: &str) -> String {
-    format!("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:{uid}\r\nDTSTART:20261103T150000Z\r\nDTEND:20261103T160000Z\r\nSUMMARY:{title}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
+    format!(
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:{uid}\r\nDTSTART:20261103T150000Z\r\nDTEND:20261103T160000Z\r\nSUMMARY:{title}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    )
 }
 
 #[test]
@@ -199,24 +201,28 @@ fn calendar_download_edit_conditional_conflicts_and_resolutions() -> anyhow::Res
     store.save_event(&cal.id, Some(&r.id), Some(r.revision), &e)?;
     assert_eq!(dav.sync(&store, &cal.id)?.uploaded, 1);
     assert!(server.raw("/dav/meeting.ics").contains("SUMMARY:Local"));
-    assert!(server
-        .state
-        .lock()
-        .unwrap()
-        .requests
-        .iter()
-        .any(|(m, _, h)| m == "PUT" && h.get("if-match") == Some(&"\"v1\"".into())));
+    assert!(
+        server
+            .state
+            .lock()
+            .unwrap()
+            .requests
+            .iter()
+            .any(|(m, _, h)| m == "PUT" && h.get("if-match") == Some(&"\"v1\"".into()))
+    );
     let r = store.get(&r.id)?;
     e.summary = "Unsynced edit".into();
     store.save_event(&cal.id, Some(&r.id), Some(r.revision), &e)?;
     server.set("/dav/meeting.ics", &ics("meeting", "Remote changed"));
     assert_eq!(dav.sync(&store, &cal.id)?.conflicts, 1);
     assert_eq!(store.get(&r.id)?.event()?.summary, "Unsynced edit");
-    assert!(store.conflicts(&cal.id)?[0]
-        .remote_raw
-        .as_ref()
-        .unwrap()
-        .contains("Remote changed"));
+    assert!(
+        store.conflicts(&cal.id)?[0]
+            .remote_raw
+            .as_ref()
+            .unwrap()
+            .contains("Remote changed")
+    );
     let r = store.get(&r.id)?;
     store.resolve(&r.id, r.revision, Resolution::KeepLocal)?;
     assert_eq!(dav.sync(&store, &cal.id)?.uploaded, 1);
@@ -256,13 +262,15 @@ fn write_race_412_never_clobbers_local_and_remote_delete_is_explicit() -> anyhow
     let r = store.get(&r.id)?;
     store.resolve(&r.id, r.revision, Resolution::KeepLocal)?;
     assert_eq!(dav.sync(&store, &cal.id)?.uploaded, 1);
-    assert!(server
-        .state
-        .lock()
-        .unwrap()
-        .requests
-        .iter()
-        .any(|(m, _, h)| m == "PUT" && h.get("if-none-match") == Some(&"*".into())));
+    assert!(
+        server
+            .state
+            .lock()
+            .unwrap()
+            .requests
+            .iter()
+            .any(|(m, _, h)| m == "PUT" && h.get("if-none-match") == Some(&"*".into()))
+    );
     let r = store.get(&r.id)?;
     store.delete(&r.id, r.revision)?;
     assert_eq!(dav.sync(&store, &cal.id)?.deleted, 1);
@@ -289,14 +297,18 @@ fn carddav_create_missing_put_etag_bad_inventory_and_clean_remote_deletion() -> 
     assert_eq!(dav.sync(&store, &book.id)?.uploaded, 1);
     assert!(!store.get(&r.id)?.dirty);
     let locked = server.state.lock().unwrap();
-    assert!(locked
-        .requests
-        .iter()
-        .any(|(m, _, h)| m == "PUT" && h["content-type"].starts_with("text/vcard")));
-    assert!(locked
-        .requests
-        .iter()
-        .all(|(_, _, h)| h.contains_key("authorization")));
+    assert!(
+        locked
+            .requests
+            .iter()
+            .any(|(m, _, h)| m == "PUT" && h["content-type"].starts_with("text/vcard"))
+    );
+    assert!(
+        locked
+            .requests
+            .iter()
+            .all(|(_, _, h)| h.contains_key("authorization"))
+    );
     drop(locked);
     server.state.lock().unwrap().broken_listing = true;
     assert!(dav.sync(&store, &book.id).is_err());

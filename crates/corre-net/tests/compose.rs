@@ -1,6 +1,6 @@
 use corre_core::{
-    compose::{Attachment, Draft},
     OpKind,
+    compose::{Attachment, Draft},
 };
 use corre_net::{compose, imap, smtp};
 use corre_store::Store;

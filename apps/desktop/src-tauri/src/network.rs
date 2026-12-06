@@ -1,8 +1,8 @@
 use crate::backend::{AccountConfig, SERVICE};
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{Context, Result, bail, ensure};
 use corre_core::{Destination, OpKind};
 use corre_store::Store;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::path::PathBuf;
 
 pub fn oauth_config(config: &AccountConfig) -> Result<corre_auth::oauth::Config> {
@@ -140,12 +140,11 @@ pub async fn sync(
         // Stage local server mutations before reconciling fetched flags.
         corre_net::imap::discover_folders(&mut session,&mut store,account).await?;
         corre_net::imap::repair_sent_copies(&store,account)?;
-        if let Ok(target)=corre_net::imap::sent_folder(&store,account,&config.sent_folder) {
-            if target!=config.sent_folder {
+        if let Ok(target)=corre_net::imap::sent_folder(&store,account,&config.sent_folder)
+            && target!=config.sent_folder {
                 config.sent_folder=target;
                 store.conn().execute("UPDATE account_connections SET config=?2 WHERE account=?1",rusqlite::params![account,serde_json::to_string(&config)?])?;
             }
-        }
         let first=corre_net::imap::drain_outbox(&mut session,&mut store,account).await?;
         let target=folder.as_deref().unwrap_or("INBOX");
         let selectable:bool=store.conn().query_row("SELECT EXISTS(SELECT 1 FROM server_folders WHERE account=?1 AND name=?2 AND selectable=1)",rusqlite::params![account,target],|r|r.get(0))?;
@@ -228,7 +227,7 @@ async fn sync_jmap(
 }
 
 fn decode_jmap_settings(messages: &[Vec<u8>]) -> Result<corre_core::state::StateSnapshot> {
-    use corre_core::state::{StateSnapshot, MAX_STATE_BYTES};
+    use corre_core::state::{MAX_STATE_BYTES, StateSnapshot};
     let mut remote = StateSnapshot::default();
     for raw in messages {
         ensure!(
@@ -283,7 +282,9 @@ fn jmap_settings_message(
     );
     // Stable per durable operation, including after an ambiguous import outcome.
     let id = format!("state.{device}.{account}.{op_id}.{revision}@corre.local");
-    let mut mime=format!("From: settings@corre.local\r\nTo: settings@corre.local\r\nSubject: Corre settings\r\nMessage-ID: <{id}>\r\nMIME-Version: 1.0\r\nX-Corre-State: 1\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n");
+    let mut mime = format!(
+        "From: settings@corre.local\r\nTo: settings@corre.local\r\nSubject: Corre settings\r\nMessage-ID: <{id}>\r\nMIME-Version: 1.0\r\nX-Corre-State: 1\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+    );
     let encoded = base64::engine::general_purpose::STANDARD.encode(json);
     for line in encoded.as_bytes().chunks(76) {
         mime.push_str(std::str::from_utf8(line)?);

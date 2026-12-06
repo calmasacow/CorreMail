@@ -42,9 +42,11 @@ fn shared_connection_persistence_edit_identity_and_tombstones() -> anyhow::Resul
     let mut edited = e.event()?;
     edited.summary = "Updated".into();
     let edited = store.save_event(&calendar.id, Some(&e.id), Some(e.revision), &edited)?;
-    assert!(store
-        .save_event(&calendar.id, Some(&e.id), Some(e.revision), &event("e"))
-        .is_err());
+    assert!(
+        store
+            .save_event(&calendar.id, Some(&e.id), Some(e.revision), &event("e"))
+            .is_err()
+    );
     assert!(store.delete(&e.id, e.revision).is_err());
     store.delete(&c.id, c.revision)?;
     assert!(store.contacts(&book.id)?.is_empty());
@@ -66,7 +68,7 @@ fn import_roundtrip_preserves_extensions_recurrence_and_types() -> anyhow::Resul
     let conn = Connection::open_in_memory()?;
     let store = Store::new(&conn)?;
     let cal = store.create_collection("Cal", Kind::Calendar, None)?;
-    let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Test//EN\r\nBEGIN:VEVENT\r\nUID:series\r\nDTSTART;TZID=America/Chicago:20261103T090000\r\nDTEND;TZID=America/Chicago:20261103T100000\r\nSUMMARY:Hello\\, world\\nSecond line\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nATTENDEE;CN=Alice;PARTSTAT=ACCEPTED:mailto:Alice@example.com\r\nX-CORRE:keep\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT5M\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:series\r\nRECURRENCE-ID;TZID=America/Chicago:20261110T090000\r\nDTSTART;TZID=America/Chicago:20261110T110000\r\nDTEND;TZID=America/Chicago:20261110T120000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    let ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Test//EN\r\nBEGIN:VEVENT\r\nUID:series\r\nDTSTART;TZID=America/Chicago:20261103T090000\r\nDTEND;TZID=America/Chicago:20261103T100000\r\nSUMMARY:Hello\\, world\\nSecond line\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nATTENDEE;CN=Alice;PARTSTAT=ACCEPTED:mailto:Alice@example.com\r\nX-CORRE:keep\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT5M\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:series\r\nRECURRENCE-ID;TZID=America/Chicago:20261110T090000\r\nDTSTART;TZID=America/Chicago:20261110T110000\r\nDTEND;TZID=America/Chicago:20261110T120000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
     let r = store.import_ics(&cal.id, ics)?.remove(0);
     let mut e = r.event()?;
     assert!(e.recurring);
@@ -78,9 +80,10 @@ fn import_roundtrip_preserves_extensions_recurrence_and_types() -> anyhow::Resul
     e.summary = "é".repeat(90);
     let r = store.save_event(&cal.id, Some(&r.id), Some(r.revision), &e)?;
     assert!(r.raw.contains("RRULE:FREQ=WEEKLY;COUNT=3"));
-    assert!(r
-        .raw
-        .contains("DTSTART;TZID=America/Chicago:20261103T090000"));
+    assert!(
+        r.raw
+            .contains("DTSTART;TZID=America/Chicago:20261103T090000")
+    );
     assert!(r.raw.contains("RECURRENCE-ID"));
     assert!(r.raw.contains("BEGIN:VALARM"));
     assert!(r.raw.contains("PARTSTAT=ACCEPTED"));
@@ -89,9 +92,11 @@ fn import_roundtrip_preserves_extensions_recurrence_and_types() -> anyhow::Resul
     assert_eq!(r.event()?.summary, e.summary);
     let mut moved = e.clone();
     moved.start = EventTime::Utc(e.start.timestamp()? + 60);
-    assert!(store
-        .save_event(&cal.id, Some(&r.id), Some(r.revision), &moved)
-        .is_err());
+    assert!(
+        store
+            .save_event(&cal.id, Some(&r.id), Some(r.revision), &moved)
+            .is_err()
+    );
     let other = store.create_collection("Copy", Kind::Calendar, None)?;
     assert_eq!(
         store
@@ -100,7 +105,7 @@ fn import_roundtrip_preserves_extensions_recurrence_and_types() -> anyhow::Resul
         1
     );
     let book = store.create_collection("Book", Kind::AddressBook, None)?;
-    let vcf="BEGIN:VCARD\r\nVERSION:3.0\r\nUID:alice\r\nFN:Alice\\, Example\r\nN:Example;Alice;;;\r\nitem1.EMAIL;TYPE=WORK:Alice@Example.com\r\nTEL;TYPE=CELL:+1234\r\nORG:Example;Team\r\nNOTE:Long note\r\n continued\\nnew line\r\nX-PRIVATE:keep\r\nEND:VCARD\r\n";
+    let vcf = "BEGIN:VCARD\r\nVERSION:3.0\r\nUID:alice\r\nFN:Alice\\, Example\r\nN:Example;Alice;;;\r\nitem1.EMAIL;TYPE=WORK:Alice@Example.com\r\nTEL;TYPE=CELL:+1234\r\nORG:Example;Team\r\nNOTE:Long note\r\n continued\\nnew line\r\nX-PRIVATE:keep\r\nEND:VCARD\r\n";
     let c = store.import_vcf(&book.id, vcf)?.remove(0);
     let mut model = c.contact()?;
     assert_eq!(model.note, "Long notecontinued\nnew line");
@@ -122,7 +127,7 @@ fn all_day_points_atomic_import_and_validation() -> anyhow::Result<()> {
     let conn = Connection::open_in_memory()?;
     let store = Store::new(&conn)?;
     let cal = store.create_collection("Cal", Kind::Calendar, None)?;
-    let raw="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:day\r\nDTSTART;VALUE=DATE:20261103\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    let raw = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:day\r\nDTSTART;VALUE=DATE:20261103\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
     let r = store.import_ics(&cal.id, raw)?.remove(0);
     assert_eq!(r.event()?.end, EventTime::Date("2026-11-04".into()));
     let start = r.event()?.start.timestamp()?;
@@ -130,32 +135,38 @@ fn all_day_points_atomic_import_and_validation() -> anyhow::Result<()> {
         store.events_in_range(&cal.id, start, start + 86400)?.len(),
         1
     );
-    assert!(store
-        .events_in_range(&cal.id, start + 86400, start + 86401)?
-        .is_empty());
+    assert!(
+        store
+            .events_in_range(&cal.id, start + 86400, start + 86401)?
+            .is_empty()
+    );
     let mixed = raw.replace("UID:day", "UID:new") + raw;
     assert!(store.import_ics(&cal.id, &mixed).is_err());
     assert_eq!(store.records(&cal.id)?.len(), 1);
     assert!(store.import_ics(&cal.id, "garbage").is_err());
-    assert!(store
-        .save_raw(
-            &cal.id,
-            None,
-            None,
-            &raw.replace(
-                "VALUE=DATE:20261103",
-                "TZID=America/Chicago:20261101T013000"
+    assert!(
+        store
+            .save_raw(
+                &cal.id,
+                None,
+                None,
+                &raw.replace(
+                    "VALUE=DATE:20261103",
+                    "TZID=America/Chicago:20261101T013000"
+                )
             )
-        )
-        .is_err());
-    assert!(store
-        .save_raw(
-            &cal.id,
-            None,
-            None,
-            &raw.replace(";VALUE=DATE:20261103", ":20261103T090000")
-        )
-        .is_err());
+            .is_err()
+    );
+    assert!(
+        store
+            .save_raw(
+                &cal.id,
+                None,
+                None,
+                &raw.replace(";VALUE=DATE:20261103", ":20261103T090000")
+            )
+            .is_err()
+    );
     let mut e = event("point");
     e.end = e.start.clone();
     store.save_event(&cal.id, None, None, &e)?;
@@ -173,7 +184,7 @@ fn all_day_points_atomic_import_and_validation() -> anyhow::Result<()> {
 
 #[test]
 fn rsvp_is_a_reply_for_only_the_selected_attendee() -> anyhow::Result<()> {
-    let raw="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:invite\r\nSEQUENCE:4\r\nDTSTART:20261103T150000Z\r\nDTEND:20261103T160000Z\r\nORGANIZER:mailto:owner@example.com\r\nATTENDEE;CN=Alice;RSVP=TRUE;PARTSTAT=NEEDS-ACTION:mailto:Alice@example.com\r\nATTENDEE:mailto:bob@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    let raw = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:invite\r\nSEQUENCE:4\r\nDTSTART:20261103T150000Z\r\nDTEND:20261103T160000Z\r\nORGANIZER:mailto:owner@example.com\r\nATTENDEE;CN=Alice;RSVP=TRUE;PARTSTAT=NEEDS-ACTION:mailto:Alice@example.com\r\nATTENDEE:mailto:bob@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
     for status in ["accepted", "declined", "tentative"] {
         let reply = corre_pim::rsvp(raw, "ALICE@example.com", status)?;
         assert!(reply.contains("METHOD:REPLY"));
@@ -198,10 +209,12 @@ fn caller_transaction_atomically_saves_event_identity_and_outbox() -> anyhow::Re
     let store = Store::new(&conn)?;
     let calendar = store.create_collection("Invites", Kind::Calendar, None)?;
     conn.execute_batch("CREATE TABLE test_outbox(id TEXT PRIMARY KEY,body TEXT NOT NULL)")?;
-    let raw="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:atomic\r\nDTSTART:20261103T150000Z\r\nDTEND:20261103T160000Z\r\nATTENDEE:mailto:alice@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
-    assert!(store
-        .save_raw_in_transaction(&calendar.id, None, None, raw)
-        .is_err());
+    let raw = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:atomic\r\nDTSTART:20261103T150000Z\r\nDTEND:20261103T160000Z\r\nATTENDEE:mailto:alice@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    assert!(
+        store
+            .save_raw_in_transaction(&calendar.id, None, None, raw)
+            .is_err()
+    );
     {
         let tx = conn.unchecked_transaction()?;
         store.save_raw_in_transaction(&calendar.id, None, None, raw)?;
@@ -234,7 +247,7 @@ fn caller_transaction_atomically_saves_event_identity_and_outbox() -> anyhow::Re
 
 #[test]
 fn local_rsvp_retains_other_attendees_and_alarms() -> anyhow::Result<()> {
-    let raw="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:local-rsvp\r\nSEQUENCE:2\r\nDTSTART:20261103T150000Z\r\nDTEND:20261103T160000Z\r\nORGANIZER:mailto:owner@example.com\r\nATTENDEE;CN=Alice;PARTSTAT=NEEDS-ACTION:mailto:alice@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:bob@example.com\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT5M\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    let raw = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:local-rsvp\r\nSEQUENCE:2\r\nDTSTART:20261103T150000Z\r\nDTEND:20261103T160000Z\r\nORGANIZER:mailto:owner@example.com\r\nATTENDEE;CN=Alice;PARTSTAT=NEEDS-ACTION:mailto:alice@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:bob@example.com\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT5M\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
     let local = corre_pim::rsvp_local(raw, "alice@example.com", "tentative")?;
     assert!(!local.contains("METHOD:"));
     assert!(local.contains("BEGIN:VALARM"));

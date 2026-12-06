@@ -8,8 +8,8 @@
 
 use std::sync::{Once, OnceLock};
 
-use rustls::crypto::{CryptoProvider, WebPkiSupportedAlgorithms};
 use rustls::SignatureScheme;
+use rustls::crypto::{CryptoProvider, WebPkiSupportedAlgorithms};
 
 /// Handshake signature schemes in preference order.
 ///

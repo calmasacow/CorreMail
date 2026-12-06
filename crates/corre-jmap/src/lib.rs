@@ -1,10 +1,10 @@
 //! JMAP mail transport. Credentials remain in memory; no UI or credential storage.
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{Context, Result, bail, ensure};
 use corre_core::{AccountId, Address, Destination};
 use corre_store::{NewMessage, Store};
-use reqwest::{redirect::Policy, Url};
-use rusqlite::{params, OptionalExtension};
-use serde_json::{json, Value};
+use reqwest::{Url, redirect::Policy};
+use rusqlite::{OptionalExtension, params};
+use serde_json::{Value, json};
 use std::collections::BTreeSet;
 
 const CORE: &str = "urn:ietf:params:jmap:core";
@@ -834,11 +834,13 @@ mod tests {
         });
         let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let response = reqwest::get(endpoint).await.unwrap();
-        assert!(bounded(response, 8)
-            .await
-            .unwrap_err()
-            .to_string()
-            .contains("exceeds"));
+        assert!(
+            bounded(response, 8)
+                .await
+                .unwrap_err()
+                .to_string()
+                .contains("exceeds")
+        );
         server.join().unwrap();
     }
 }

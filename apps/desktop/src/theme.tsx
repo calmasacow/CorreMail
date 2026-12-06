@@ -56,7 +56,8 @@ export function resolveTheme(id: string | undefined, omarchy: Palette | null) {
 }
 export function cachedTheme(): string | undefined {
   try {
-    return localStorage.getItem(THEME_STORAGE_KEY) || undefined;
+    // ponytail: "munkimail-theme" fallback for pre-rebrand installs; drop with migrate_legacy.
+    return localStorage.getItem(THEME_STORAGE_KEY) || localStorage.getItem("munkimail-theme") || undefined;
   } catch {
     return undefined;
   }
