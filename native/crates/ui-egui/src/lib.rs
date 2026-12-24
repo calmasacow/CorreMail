@@ -851,7 +851,7 @@ pub struct UiState {
     pub ribbon_collapsed: bool,
     /// The ribbon's layout: one row of commands (simplified, the default), or three rows in groups.
     pub ribbon_mode: ribbon::Mode,
-    /// Interface theme: light, dark, or follow the OS appearance.
+    /// Interface theme: light, dark, or follow the OS appearance or the Omarchy theme.
     pub theme: theme::Appearance,
     /// High contrast: a stronger version of whichever theme is in use.
     #[serde(deserialize_with = "theme::lenient_bool")]
@@ -1067,7 +1067,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         r#"{"name": "commands"|"event"|"meeting"|"editEvent"|"contact"|"editContact"|"task"|"editTask"|"folder"|"goToDate"|"moveItems"|"copyItems"|"openCalendar"|"subscribe"|"link"|"dateTime"|"wordCount"|"account"|"categories"|"rules"|"junkOptions"|"about"|"contributors"|"testers"|"reportProblem"|"proposeTime"|"forwardMeeting"|"proposals", …} (account: "email"?: string to start with, or "id": number for that account's settings, and with "page": "approval" the page that says what to do when its organisation has to approve Corre first (as `ui.approvalHelp` opens it); proposeTime: "id"?: number (an item of the calendar) | "message": number (an invitation in the mail); forwardMeeting: "id"?: number; proposals: "id"?: number | "message": number; moveItems, copyItems: the folder for the selected messages (Move to Folder and Copy to Folder without one), never other messages; junkOptions: "list"?: "safe"|"blocked" (the page it opens on); categories: "account"?: number (whose list it opens on); rules: "folder"?: number, "id"?: number (the New rule filled in to move the mail of that message's sender, default the selected one's, to the folder: Always Move Messages From This Sender) — the first two write to other people only from their own Propose and Send buttons)"#,
     ),
     ("ui.closeDialog", "Close Dialog", "Window", "{}"),
-    ("ui.theme", "Interface Theme", "File › Options", r#"{"value": "light"|"dark"|"system"}"#),
+    (
+        "ui.theme",
+        "Interface Theme",
+        "File › Options",
+        r#"{"value": "light"|"dark"|"system"|"omarchy" (the Omarchy desktop's theme, live; elsewhere as system)}"#,
+    ),
     ("ui.highContrast", "High Contrast", "File › Options", r#"{"on": true|false}"#),
     (
         "ui.animations",
@@ -2603,7 +2608,7 @@ impl MailApp {
                     self.ui.theme = a;
                     Ok(json!({"value": a.code()}))
                 }
-                None => Err("`value` is light, dark or system".into()),
+                None => Err("`value` is light, dark, system or omarchy".into()),
             },
             "ui.animations" => match s("value").and_then(motion::Motion::from_code) {
                 Some(m) => {
@@ -4887,12 +4892,14 @@ impl MailApp {
             self.styled = true;
         }
         // Settled from the main window's input, so every window has the same theme.
-        let preference = self.ui.theme.preference(theme::main_system_theme(ctx));
+        let omarchy = theme::omarchy(ctx).filter(|_| self.ui.theme == theme::Appearance::Omarchy);
+        let preference = self.ui.theme.preference(omarchy.map(|o| o.theme()).or_else(|| theme::main_system_theme(ctx)));
         let choice = theme::ThemeChoice {
             appearance: self.ui.theme,
             accent: self.ui.accent,
             high_contrast: self.ui.high_contrast,
             dark_style: self.ui.dark_style,
+            omarchy,
         };
         if self.applied_theme != Some((preference, choice)) {
             theme::apply(ctx, preference, &choice);

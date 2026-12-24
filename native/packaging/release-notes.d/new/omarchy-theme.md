@@ -1,0 +1,1 @@
+- On Omarchy, File › Options › Interface theme has Follow Omarchy: the window takes the colours of the desktop's theme and changes with it.

@@ -81,6 +81,10 @@ mod listed_twice_flow;
 mod logging;
 #[cfg(target_os = "macos")]
 mod menubar;
+#[cfg(target_os = "linux")]
+mod omarchy_theme;
+#[cfg(all(test, target_os = "linux"))]
+mod omarchy_theme_tests;
 mod opened_files;
 #[cfg(test)]
 mod opened_flow;
@@ -1634,6 +1638,8 @@ fn main() -> eframe::Result {
             // Before the first frame, so a dark desktop's window doesn't come up light.
             #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd", target_os = "dragonfly"))]
             let _ = DESKTOP_THEME.set(desktop_theme::follow(&cc.egui_ctx));
+            #[cfg(target_os = "linux")]
+            omarchy_theme::follow(&cc.egui_ctx);
             // The mailbox is read on a thread of its own, so that the window is there at once
             // (#519): it shows the opening screen meanwhile, and is made as it always was once
             // the mailbox is there (`build`).

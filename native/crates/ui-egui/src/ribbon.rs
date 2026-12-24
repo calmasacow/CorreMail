@@ -1578,7 +1578,7 @@ fn menu_contents(ui: &mut Ui, app: &mut MailApp, menu: Menu) {
         }
         Menu::Theme => {
             let theme = app.ui.theme;
-            for a in crate::theme::Appearance::ALL {
+            for a in crate::theme::Appearance::choices(ui.ctx()) {
                 mi_check(ui, app, a.label(), a == theme, "ui.theme", json!({"value": a.code()}));
             }
         }

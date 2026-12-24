@@ -19,6 +19,14 @@ under `MunkiMail` in the system's credential store are copied under `Corre` (the
 entries are left, so an older build still works). Mail already carrying `X-MunkiMail-…`
 or `X-MailCraft-…` notes is read as before.
 
+## Omarchy theme
+
+On an Omarchy desktop, File › Options › Interface theme (and the ribbon's theme menu) offers
+Follow Omarchy. Corre then takes its colours from the desktop's current theme
+(`~/.local/state/omarchy/current/theme/colors.toml`) and changes with it within a second. Colours
+too close to read are moved apart. The Accent and Dark theme options wait meanwhile; High contrast
+keeps its own colours. Elsewhere the choice isn't shown.
+
 ## Mail organisation
 
 - MeBox: Inbox mail from senders approved for MeBox.

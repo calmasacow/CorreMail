@@ -154,7 +154,8 @@ pub(super) fn text_format(style: &Style, plain: bool, t: &Tokens, has: &dyn Fn(&
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct LayoutKey {
     width: u32,
-    dark: bool,
+    /// The theme's colours ([`Tokens::stamp`]).
+    colors: u64,
     scale: u32,
     plain: bool,
     /// The pictures' ids and widths.
@@ -662,7 +663,7 @@ pub(crate) fn show_doc(app: &mut MailApp, ui: &mut Ui, which: Which, min_height:
     let shown = pictures(app, which);
     let key = LayoutKey {
         width: width as u32,
-        dark: t.dark,
+        colors: t.stamp(),
         scale: ctx.pixels_per_point().to_bits(),
         plain,
         pictures: pictures_key(&shown),

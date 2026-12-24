@@ -6,7 +6,7 @@
 
 use egui::Color32;
 
-use super::{Accent, Tokens};
+use super::{Accent, Omarchy, Tokens};
 
 const TEXT: f32 = 4.5;
 const GRAPHIC: f32 = 3.0;
@@ -106,6 +106,10 @@ fn every_theme() -> Vec<(String, Tokens, bool)> {
             }
         }
     }
+    // The Omarchy desktop's themes, followed.
+    all.extend(
+        super::theme_omarchy_tests::THEMES.iter().map(|(name, text)| (format!("omarchy {name}"), Omarchy::parse(text).unwrap().tokens(), false)),
+    );
     all
 }
 
@@ -120,8 +124,27 @@ fn blue_normal_is_the_look_that_shipped() {
 
 #[test]
 fn token_pairs_meet_their_contrast() {
+    check(every_theme());
+}
+
+/// By hand, on Omarchy: every theme installed on this computer.
+#[test]
+#[ignore = "reads this computer's Omarchy themes"]
+fn this_computers_omarchy_themes_can_be_read() {
+    let own = std::path::PathBuf::from(std::env::var_os("HOME").unwrap()).join(".config/omarchy/themes");
+    let mut all = Vec::new();
+    for theme in [own, "/usr/share/omarchy/themes".into()].iter().filter_map(|d| std::fs::read_dir(d).ok()).flatten().flatten() {
+        let Ok(text) = std::fs::read_to_string(theme.path().join("colors.toml")) else { continue };
+        let name = theme.file_name().to_string_lossy().into_owned();
+        all.push((name.clone(), Omarchy::parse(&text).unwrap_or_else(|| panic!("{name}")).tokens(), false));
+    }
+    println!("{} themes", all.len());
+    check(all);
+}
+
+fn check(themes: Vec<(String, Tokens, bool)>) {
     let mut wrong = Vec::new();
-    for (mode, t, high) in every_theme() {
+    for (mode, t, high) in themes {
         let extra: &[Pair] = if high { STRONG_PAIRS } else { &[] };
         for (name, fg, bg, min) in PAIRS.iter().chain(extra) {
             // Disabled controls are exempt: they stay at 3:1 in both. In high contrast text and

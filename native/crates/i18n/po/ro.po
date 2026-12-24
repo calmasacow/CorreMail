@@ -5891,6 +5891,11 @@ msgid ""
 "Up"
 msgstr "Urmărire"
 
+#. name
+#: crates/ui-egui/src/theme.rs
+msgid "Follow Omarchy"
+msgstr ""
+
 #. command label, interface, ribbon
 #: crates/engine/src/cmd/compose.rs crates/engine/src/cmd/mail.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
