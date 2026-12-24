@@ -359,7 +359,7 @@ fn preview(ui: &mut Ui, text: &str) {
         }
     });
 }
-fn markdown(text: &str, tokens: &crate::theme::Tokens) -> Vec<egui::text::LayoutJob> {
+pub(crate) fn markdown(text: &str, tokens: &crate::theme::Tokens) -> Vec<egui::text::LayoutJob> {
     use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
     let mut blocks = Vec::new();
     let mut job = egui::text::LayoutJob::default();

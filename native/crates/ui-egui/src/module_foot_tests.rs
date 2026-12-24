@@ -27,8 +27,8 @@ fn row(w: &Window) -> Vec<egui::Rect> {
     (0..MODULES).filter_map(|i| w.state().hit.rect("moduleFoot", i)).collect()
 }
 
-/// Mail, Calendar, People, Tasks and Corre's Notes.
-const MODULES: u64 = 5;
+/// Mail, Calendar, People, Tasks and Corre's Notes and Journal.
+const MODULES: u64 = 6;
 
 /// Where the modules are: the bar down the left edge, or the row at the foot of the pane.
 #[test]

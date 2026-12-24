@@ -412,6 +412,11 @@ msgid "A file dialog is already open."
 msgstr "Ya hay un cuadro de diálogo de archivos abierto."
 
 #. interface
+#: crates/ui-egui/src/lib.rs
+msgid "A journal page couldn't be saved"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "A key is marked Verified only in the dialog that shows its fingerprint, by you"
@@ -565,6 +570,11 @@ msgstr "Una imagen que haya pedido se conserva durante un mes, para que al volve
 #, fuzzy
 msgid "A port is a number from 1 to 65535"
 msgstr "Un puerto es un número del 1 al 65535"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "A quiet place to write"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/import_pst.rs
@@ -801,7 +811,7 @@ msgstr ""
 "cuenta"
 
 #. command label, interface
-#: crates/engine/src/cmd/account.rs crates/ui-egui/src/account_setup.rs crates/ui-egui/src/backstage.rs
+#: crates/engine/src/cmd/account.rs crates/ui-egui/src/account_setup.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Add Account"
 msgstr "Agregar cuenta"
@@ -2242,6 +2252,11 @@ msgid "Back to account settings"
 msgstr "Volver a la configuración de la cuenta"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Back to the page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/notes_view.rs
 msgid "Backlinks"
 msgstr ""
@@ -2324,8 +2339,8 @@ msgstr "Cuerpo"
 msgid "Body contains"
 msgstr "El cuerpo contiene"
 
-#. android, command label, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/format.rs crates/ui-egui/src/ribbon.rs
+#. android, command label, interface, ribbon
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/format.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Bold"
 msgstr "Negrita"
@@ -2478,6 +2493,11 @@ msgstr "Calendario y contactos"
 #, fuzzy
 msgid "Calendar and contacts need your permission: File › Info › Connect calendar and contacts"
 msgstr "El calendario y los contactos necesitan su permiso: Archivo › Información › Conectar calendario y contactos"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Calendar and pages"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/dav_sync.rs
@@ -2749,6 +2769,11 @@ msgstr "Cambiar el color"
 #, fuzzy
 msgid "Change the name the folder pane shows for this shared mailbox, and its colour"
 msgstr "Cambie el nombre que el panel de carpetas muestra para este buzón compartido, y su color"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Change the page's date"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -4270,6 +4295,11 @@ msgid "Delete Folder"
 msgstr "Eliminar carpeta"
 
 #. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Delete Journal Page"
+msgstr ""
+
+#. command label
 #: crates/engine/src/cmd/calendar/invitation.rs
 #, fuzzy
 msgid "Delete Meeting Requests after Responding"
@@ -4340,6 +4370,11 @@ msgstr "Eliminar las convocatorias de reunión de la Bandeja de entrada después
 #, fuzzy
 msgid "Delete on a conversation's row that takes more than one message asks first."
 msgstr "Al eliminar desde la fila de una conversación, se pregunta primero si la acción afecta a más de un mensaje."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Delete page"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -6152,6 +6187,11 @@ msgid "Get Journal Entry"
 msgstr "Obtener entrada del diario"
 
 #. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Get Journal Page"
+msgstr ""
+
+#. command label
 #: crates/engine/src/cmd/mail.rs
 #, fuzzy
 msgid "Get Message"
@@ -6528,6 +6568,11 @@ msgstr "Enviar las respuestas a"
 #, fuzzy
 msgid "Have replies sent to other addresses"
 msgstr "Enviar las respuestas a otras direcciones"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Heading"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/reading.rs
@@ -7436,8 +7481,8 @@ msgstr "Usa un algoritmo que ya no es seguro."
 msgid "It waits on this computer until To Do is allowed for this account"
 msgstr "Espera en este equipo hasta que se permita To Do para esta cuenta"
 
-#. android, command label, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/format.rs crates/ui-egui/src/ribbon.rs
+#. android, command label, interface, ribbon
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/format.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Italic"
 msgstr "Cursiva"
@@ -7558,11 +7603,16 @@ msgstr "Unirse a la reunión en línea"
 msgid "Join {service} Meeting"
 msgstr "Unirse a la reunión de {service}"
 
-#. interface, ribbon location
-#: crates/engine/src/cmd/notes.rs crates/ui-egui/src/nav.rs
+#. command label, interface, name, ribbon location
+#: crates/engine/src/cmd/diary.rs crates/engine/src/cmd/notes.rs crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/ui-egui/src/chrome.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Journal"
 msgstr "Diario"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Journal page"
+msgstr ""
 
 #. date and time
 #: crates/i18n/src/date.rs
@@ -7631,6 +7681,11 @@ msgid "Keep Corre running for mail and reminders when you close its window. Clic
 msgstr "Mantenga Corre en ejecución para el correo y los recordatorios al cerrar su ventana. Haga clic en su icono junto al reloj para mostrarlo de nuevo, o elija Salir en el menú del icono. Si no hay bandeja del sistema disponible, al cerrar se sale de Corre."
 
 #. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Keep Journal In"
+msgstr ""
+
+#. command label
 #: crates/engine/src/cmd/device_limits.rs
 #, fuzzy
 msgid "Keep Mail Within This Device's Limits"
@@ -7672,6 +7727,11 @@ msgstr "Mantenga aquí al día un calendario de la web: su dirección termina en
 msgid "Keep account"
 msgstr "Conservar cuenta"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Keep both"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 #, fuzzy
@@ -7708,7 +7768,7 @@ msgid "Keep the notes and journal entries"
 msgstr "Conservar las notas y las entradas del diario"
 
 #. interface
-#: crates/ui-egui/src/merge_contacts.rs
+#: crates/ui-egui/src/journal_view.rs crates/ui-egui/src/merge_contacts.rs
 #, fuzzy
 msgid "Keep this one"
 msgstr "Conservar este"
@@ -7941,6 +8001,11 @@ msgstr "Vínculo"
 msgid "Links"
 msgstr "Vínculos"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "List"
+msgstr ""
+
 #. command label
 #: crates/engine/src/cmd/account.rs
 #, fuzzy
@@ -7976,6 +8041,11 @@ msgstr "Enumerar carpetas"
 #, fuzzy
 msgid "List Journal Entries"
 msgstr "Enumerar entradas del diario"
+
+#. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "List Journal Pages"
+msgstr ""
 
 #. command label
 #: crates/engine/src/cmd/mail.rs
@@ -8814,8 +8884,8 @@ msgstr "lunes"
 msgid "Month"
 msgstr "Mes"
 
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
+#. android, interface
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "More"
 msgstr "Más"
@@ -9027,6 +9097,16 @@ msgstr "Mover a la carpeta"
 #, fuzzy
 msgid "Move to the Account's Calendar"
 msgstr "Mover al calendario de la cuenta"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Move to today"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Move to yesterday"
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/RowActionsSheet.kt
@@ -9389,6 +9469,11 @@ msgid "New note name"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "New page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "New rule"
@@ -9429,7 +9514,7 @@ msgid "Next Message"
 msgstr "Mensaje siguiente"
 
 #. interface
-#: crates/ui-egui/src/date_picker.rs
+#: crates/ui-egui/src/date_picker.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Next Month"
 msgstr "Mes siguiente"
@@ -10089,6 +10174,11 @@ msgid "Nothing else is on your calendar at that time."
 msgstr "No hay nada más en su calendario a esa hora."
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Nothing found."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/sync_panel.rs
 #, fuzzy
 msgid "Nothing has been sent or received yet."
@@ -10111,6 +10201,11 @@ msgstr "Vacío: reemplaza lo que está abierto aquí"
 #, fuzzy
 msgid "Nothing is added to your mail until it has all been read."
 msgstr "No se agrega nada a su correo hasta que se haya leído todo."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Nothing is lost. Keep the one you want, or keep both as pages of their own."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/share.rs
@@ -10369,6 +10464,11 @@ msgstr "En este equipo, para el correo de todas las cuentas"
 #, fuzzy
 msgid "On this computer. They have no views of their own yet."
 msgstr "En este equipo. Todavía no tienen vistas propias."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "On this day"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/backstage.rs
@@ -11094,6 +11194,11 @@ msgid "Page Up"
 msgstr "Re Pág"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Page deleted"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
 #, fuzzy
 msgid "Page opened."
@@ -11105,11 +11210,21 @@ msgstr "Página abierta."
 msgid "Page {page} of {pages}"
 msgstr "Página {page} de {pages}"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Pages are kept as ordinary messages in a folder named Journal. They aren't encrypted: your mail provider can read them."
+msgstr ""
+
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt crates/ui-egui/src/attachment_open.rs
 #, fuzzy
 msgid "Pages like this open in the browser, where scripts in them run. Open it only if you know who sent it and expect it."
 msgstr "Las páginas como esta se abren en el navegador, donde se ejecutan sus scripts. Ábrala solo si sabe quién la envió y la esperaba."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Pages you write appear here."
+msgstr ""
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -11184,7 +11299,7 @@ msgid "Pattern"
 msgstr "Patrón"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Shell.kt crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/ribbon.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Shell.kt crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Pending development"
 msgstr "Pendiente de desarrollo"
@@ -11468,7 +11583,7 @@ msgid "Previous Message"
 msgstr "Mensaje anterior"
 
 #. interface
-#: crates/ui-egui/src/date_picker.rs
+#: crates/ui-egui/src/date_picker.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Previous Month"
 msgstr "Mes anterior"
@@ -11670,7 +11785,7 @@ msgid "Re-classify sender"
 msgstr ""
 
 #. interface
-#: crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/notes_view.rs
+#: crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/notes_view.rs
 #, fuzzy
 msgid "Read"
 msgstr "Leído"
@@ -12381,6 +12496,11 @@ msgstr ""
 msgid "Reset View"
 msgstr "Restablecer vista"
 
+#. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Resolve Journal Page"
+msgstr ""
+
 #. command label, ribbon, ribbon location
 #: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar/meeting.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/compose.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -12777,6 +12897,11 @@ msgid "Save Draft"
 msgstr "Guardar borrador"
 
 #. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Save Journal Page"
+msgstr ""
+
+#. command label
 #: crates/engine/src/cmd/file.rs
 #, fuzzy
 msgid "Save Mailbox"
@@ -12880,6 +13005,11 @@ msgid "Saved Text"
 msgstr "Texto guardado"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Saved here, not yet in your account"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/calendar_sync.rs
 #, fuzzy
 msgid "Saved on this computer only: this item is not in your Outlook calendar"
@@ -12896,6 +13026,11 @@ msgstr "Mensaje guardado en {name}"
 #, fuzzy
 msgid "Saved to Drafts"
 msgstr "Guardado en Borradores"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Saved to your account"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/files.rs
@@ -13162,6 +13297,11 @@ msgstr "Buscar personas"
 #, fuzzy
 msgid "Search time zones"
 msgstr "Buscar zonas horarias"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Search your journal"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mail_view/server_rows.rs
@@ -14584,6 +14724,11 @@ msgid "Something did not go through, or did not arrive as it was sent. The steps
 msgstr "Algo no llegó, o no llegó tal como se envió. Los pasos siguientes indican qué."
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Something small that went well…"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/credits.rs
 #, fuzzy
 msgid "Sort by"
@@ -14643,6 +14788,11 @@ msgid "Start again from the details"
 msgstr "Empezar de nuevo a partir de los datos"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Start anywhere…"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Start date"
@@ -14665,6 +14815,11 @@ msgstr "Empezar de nuevo"
 #, fuzzy
 msgid "Start time:"
 msgstr "Hora de inicio:"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Start writing"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/sync_panel.rs
@@ -15998,6 +16153,16 @@ msgstr "Las fuentes de la interfaz son Inter, Source Sans 3 y JetBrains Mono (SI
 #, fuzzy
 msgid "The invitation doesn't say who to answer."
 msgstr "La invitación no indica a quién responder."
+
+#. interface
+#: crates/ui-egui/src/lib.rs
+msgid "The journal is in the desktop app."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "The journal needs an IMAP account. Add one to begin; other kinds of account can't keep it yet."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/merge_contacts.rs
@@ -17781,6 +17946,11 @@ msgid "This message's Digital signature can't be checked."
 msgstr "No se puede comprobar la firma digital de este mensaje."
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "This page was changed on two computers"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/view.rs
 #, fuzzy
 msgid "This picture couldn't be downloaded: {why}."
@@ -17998,6 +18168,11 @@ msgstr "Zonas horarias"
 msgid "Title"
 msgstr "Título"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Title (optional)"
+msgstr ""
+
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MessageHeader.kt crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/compose.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/meeting_dialogs/share.rs
 #, fuzzy
@@ -18143,7 +18318,7 @@ msgid "To: {names}"
 msgstr "Para: {names}"
 
 #. android, command label, interface, name, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarSpeech.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/time/src/lib.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/date_picker.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarSpeech.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/time/src/lib.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/date_picker.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
 #, fuzzy
 msgid "Today"
 msgstr "Hoy"
@@ -18358,7 +18533,7 @@ msgid "Underline"
 msgstr "Subrayado"
 
 #. android, command label, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MailListScreen.kt crates/engine/src/cmd/edit.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/send_later.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MailListScreen.kt crates/engine/src/cmd/edit.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/send_later.rs
 #, fuzzy
 msgid "Undo"
 msgstr "Deshacer"
@@ -18854,6 +19029,16 @@ msgid "What MailCraft sends, and to whom"
 msgstr "Qué envía MailCraft y a quién"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What did you notice today?"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What do you want to remember about today?"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/report_problem.rs
 #, fuzzy
 msgid "What happened"
@@ -18908,10 +19093,20 @@ msgid "What to do next"
 msgstr "Qué hacer a continuación"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What was on your mind this morning?"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/graph_fetch.rs
 #, fuzzy
 msgid "What was waiting for the form to be closed was called off: another download took its place."
 msgstr "Lo que esperaba a que se cerrara el formulario se ha cancelado: otra descarga ha ocupado su lugar."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What would you tell a friend about today?"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -19010,6 +19205,11 @@ msgstr "Si se celebra en línea lo decide su organizador."
 #, fuzzy
 msgid "Which keys your GnuPG trusts fully, last read: {when}. It is read again when Corre comes back to the front, and by Refresh."
 msgstr "Qué claves valida plenamente su GnuPG, última lectura: {when}. Se vuelve a leer cuando Corre pasa a primer plano y con Actualizar."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Who did you talk to, and what stayed with you?"
+msgstr ""
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -19167,6 +19367,11 @@ msgstr "Horario laboral"
 msgid "Working offline: mail you send waits in the Outbox"
 msgstr "Trabajando sin conexión: el correo que envíe espera en la Bandeja de salida"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Write"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -19190,6 +19395,11 @@ msgstr "Escriba su mensaje"
 #, fuzzy
 msgid "Write your signature"
 msgstr "Escriba su firma"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Writing…"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/munki.rs
@@ -19220,8 +19430,8 @@ msgstr "Yahoo Mail"
 msgid "Yes"
 msgstr "Sí"
 
-#. name
-#: crates/time/src/lib.rs
+#. interface, name
+#: crates/time/src/lib.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Yesterday"
 msgstr "Ayer"
@@ -19399,6 +19609,11 @@ msgstr "El DNS de su dominio no indica ningún servidor para la configuración a
 #, fuzzy
 msgid "Your domain's DNS points its autodiscover name at {host}, but doesn't name it in the record for Exchange's automatic setup. It may be a web host rather than your organisation's mail server."
 msgstr "El DNS de su dominio apunta su nombre autodiscover a {host}, pero no lo indica en el registro de la configuración automática de Exchange. Puede ser un alojamiento web y no el servidor de correo de su organización."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Your journal lives in your own mail account, so it is there on every computer you use Corre on."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -19832,6 +20047,11 @@ msgid "a folder needs a name"
 msgstr "una carpeta necesita un nombre"
 
 #. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "a journal entry holds 1 MB of text at most"
+msgstr ""
+
+#. what a command says
 #: crates/model/src/rich.rs crates/model/src/rich/body.rs
 #, fuzzy
 msgid "a link goes to an address like https://..., mailto:... or ms-settings:..., never javascript:, vbscript:, data: or file:"
@@ -20106,6 +20326,11 @@ msgstr "cancelado"
 #, fuzzy
 msgid "choose a time within a year"
 msgstr "elija una hora dentro de un año"
+
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "choose the account the journal is kept in first"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/mail.rs
@@ -20607,7 +20832,7 @@ msgid "no account with id {account}"
 msgstr "no hay ninguna cuenta con el id {account}"
 
 #. what a command says
-#: crates/engine/src/cmd/account.rs crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/dav_account.rs crates/engine/src/cmd/ews_mail.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/graph_mail.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/graph_switch.rs crates/engine/src/cmd/jmap_mail.rs crates/engine/src/cmd/offline.rs crates/engine/src/cmd/remote.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/shared.rs crates/engine/src/cmd/signature.rs
+#: crates/engine/src/cmd/account.rs crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/dav_account.rs crates/engine/src/cmd/diary.rs crates/engine/src/cmd/ews_mail.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/graph_mail.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/graph_switch.rs crates/engine/src/cmd/jmap_mail.rs crates/engine/src/cmd/offline.rs crates/engine/src/cmd/remote.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/shared.rs crates/engine/src/cmd/signature.rs
 #, fuzzy
 msgid "no account with id {id}"
 msgstr "no hay ninguna cuenta con el id. {id}"
@@ -20775,10 +21000,20 @@ msgid "no such attachment"
 msgstr "no existen esos datos adjuntos"
 
 #. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "no such journal entry"
+msgstr ""
+
+#. what a command says
 #: crates/model/src/rich.rs
 #, fuzzy
 msgid "no such paragraph"
 msgstr "no existe ese párrafo"
+
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "no such version of the journal entry"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/tasks/status.rs
@@ -21223,6 +21458,11 @@ msgstr "aún no se ha leído la Bandeja de entrada de esta cuenta"
 #, fuzzy
 msgid "the OpenPGP key is larger than a Public key is kept"
 msgstr "la clave OpenPGP es mayor de lo que se guarda una clave pública"
+
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "the account has no Journal folder"
+msgstr ""
 
 #. why a mail server couldn't be used
 #: crates/net/src/sync.rs
@@ -22526,6 +22766,16 @@ msgstr "esta copia de Corre no se instaló con su instalador (.msi), así que Wi
 msgid "working offline"
 msgstr "sin conexión"
 
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "write something first"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "written"
+msgstr ""
+
 #. name
 #: crates/model/src/calendar.rs
 #, fuzzy
@@ -23048,6 +23298,11 @@ msgstr "{name} no es un buzón compartido: quítelo con account.remove"
 #, fuzzy
 msgid "{name} isn't an Exchange server account"
 msgstr "{name} no es una cuenta de servidor Exchange"
+
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "{name} isn't an IMAP account, and the journal is kept in one"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/graph_mail.rs

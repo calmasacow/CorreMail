@@ -88,14 +88,6 @@ pub fn module_bar(app: &mut MailApp, ui: &mut Ui) {
                 let _ = app.run(id, json!({}));
             }
         }
-        // What a .pst file's notes and journal entries will be read in: kept, with no view yet.
-        {
-            let (icon, name) = ("journal", tl!("Journal"));
-            let (r, resp) = ui.allocate_exact_size(vec2(RAIL_W, RAIL_PITCH), Sense::hover());
-            let ink = t.icon.linear_multiply(0.45);
-            icons::paint(ui.painter(), Rect::from_center_size(r.center(), vec2(24.0, 24.0)), icon, ink, ink);
-            resp.on_hover_text(format!("{name}: {}", tl!("Pending development")));
-        }
     });
 }
 
@@ -107,13 +99,14 @@ const FOOT_NAME: f32 = 12.0;
 const FOOT_NAME_ROOM: f32 = 22.0;
 
 /// The icon and command id of each module, in the order both the bar and the foot show them.
-fn module_buttons() -> [(Module, &'static str, &'static str); 5] {
+fn module_buttons() -> [(Module, &'static str, &'static str); 6] {
     [
         (Module::Mail, "mail", "view.mail"),
         (Module::Calendar, "calendar", "view.calendar"),
         (Module::People, "people", "view.people"),
         (Module::Tasks, "tasks", "view.tasks"),
         (Module::Notes, "notes", "view.notes"),
+        (Module::Journal, "journal", "view.journal"),
     ]
 }
 
@@ -123,7 +116,9 @@ fn module_buttons() -> [(Module, &'static str, &'static str); 5] {
 /// and Tasks always have theirs. Without a pane the bar down the window's edge stays, so the
 /// switch is never out of reach.
 pub fn foot_in_use(s: &mailcraft_engine::Session) -> bool {
-    s.view.nav_foot && (s.view.folder_pane || matches!(s.view.module, Module::People | Module::Tasks))
+    // (Notes and Journal have no such pane: the bar stays.)
+    let pane = !matches!(s.view.module, Module::Notes | Module::Journal);
+    pane && s.view.nav_foot && (s.view.folder_pane || matches!(s.view.module, Module::People | Module::Tasks))
 }
 
 /// Whether a module's name is written beside its icon in the row (#1174): all four or none, so
@@ -148,7 +143,7 @@ pub fn module_foot(app: &mut MailApp, ui: &mut Ui) {
         |ui| {
             ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
             let room = ui.max_rect();
-            let each = (room.width() / 5.0).max(1.0);
+            let each = (room.width() / module_buttons().len() as f32).max(1.0);
             // The names show for all four or for none, so the row doesn't read half named as the
             // pane narrows: the longest of them is what has to fit.
             let widest = module_buttons()

@@ -131,6 +131,8 @@ pub mod jmap_mail;
 #[cfg(test)]
 mod job_replacement_tests;
 mod jobs;
+#[cfg(not(target_arch = "wasm32"))]
+mod journal_view;
 mod keep_offline;
 #[cfg(test)]
 mod key_chain_tests;
@@ -1480,6 +1482,8 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
 pub struct MailApp {
     #[cfg(not(target_arch = "wasm32"))]
     notes_editor: notes_view::State,
+    #[cfg(not(target_arch = "wasm32"))]
+    journal: journal_view::State,
     attachment_preview: Option<attachment_preview::Preview>,
     pending_attachment_preview: Option<attachment_preview::Click>,
     pub session: Session,
@@ -1856,6 +1860,8 @@ impl MailApp {
         MailApp {
             #[cfg(not(target_arch = "wasm32"))]
             notes_editor: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            journal: Default::default(),
             session,
             trust_anchors_arriving: None,
             row_checks_left: 1,
@@ -2311,6 +2317,14 @@ impl MailApp {
         // Whatever replaces the mailbox gives up one being read in the background, which would
         // otherwise take the place of this one later.
         if matches!(id, "file.open" | "file.new") {
+            // Nor is a journal page written into the next mailbox.
+            #[cfg(not(target_arch = "wasm32"))]
+            {
+                if !journal_view::save(self) {
+                    return Err(tl!("A journal page couldn't be saved").into());
+                }
+                self.journal = Default::default();
+            }
             opening::cancel_ahead(self);
         }
         if let Some(r) = self.ui_command(id, &params) {
@@ -5383,6 +5397,8 @@ impl MailApp {
         notes_view::tick(self);
         let t0 = now_ms();
         let ctx = ui.ctx().clone();
+        #[cfg(not(target_arch = "wasm32"))]
+        journal_view::tick(self, &ctx);
         self.apply_language();
         // Fonts installed by `logic` take effect on the next frame.
         if self.fonts_frames < 2 {
@@ -5421,6 +5437,8 @@ impl MailApp {
         advanced_search::follow(self);
         advanced_search::escape(self, &ctx);
         // Shortcuts first, so the frame shows what the key did.
+        #[cfg(not(target_arch = "wasm32"))]
+        journal_view::keys(self, &ctx);
         keys::global_shortcuts(self, &ctx);
         if self.ui.backstage {
             backstage::show(self, ui);
@@ -5449,6 +5467,12 @@ impl MailApp {
                     notes_view::show(self, ui);
                     #[cfg(target_arch = "wasm32")]
                     ui.label(tl!("Open local Markdown vaults in the desktop app."));
+                }
+                mailcraft_engine::Module::Journal => {
+                    #[cfg(not(target_arch = "wasm32"))]
+                    journal_view::show(self, ui);
+                    #[cfg(target_arch = "wasm32")]
+                    ui.label(tl!("The journal is in the desktop app."));
                 }
             });
         }
@@ -5483,6 +5507,11 @@ impl MailApp {
         #[cfg(not(target_arch = "wasm32"))]
         if !notes_view::save(self) {
             self.session.view.module = mailcraft_engine::Module::Notes;
+            return false;
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if !journal_view::save(self) {
+            self.session.view.module = mailcraft_engine::Module::Journal;
             return false;
         }
         // What closing waited for being written lets this one close request through, and no

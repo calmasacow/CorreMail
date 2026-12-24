@@ -112,6 +112,7 @@ impl Access {
 
 const SAFE: &[&str] = &[
     "view.notes",
+    "view.journal",
     "munki.view",
     "munki.route",
     "munki.stack",
@@ -382,6 +383,9 @@ const SAFE: &[&str] = &[
     "notes.get",
     "journal.list",
     "journal.get",
+    // The owner's own journal, read as mail is; writing in it puts a message on the server.
+    "diary.list",
+    "diary.get",
     "tasks.arrange",
     "tasks.categorize",
     "tasks.fromMessage",
@@ -443,6 +447,8 @@ const SAFE: &[&str] = &[
 ];
 
 const SEND: &[&str] = &[
+    "diary.save",
+    "diary.resolve",
     "compose.send",
     // Send, not before a time; and a new time for mail waiting in the Outbox, which may be sooner (#950).
     "compose.sendLater",
@@ -461,6 +467,7 @@ const SEND: &[&str] = &[
 ];
 
 const DELETE: &[&str] = &[
+    "diary.delete",
     "mail.deletePermanently",
     "mail.removeAttachment",
     "folder.delete",
@@ -482,6 +489,7 @@ const DELETE: &[&str] = &[
 ];
 
 const ACCOUNTS: &[&str] = &[
+    "diary.setup",
     "account.add",
     "account.edit",
     "account.remove",

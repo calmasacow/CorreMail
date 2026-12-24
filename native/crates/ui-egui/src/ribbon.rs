@@ -392,6 +392,7 @@ pub(crate) fn describe_tab(app: &MailApp, name: &str) -> Tab {
             Module::People => (home_people(app), "Home people"),
             Module::Tasks => (home_tasks(app), "Home tasks"),
             Module::Notes => (Tab::of(Vec::new()), "Notes"),
+            Module::Journal => (Tab::of(Vec::new()), "Journal"),
         },
     };
     if app.services.recent_attachments.is_some() {
@@ -2233,7 +2234,7 @@ pub fn show(app: &mut MailApp, ui: &mut Ui) {
             let _ = app.run("ui.collapseRibbon", json!({}));
         }
     }
-    if app.ui.ribbon_collapsed || (app.session.view.module == Module::Notes && app.ui.tab == "Home") {
+    if app.ui.ribbon_collapsed || (matches!(app.session.view.module, Module::Notes | Module::Journal) && app.ui.tab == "Home") {
         return;
     }
     let tab = describe(app);

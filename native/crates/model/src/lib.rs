@@ -20,6 +20,7 @@ mod dav_server;
 pub mod device_limits;
 #[cfg(test)]
 mod device_limits_tests;
+pub mod diary;
 pub mod digital_signature;
 mod ews_server;
 pub mod gmail;
@@ -185,6 +186,8 @@ mod auto_replies_tests;
 mod calendar_rights_tests;
 #[cfg(test)]
 mod contact_key_tests;
+#[cfg(test)]
+mod diary_tests;
 #[cfg(test)]
 mod gmail_labels_tests;
 #[cfg(test)]

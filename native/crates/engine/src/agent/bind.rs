@@ -103,6 +103,7 @@ pub fn object(id: &str) -> Option<Object> {
         _ if CALENDARS.contains(&id) => Calendar,
         "category.remove" | "category.rename" => Category,
         "account.setAutomaticReplies"
+        | "diary.setup"
         | "account.add"
         | "account.edit"
         | "account.remove"
@@ -142,6 +143,9 @@ pub fn object(id: &str) -> Option<Object> {
         "file.new" | "file.open" | "file.save" | "file.saveAs" => Mailbox,
         "edit.undo" | "edit.redo" => Undo,
         "file.options"
+        | "diary.save"
+        | "diary.resolve"
+        | "diary.delete"
         | "sync.offline"
         | "sync.waitBeforeSending"
         | "ui.downloadPicturesAutomatically"

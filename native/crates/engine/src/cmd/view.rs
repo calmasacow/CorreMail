@@ -24,6 +24,7 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("view.calendar", "Calendar", "Navigation", calendar).reads().key("Mod+2"),
         CommandSpec::new("view.people", "People", "Navigation", people).reads().key("Mod+3"),
         CommandSpec::new("view.notes", "Notes", "Navigation", notes).reads().key("Mod+5"),
+        CommandSpec::new("view.journal", "Journal", "Navigation", journal).reads().key("Mod+6"),
         CommandSpec::new("view.tasks", "Tasks", "Navigation", tasks).reads().key("Mod+4"),
         CommandSpec::new("view.readingPane", "Reading Pane", "View › Layout", reading_pane).reads().params(r#"{"value": "right"|"bottom"|"off"}"#),
         CommandSpec::new("view.gmailCategories", "Gmail Categories", "View › Layout", gmail_categories)
@@ -98,6 +99,10 @@ fn people(s: &mut Session, _: &Value) -> CmdResult {
 
 fn notes(s: &mut Session, _: &Value) -> CmdResult {
     module(s, Module::Notes)
+}
+
+fn journal(s: &mut Session, _: &Value) -> CmdResult {
+    module(s, Module::Journal)
 }
 
 fn tasks(s: &mut Session, _: &Value) -> CmdResult {

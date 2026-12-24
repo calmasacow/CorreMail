@@ -42,6 +42,19 @@ through `MAILCRAFT_MS_CLIENT_ID`, `MAILCRAFT_GOOGLE_CLIENT_ID` and
 `MAILCRAFT_GOOGLE_CLIENT_SECRET`. Upstream registration and report-relay defaults
 are cleared. Upstream update checking and installation are disabled.
 
+## Journal
+
+The Journal button opens today's page: type, and it is saved. Pages live in one IMAP account the
+owner picks, as ordinary plain-text (Markdown) messages in a folder named `Journal`, so
+Send/Receive keeps them in step on every computer. They are not encrypted: the mail provider can
+read them. Other kinds of account can't keep the journal yet.
+
+An edit is a new message whose `References` name what it replaces; the old one is deleted only
+once the new one is on the server. A page changed on two computers shows both versions until the
+owner keeps one or both. Deleted pages go to Deleted Items. The download limit does not apply to
+the folder. Format: `crates/model/src/diary.rs`; commands: `diary.*`. Text only, no attachments.
+On Gmail, pages also show in All Mail.
+
 ## Vault notes
 
 Open Notes, then Open vault…; select an Obsidian vault or any Markdown folder.

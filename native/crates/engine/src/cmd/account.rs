@@ -891,6 +891,7 @@ pub fn sync_request(s: &Session, account: Id) -> Result<SyncRequest, CmdError> {
     }
     let mut again = super::imap_again::wanted(&s.mailbox, account, s.now());
     let now = s.now();
+    let journal = s.mailbox.diary_account().filter(|a| *a == account).and_then(|a| s.mailbox.diary_folder(a));
     let folders = s
         .mailbox
         .folders
@@ -905,6 +906,7 @@ pub fn sync_request(s: &Session, account: Id) -> Result<SyncRequest, CmdError> {
             uid_from: f.uid_from,
             known_uids: known.remove(&f.id).unwrap_or_default(),
             again: again.remove(&f.id).unwrap_or_default(),
+            whole: journal == Some(f.id),
             // Good to pass the folder over by until the next reading in full is due (#276).
             status: f.imap_status.filter(|st| (0..super::graph_mail::FULL_SWEEP_EVERY).contains(&now.saturating_sub(st.at))),
         })
@@ -1403,6 +1405,9 @@ fn apply_sync_piece(s: &mut Session, run: &mut SyncTotals, mut result: SyncResul
     if !partial {
         // What nothing will answer any more is let go of (#30).
         super::mail::check_again::settle(&mut s.mailbox);
+        if s.mailbox.tidy_diary(account) {
+            s.mailbox_changed();
+        }
         let held = super::graph_place::held_for_this_computer(s, account);
         for said in super::graph_place::unreadable_waiting(s, account).into_iter().chain(held) {
             if !run.errors.contains(&said) {
@@ -1475,6 +1480,7 @@ fn take_in_news(s: &mut Session, account: Id, result: &mut SyncResult) -> (Count
     gmail_refused(mb, account, (&result.gmail_refused, result.gmail_unsent), lang, &mut result.errors);
     places_finished(mb, account, &mut on_server, &result.placed, &result.unplaced);
     on_server.expect(mb, account);
+    super::diary::adopt_folder(mb, account, &mut on_server.by_remote, &result.listed);
     adopt_listed(mb, account, &mut on_server, &result.listed);
     // Only what is really new counts as new: not the server's copy of a message that was here.
     let mut counts = Counts::default();
