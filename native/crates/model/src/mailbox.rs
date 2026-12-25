@@ -1216,6 +1216,12 @@ pub struct Mailbox {
     /// they have put one anywhere or answered [`crate::LocalTasks::SendTo`].
     #[serde(skip_serializing_if = "Option::is_none")]
     pub task_place: Option<Id>,
+    /// The IMAP account the owner keeps the journal in ([`crate::diary`]).
+    #[serde(skip_serializing_if = "Option::is_none", deserialize_with = "crate::sync::lenient")]
+    pub journal_account: Option<Id>,
+    /// The owner has the journal encrypted with a password ([`Mailbox::diary_sealed`]).
+    #[serde(skip_serializing_if = "is_false", deserialize_with = "crate::sync::lenient_or_default")]
+    pub journal_sealed: bool,
     /// Changes to events that a server said it took and that no download has shown yet
     /// ([`crate::remote::EventCheck`]).
     #[serde(skip_serializing_if = "Vec::is_empty", deserialize_with = "crate::sync::lenient_list")]
@@ -1307,6 +1313,8 @@ impl Default for Mailbox {
             shared_task_lists: BTreeMap::new(),
             local_tasks: crate::LocalTasks::Unasked,
             task_place: None,
+            journal_account: None,
+            journal_sealed: false,
             event_checks: Vec::new(),
             favorites_from_server: Vec::new(),
             queued: Vec::new(),
@@ -1523,6 +1531,8 @@ impl Mailbox {
         // before it (`migrate_waiting_tasks`).
         let sent_to = if let crate::LocalTasks::SendTo(account) = self.local_tasks { Some(account) } else { None };
         self.task_place = self.task_place.filter(|place| !going.contains(place)).or(sent_to);
+        self.journal_account = self.journal_account.filter(|a| !going.contains(a));
+        self.journal_sealed &= self.journal_account.is_some();
         self.queued.retain(|queued| !going.contains(&queued.account()));
         self.favorites_from_server.retain(|list| !going.contains(&list.account));
         self.tidy_listed_twice();

@@ -162,6 +162,7 @@ Navigation|Modules|Calendar|view.calendar
 Navigation|Modules|People|view.people
 Navigation|Modules|Tasks|view.tasks
 Navigation|Modules|Notes|view.notes
+Navigation|Modules|Journal|view.journal
 Message|Clipboard|Paste|edit.paste
 Message|Clipboard|Cut|edit.cut
 Message|Clipboard|Copy|edit.copy

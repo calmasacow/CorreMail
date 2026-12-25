@@ -1424,7 +1424,7 @@ mod event {
         let names = reading.then(|| {
             use std::hash::{Hash as _, Hasher as _};
             let mut hasher = std::collections::hash_map::DefaultHasher::new();
-            (text.as_str(), s.rev(), t.dark, font.size.to_bits()).hash(&mut hasher);
+            (text.as_str(), s.rev(), t.stamp(), font.size.to_bits()).hash(&mut hasher);
             let stamp = hasher.finish();
             let kept = id.with("names");
             match ui.data(|d| d.get_temp::<(u64, egui::text::LayoutJob)>(kept)).filter(|(at, _)| *at == stamp) {

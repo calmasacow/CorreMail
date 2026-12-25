@@ -131,6 +131,8 @@ pub mod jmap_mail;
 #[cfg(test)]
 mod job_replacement_tests;
 mod jobs;
+#[cfg(not(target_arch = "wasm32"))]
+mod journal_view;
 mod keep_offline;
 #[cfg(test)]
 mod key_chain_tests;
@@ -849,7 +851,7 @@ pub struct UiState {
     pub ribbon_collapsed: bool,
     /// The ribbon's layout: one row of commands (simplified, the default), or three rows in groups.
     pub ribbon_mode: ribbon::Mode,
-    /// Interface theme: light, dark, or follow the OS appearance.
+    /// Interface theme: light, dark, or follow the OS appearance or the Omarchy theme.
     pub theme: theme::Appearance,
     /// High contrast: a stronger version of whichever theme is in use.
     #[serde(deserialize_with = "theme::lenient_bool")]
@@ -1065,7 +1067,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         r#"{"name": "commands"|"event"|"meeting"|"editEvent"|"contact"|"editContact"|"task"|"editTask"|"folder"|"goToDate"|"moveItems"|"copyItems"|"openCalendar"|"subscribe"|"link"|"dateTime"|"wordCount"|"account"|"categories"|"rules"|"junkOptions"|"about"|"contributors"|"testers"|"reportProblem"|"proposeTime"|"forwardMeeting"|"proposals", …} (account: "email"?: string to start with, or "id": number for that account's settings, and with "page": "approval" the page that says what to do when its organisation has to approve Corre first (as `ui.approvalHelp` opens it); proposeTime: "id"?: number (an item of the calendar) | "message": number (an invitation in the mail); forwardMeeting: "id"?: number; proposals: "id"?: number | "message": number; moveItems, copyItems: the folder for the selected messages (Move to Folder and Copy to Folder without one), never other messages; junkOptions: "list"?: "safe"|"blocked" (the page it opens on); categories: "account"?: number (whose list it opens on); rules: "folder"?: number, "id"?: number (the New rule filled in to move the mail of that message's sender, default the selected one's, to the folder: Always Move Messages From This Sender) — the first two write to other people only from their own Propose and Send buttons)"#,
     ),
     ("ui.closeDialog", "Close Dialog", "Window", "{}"),
-    ("ui.theme", "Interface Theme", "File › Options", r#"{"value": "light"|"dark"|"system"}"#),
+    (
+        "ui.theme",
+        "Interface Theme",
+        "File › Options",
+        r#"{"value": "light"|"dark"|"system"|"omarchy" (the Omarchy desktop's theme, live; elsewhere as system)}"#,
+    ),
     ("ui.highContrast", "High Contrast", "File › Options", r#"{"on": true|false}"#),
     (
         "ui.animations",
@@ -1480,6 +1487,8 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
 pub struct MailApp {
     #[cfg(not(target_arch = "wasm32"))]
     notes_editor: notes_view::State,
+    #[cfg(not(target_arch = "wasm32"))]
+    journal: journal_view::State,
     attachment_preview: Option<attachment_preview::Preview>,
     pending_attachment_preview: Option<attachment_preview::Click>,
     pub session: Session,
@@ -1856,6 +1865,8 @@ impl MailApp {
         MailApp {
             #[cfg(not(target_arch = "wasm32"))]
             notes_editor: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            journal: Default::default(),
             session,
             trust_anchors_arriving: None,
             row_checks_left: 1,
@@ -2311,6 +2322,14 @@ impl MailApp {
         // Whatever replaces the mailbox gives up one being read in the background, which would
         // otherwise take the place of this one later.
         if matches!(id, "file.open" | "file.new") {
+            // Nor is a journal page written into the next mailbox.
+            #[cfg(not(target_arch = "wasm32"))]
+            {
+                if !journal_view::save(self) {
+                    return Err(tl!("A journal page couldn't be saved").into());
+                }
+                self.journal = Default::default();
+            }
             opening::cancel_ahead(self);
         }
         if let Some(r) = self.ui_command(id, &params) {
@@ -2589,7 +2608,7 @@ impl MailApp {
                     self.ui.theme = a;
                     Ok(json!({"value": a.code()}))
                 }
-                None => Err("`value` is light, dark or system".into()),
+                None => Err("`value` is light, dark, system or omarchy".into()),
             },
             "ui.animations" => match s("value").and_then(motion::Motion::from_code) {
                 Some(m) => {
@@ -3142,6 +3161,17 @@ impl MailApp {
         }
         let Some(account) = self.session.mailbox.account(account) else { return };
         let key = Self::secret_key(kind, account);
+        self.keep_secret(key, secret);
+    }
+
+    /// The name the journal's password is kept under: the account's address alone. It opens the
+    /// pages here and is given to no server, so it stays when the account's servers change.
+    fn diary_secret_key(a: &mailcraft_model::Account) -> String {
+        format!("journal:{}", a.email.trim().to_ascii_lowercase())
+    }
+
+    /// Put a secret in the operating system's credential store, and note its name.
+    fn keep_secret(&mut self, key: String, secret: &str) {
         let Some(store) = &self.services.secrets else { return };
         match store.set(&key, secret) {
             Ok(()) => {
@@ -3176,6 +3206,7 @@ impl MailApp {
                 keys.extend(Self::secret_keys_of(kind, a));
             }
             keys.extend(Self::dav_secret_keys(a));
+            keys.push(Self::diary_secret_key(a));
         }
         keys.sort();
         keys.dedup();
@@ -3230,6 +3261,8 @@ impl MailApp {
         let mut gone = Vec::new();
         let dav = if with_dav { Self::dav_secret_keys(a) } else { Vec::new() };
         let named = ["password", "refresh"].into_iter().flat_map(|kind| Self::secret_keys_of(kind, a)).chain(dav);
+        // (`with_dav`: the account goes, and the journal in it.)
+        let named = named.chain(with_dav.then(|| Self::diary_secret_key(a)));
         for key in named {
             store.delete(&key);
             if store.get(&key).is_none() {
@@ -4873,12 +4906,14 @@ impl MailApp {
             self.styled = true;
         }
         // Settled from the main window's input, so every window has the same theme.
-        let preference = self.ui.theme.preference(theme::main_system_theme(ctx));
+        let omarchy = theme::omarchy(ctx).filter(|_| self.ui.theme == theme::Appearance::Omarchy);
+        let preference = self.ui.theme.preference(omarchy.map(|o| o.theme()).or_else(|| theme::main_system_theme(ctx)));
         let choice = theme::ThemeChoice {
             appearance: self.ui.theme,
             accent: self.ui.accent,
             high_contrast: self.ui.high_contrast,
             dark_style: self.ui.dark_style,
+            omarchy,
         };
         if self.applied_theme != Some((preference, choice)) {
             theme::apply(ctx, preference, &choice);
@@ -5383,6 +5418,8 @@ impl MailApp {
         notes_view::tick(self);
         let t0 = now_ms();
         let ctx = ui.ctx().clone();
+        #[cfg(not(target_arch = "wasm32"))]
+        journal_view::tick(self, &ctx);
         self.apply_language();
         // Fonts installed by `logic` take effect on the next frame.
         if self.fonts_frames < 2 {
@@ -5421,6 +5458,8 @@ impl MailApp {
         advanced_search::follow(self);
         advanced_search::escape(self, &ctx);
         // Shortcuts first, so the frame shows what the key did.
+        #[cfg(not(target_arch = "wasm32"))]
+        journal_view::keys(self, &ctx);
         keys::global_shortcuts(self, &ctx);
         if self.ui.backstage {
             backstage::show(self, ui);
@@ -5449,6 +5488,12 @@ impl MailApp {
                     notes_view::show(self, ui);
                     #[cfg(target_arch = "wasm32")]
                     ui.label(tl!("Open local Markdown vaults in the desktop app."));
+                }
+                mailcraft_engine::Module::Journal => {
+                    #[cfg(not(target_arch = "wasm32"))]
+                    journal_view::show(self, ui);
+                    #[cfg(target_arch = "wasm32")]
+                    ui.label(tl!("The journal is in the desktop app."));
                 }
             });
         }
@@ -5483,6 +5528,11 @@ impl MailApp {
         #[cfg(not(target_arch = "wasm32"))]
         if !notes_view::save(self) {
             self.session.view.module = mailcraft_engine::Module::Notes;
+            return false;
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if !journal_view::save(self) {
+            self.session.view.module = mailcraft_engine::Module::Journal;
             return false;
         }
         // What closing waited for being written lets this one close request through, and no

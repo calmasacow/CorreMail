@@ -14,6 +14,7 @@ bug: report it like one.
 | The owner's correspondence (messages, attachments, drafts) | the `.mailcraft` mailbox file and the folder of message content beside it; the servers |
 | Sign-ins: passwords, OAuth refresh and access tokens | memory for the session (`MailApp::passwords`, `MailApp::tokens`); the operating system's credential store when the owner wants them remembered |
 | The owner's own private keys imported into MailCraft (OpenPGP everywhere; S/MIME on Linux and FreeBSD) | the operating system's credential store, the file as it came and still protected by its passphrase, under `key:openpgp:<fingerprint>` or `key:smime:<sha-256>`; only their public facts in `ui.json` |
+| The owner's journal, when they encrypt it | OpenPGP messages in the mailbox file and on the IMAP server, readable with the password alone (dates and sizes show); the password in memory, and in the credential store under `journal:<address>` when sign-ins are remembered |
 | Contacts, calendars, tasks | the mailbox file; the servers |
 | The owner's privacy: when and whether they read a message, where they are, who they are | everything that leaves the computer |
 

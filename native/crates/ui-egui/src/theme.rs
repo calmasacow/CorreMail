@@ -9,8 +9,10 @@ use mailcraft_model::rich::Font;
 
 mod accent;
 mod blue;
+mod omarchy;
 pub use accent::{Accent, AccentInk, lenient_bool};
 pub use blue::DarkStyle;
+pub use omarchy::{Omarchy, omarchy, set_omarchy};
 
 /// Corre's own colour, the teal of its icon (and its darker ink for text on light
 /// backgrounds). The interface itself is neutral greys with a blue accent: see [`Tokens`].
@@ -27,11 +29,19 @@ pub enum Appearance {
     Dark,
     #[default]
     System,
+    /// The colours of the Omarchy desktop's theme, live; as `System` where there is none.
+    Omarchy,
 }
 
 impl Appearance {
     /// In menu order.
-    pub const ALL: [Appearance; 3] = [Appearance::System, Appearance::Light, Appearance::Dark];
+    pub const ALL: [Appearance; 4] = [Appearance::System, Appearance::Light, Appearance::Dark, Appearance::Omarchy];
+
+    /// The ones to choose from here: following Omarchy only on Omarchy.
+    pub fn choices(ctx: &egui::Context) -> impl Iterator<Item = Appearance> + use<> {
+        let there = omarchy(ctx).is_some();
+        Appearance::ALL.into_iter().filter(move |a| *a != Appearance::Omarchy || there)
+    }
 
     /// The value used in `ui.json` and by the `ui.theme` command.
     pub fn code(self) -> &'static str {
@@ -39,6 +49,7 @@ impl Appearance {
             Appearance::Light => "light",
             Appearance::Dark => "dark",
             Appearance::System => "system",
+            Appearance::Omarchy => "omarchy",
         }
     }
 
@@ -52,6 +63,7 @@ impl Appearance {
             Appearance::Light => "Light",
             Appearance::Dark => "Dark",
             Appearance::System => "Use system setting",
+            Appearance::Omarchy => "Follow Omarchy",
         }
     }
 
@@ -65,7 +77,7 @@ impl Appearance {
         match self {
             Appearance::Light => egui::ThemePreference::Light,
             Appearance::Dark => egui::ThemePreference::Dark,
-            Appearance::System => match system {
+            Appearance::System | Appearance::Omarchy => match system {
                 Some(egui::Theme::Dark) => egui::ThemePreference::Dark,
                 Some(egui::Theme::Light) | None => egui::ThemePreference::Light,
             },
@@ -477,6 +489,16 @@ impl Tokens {
         palette.tokens(dark)
     }
 
+    /// A number for the colours text is laid out in: a layout kept with it is made again when the
+    /// theme changes.
+    pub fn stamp(&self) -> u64 {
+        use std::hash::{Hash as _, Hasher as _};
+        let mut h = std::hash::DefaultHasher::new();
+        (self.dark, self.high_contrast, self.surface, self.panel, self.input, self.border, self.border_strong).hash(&mut h);
+        (self.text, self.text_dim, self.text_disabled, self.accent, self.accent_text, self.red).hash(&mut h);
+        h.finish()
+    }
+
     /// A chip's fill, from a colour of the mailbox (a category's, a calendar's).
     pub fn data_fill(&self, rgb: Color32) -> Color32 {
         rgb.linear_multiply(self.data_tint)
@@ -541,12 +563,18 @@ pub struct ThemeChoice {
     pub high_contrast: bool,
     /// The greys of the dark theme (#1384).
     pub dark_style: DarkStyle,
+    /// The Omarchy desktop's theme, when it is followed: its colours take the place of the accent
+    /// and the dark style. High contrast keeps its own checked colours.
+    pub omarchy: Option<Omarchy>,
 }
 
 impl ThemeChoice {
     /// The palette this choice shows.
     pub fn palette(&self) -> Palette {
-        Palette::for_choice(self.accent, self.high_contrast, self.dark_style)
+        match self.omarchy {
+            Some(o) if !self.high_contrast => o.palette(),
+            _ => Palette::for_choice(self.accent, self.high_contrast, self.dark_style),
+        }
     }
 }
 
@@ -1418,6 +1446,10 @@ pub fn avatar_color(key: &str, t: &Tokens) -> Color32 {
 #[cfg(test)]
 #[path = "theme_contrast_tests.rs"]
 mod theme_contrast_tests;
+
+#[cfg(test)]
+#[path = "theme_omarchy_tests.rs"]
+mod theme_omarchy_tests;
 
 #[cfg(test)]
 #[path = "theme_bitmap_tests.rs"]

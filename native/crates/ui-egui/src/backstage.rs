@@ -683,7 +683,7 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     row(ui, tl!("Interface theme"), |ui| {
         let cur = app.ui.theme;
         egui::ComboBox::from_id_salt("opt_theme").selected_text(tl!(cur.label())).show_ui(ui, |ui| {
-            for a in crate::theme::Appearance::ALL {
+            for a in crate::theme::Appearance::choices(ui.ctx()) {
                 if ui.selectable_label(a == cur, tl!(a.label())).clicked() {
                     let _ = app.run("ui.theme", json!({"value": a.code()}));
                 }

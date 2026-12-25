@@ -53,6 +53,16 @@ pub struct FolderState {
     /// too old, so that every folder is read in full now and then.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<crate::ImapStatus>,
+    /// Every message is to be here, whatever [`SyncRequest::max_per_folder`] says (the journal).
+    #[serde(skip_serializing_if = "is_false")]
+    pub whole: bool,
+}
+
+impl FolderState {
+    /// How many of the folder's newest messages to have here, by the account's `limit`; 0: all.
+    pub fn limit(&self, limit: u32) -> u32 {
+        if self.whole { 0 } else { limit }
+    }
 }
 
 /// A change made here for the server to take on. Server mailboxes are named by their path

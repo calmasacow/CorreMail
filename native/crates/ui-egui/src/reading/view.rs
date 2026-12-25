@@ -221,9 +221,10 @@ impl Look {
 struct Key {
     /// In whole points.
     width: u32,
-    dark: bool,
+    /// The page's colours ([`Tokens::stamp`]).
+    colors: u64,
     /// A light page ([`on_light_page`]) in a dark window: turned on as the window turns dark,
-    /// `dark` (the page's) stays as it was. In the light theme the page is the window's own, and
+    /// `colors` (the page's) stay as they were. In the light theme the page is the window's own, and
     /// turning the switch lays nothing out again.
     light: bool,
     /// The display scale and the height of a line of text, as bits: the fonts or the zoom changed.
@@ -491,7 +492,7 @@ pub fn show(app: &mut MailApp, ui: &mut Ui, message: &Arc<Message>, place: Place
     let key = Key {
         width: width as u32,
         zoom: zoom.to_bits(),
-        dark: t.dark,
+        colors: t.stamp(),
         light: light && Tokens::get(&ctx).dark,
         scale: ctx.pixels_per_point().to_bits(),
         line: ctx.fonts_mut(|f| f.row_height(&regular(super::layout::BASE_SIZE))).to_bits(),

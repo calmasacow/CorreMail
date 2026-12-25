@@ -359,6 +359,9 @@ fn the_secret_cache_and_the_old_names_are_used_only_where_they_are_listed() {
         // that holds its host (`subscribed_address`), and moved into memory for the session when
         // remembering is switched off (`keep_read_subscription_addresses`): two reads.
         ("subscribed.rs", "secret_cache.get(", 2),
+        // The journal's password (`remembered_diary_password`): it opens pages here, and is given
+        // to no server.
+        ("journal_view.rs", "secret_cache.get(", 1),
     ];
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
     let mut stack = vec![root.clone()];

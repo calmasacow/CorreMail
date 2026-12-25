@@ -40,6 +40,12 @@ pub mod device_limits;
 mod device_limits_relist_tests;
 #[cfg(test)]
 mod device_limits_tests;
+pub mod diary;
+pub mod diary_lock;
+#[cfg(test)]
+mod diary_lock_tests;
+#[cfg(test)]
+mod diary_tests;
 pub mod edit;
 mod ews_down;
 pub mod ews_mail;
@@ -220,6 +226,7 @@ pub fn registry() -> Registry {
     v.extend(imported_dupes::specs());
     v.extend(tasks::specs());
     v.extend(notes::specs());
+    v.extend(diary::specs());
     v.extend(munki::specs());
     #[cfg(not(target_arch = "wasm32"))]
     v.extend(vault::specs());

@@ -412,6 +412,11 @@ msgid "A file dialog is already open."
 msgstr "文件对话框已打开。"
 
 #. interface
+#: crates/ui-egui/src/lib.rs
+msgid "A journal page couldn't be saved"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "A key is marked Verified only in the dialog that shows its fingerprint, by you"
@@ -566,6 +571,11 @@ msgstr "您请求的图片会保留一个月，以便再次阅读邮件时不必
 #, fuzzy
 msgid "A port is a number from 1 to 65535"
 msgstr "端口是 1 到 65535 之间的数字"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "A quiet place to write"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/import_pst.rs
@@ -802,7 +812,7 @@ msgstr ""
 "账户"
 
 #. command label, interface
-#: crates/engine/src/cmd/account.rs crates/ui-egui/src/account_setup.rs crates/ui-egui/src/backstage.rs
+#: crates/engine/src/cmd/account.rs crates/ui-egui/src/account_setup.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Add Account"
 msgstr "添加账户"
@@ -2242,6 +2252,11 @@ msgid "Back to account settings"
 msgstr "返回账户设置"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Back to the page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/notes_view.rs
 msgid "Backlinks"
 msgstr ""
@@ -2324,8 +2339,8 @@ msgstr "正文"
 msgid "Body contains"
 msgstr "正文包含"
 
-#. android, command label, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/format.rs crates/ui-egui/src/ribbon.rs
+#. android, command label, interface, ribbon
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/format.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Bold"
 msgstr "粗体"
@@ -2479,6 +2494,11 @@ msgstr "日历和联系人"
 msgid "Calendar and contacts need your permission: File › Info › Connect calendar and contacts"
 msgstr "日历和联系人需要您的许可：文件 › 信息 › 连接日历和联系人"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Calendar and pages"
+msgstr ""
+
 #. what a command says
 #: crates/engine/src/cmd/dav_sync.rs
 #, fuzzy
@@ -2558,7 +2578,7 @@ msgid "Can't sign"
 msgstr "无法签名"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountDialogs.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/chrome.rs crates/ui-egui/src/close_to_tray.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/import_pst.rs crates/ui-egui/src/import_tree.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountDialogs.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/chrome.rs crates/ui-egui/src/close_to_tray.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/import_pst.rs crates/ui-egui/src/import_tree.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Cancel"
 msgstr "取消"
@@ -2750,6 +2770,11 @@ msgstr "更改颜色"
 #, fuzzy
 msgid "Change the name the folder pane shows for this shared mailbox, and its colour"
 msgstr "更改文件夹窗格中此共享邮箱显示的名称及其颜色"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Change the page's date"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -4272,6 +4297,11 @@ msgid "Delete Folder"
 msgstr "删除文件夹"
 
 #. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Delete Journal Page"
+msgstr ""
+
+#. command label
 #: crates/engine/src/cmd/calendar/invitation.rs
 #, fuzzy
 msgid "Delete Meeting Requests after Responding"
@@ -4342,6 +4372,11 @@ msgstr "回复后从收件箱中删除会议请求"
 #, fuzzy
 msgid "Delete on a conversation's row that takes more than one message asks first."
 msgstr "删除包含多封邮件的会话时，将先征求确认。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Delete page"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -4520,6 +4555,11 @@ msgstr "丢弃"
 #. interface
 #: crates/ui-egui/src/notes_view.rs
 msgid "Discard edits and reload"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Discard it"
 msgstr ""
 
 #. interface
@@ -5144,6 +5184,31 @@ msgid "Enable Rule"
 msgstr "启用规则"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypt"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypt journal…"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypt with a password…"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypt your journal"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypted with another password"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "End"
@@ -5195,6 +5260,11 @@ msgstr "请输入日期和时间。"
 #. interface
 #: crates/ui-egui/src/notes_view.rs
 msgid "Enter a note name"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Enter the password you chose for it."
 msgstr ""
 
 #. ribbon
@@ -5262,6 +5332,11 @@ msgstr "每月"
 #, fuzzy
 msgid "Every other time that was proposed for this meeting."
 msgstr "为此会议提议的所有其他时间。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Every page is encrypted before it leaves this computer, those already written too."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarMapping.kt
@@ -5833,6 +5908,11 @@ msgid ""
 "Up"
 msgstr "后续 ↵ 操作"
 
+#. name
+#: crates/ui-egui/src/theme.rs
+msgid "Follow Omarchy"
+msgstr ""
+
 #. command label, interface, ribbon
 #: crates/engine/src/cmd/compose.rs crates/engine/src/cmd/mail.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -6142,6 +6222,11 @@ msgstr "获取事件"
 #, fuzzy
 msgid "Get Journal Entry"
 msgstr "获取日记条目"
+
+#. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Get Journal Page"
+msgstr ""
 
 #. command label
 #: crates/engine/src/cmd/mail.rs
@@ -6526,6 +6611,11 @@ msgid "Have replies sent to other addresses"
 msgstr "将回复发送到其他地址"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Heading"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading.rs
 #, fuzzy
 msgid "Held:"
@@ -6808,6 +6898,11 @@ msgid "If you don't, nothing is sent, and you can change the servers in Server s
 msgstr "如果不继续，则不会发送任何内容，您可以在“服务器设置”中更改服务器。"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "If you forget the password, your pages are lost: nobody can bring them back. A long phrase is best."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "If you go on, your user name and password are sent to {hosts}. Go on only if you know it is your provider's."
@@ -6830,6 +6925,11 @@ msgstr "如果您有管理员账户，可选择第一项，在 Microsoft 页面�
 #, fuzzy
 msgid "If you have one, paste its application (client) ID here. It comes from a Microsoft Entra app registration: a public client with the redirect URI http://localhost, for accounts in any directory and personal accounts."
 msgstr "如果您有应用程序（客户端）ID，请粘贴在此处。它来自 Microsoft Entra 应用注册：公共客户端，重定向 URI 为 http://localhost，支持任意目录中的账户和个人账户。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "If your journal is encrypted on another computer already, use the same password."
+msgstr ""
 
 #. ribbon, ribbon location
 #: crates/engine/src/cmd/picture.rs crates/ui-egui/src/ribbon.rs
@@ -7432,8 +7532,8 @@ msgstr "它使用的算法不再安全。"
 msgid "It waits on this computer until To Do is allowed for this account"
 msgstr "任务会保留在此计算机上，直到此账户获准使用 To Do"
 
-#. android, command label, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/format.rs crates/ui-egui/src/ribbon.rs
+#. android, command label, interface, ribbon
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/format.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Italic"
 msgstr "斜体"
@@ -7553,11 +7653,16 @@ msgstr "加入在线会议"
 msgid "Join {service} Meeting"
 msgstr "加入 {service} 会议"
 
-#. interface, ribbon location
-#: crates/engine/src/cmd/notes.rs crates/ui-egui/src/nav.rs
+#. command label, interface, name, ribbon location
+#: crates/engine/src/cmd/diary.rs crates/engine/src/cmd/notes.rs crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/ui-egui/src/chrome.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Journal"
 msgstr "日记"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Journal page"
+msgstr ""
 
 #. date and time
 #: crates/i18n/src/date.rs
@@ -7626,6 +7731,11 @@ msgid "Keep Corre running for mail and reminders when you close its window. Clic
 msgstr "关闭窗口后，Corre 会继续运行以收取邮件和提醒。点击时钟旁边的图标可再次显示，或从图标菜单中选择“退出”。如果没有系统托盘，关闭窗口将退出 Corre。"
 
 #. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Keep Journal In"
+msgstr ""
+
+#. command label
 #: crates/engine/src/cmd/device_limits.rs
 #, fuzzy
 msgid "Keep Mail Within This Device's Limits"
@@ -7667,6 +7777,11 @@ msgstr "在此保持来自网络的日历为最新：其地址以 .ics 结尾或
 msgid "Keep account"
 msgstr "保留账户"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Keep both"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 #, fuzzy
@@ -7703,7 +7818,7 @@ msgid "Keep the notes and journal entries"
 msgstr "保留笔记和日记条目"
 
 #. interface
-#: crates/ui-egui/src/merge_contacts.rs
+#: crates/ui-egui/src/journal_view.rs crates/ui-egui/src/merge_contacts.rs
 #, fuzzy
 msgid "Keep this one"
 msgstr "保留这个"
@@ -7936,6 +8051,11 @@ msgstr "链接"
 msgid "Links"
 msgstr "链接"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "List"
+msgstr ""
+
 #. command label
 #: crates/engine/src/cmd/account.rs
 #, fuzzy
@@ -7971,6 +8091,11 @@ msgstr "列出文件夹"
 #, fuzzy
 msgid "List Journal Entries"
 msgstr "列出日记条目"
+
+#. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "List Journal Pages"
+msgstr ""
 
 #. command label
 #: crates/engine/src/cmd/mail.rs
@@ -8809,8 +8934,8 @@ msgstr "星期一"
 msgid "Month"
 msgstr "月份"
 
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
+#. android, interface
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "More"
 msgstr "更多"
@@ -9022,6 +9147,16 @@ msgstr "移至文件夹"
 #, fuzzy
 msgid "Move to the Account's Calendar"
 msgstr "移至账户的日历"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Move to today"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Move to yesterday"
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/RowActionsSheet.kt
@@ -9384,6 +9519,11 @@ msgid "New note name"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "New page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "New rule"
@@ -9422,7 +9562,7 @@ msgid "Next Message"
 msgstr "下一封邮件"
 
 #. interface
-#: crates/ui-egui/src/date_picker.rs
+#: crates/ui-egui/src/date_picker.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Next Month"
 msgstr "下个月"
@@ -10082,6 +10222,11 @@ msgid "Nothing else is on your calendar at that time."
 msgstr "那个时间您的日历上没有其他事项。"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Nothing found."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/sync_panel.rs
 #, fuzzy
 msgid "Nothing has been sent or received yet."
@@ -10104,6 +10249,11 @@ msgstr "其中没有任何内容：将替换此处打开的邮箱"
 #, fuzzy
 msgid "Nothing is added to your mail until it has all been read."
 msgstr "全部读取完成之前，不会向您的邮件中添加任何内容。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Nothing is lost. Keep the one you want, or keep both as pages of their own."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/share.rs
@@ -10364,6 +10514,11 @@ msgid "On this computer. They have no views of their own yet."
 msgstr "保存在这台计算机上。它们尚无各自的视图。"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "On this day"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/backstage.rs
 #, fuzzy
 msgid "On this device only: no mail server"
@@ -10580,7 +10735,7 @@ msgid "Only while Corre isn't the window in front, and only for the Inboxes of y
 msgstr "仅在 Corre 不是前台窗口时通知，且只适用于您自己账户的收件箱。"
 
 #. android, interface, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/reading.rs crates/ui-egui/src/ribbon.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/reading.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Open"
 msgstr "打开"
@@ -11087,6 +11242,11 @@ msgid "Page Up"
 msgstr "向上翻页"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Page deleted"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
 #, fuzzy
 msgid "Page opened."
@@ -11098,11 +11258,21 @@ msgstr "页面已打开。"
 msgid "Page {page} of {pages}"
 msgstr "第 {page} 页，共 {pages} 页"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Pages are kept as messages in a folder named Journal. Your mail provider can read them unless you encrypt them with a password."
+msgstr ""
+
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt crates/ui-egui/src/attachment_open.rs
 #, fuzzy
 msgid "Pages like this open in the browser, where scripts in them run. Open it only if you know who sent it and expect it."
 msgstr "此类页面会在浏览器中打开，页面中的脚本会运行。只有在确认发件人且预期会收到此页面时才打开。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Pages you write appear here."
+msgstr ""
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -11135,10 +11305,15 @@ msgid "Part of your mailbox is damaged"
 msgstr "您的邮箱部分损坏"
 
 #. interface
-#: crates/ui-egui/src/account_setup.rs
+#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Password"
 msgstr "密码"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Password again"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -11177,7 +11352,7 @@ msgid "Pattern"
 msgstr "模式"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Shell.kt crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/ribbon.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Shell.kt crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Pending development"
 msgstr "待开发"
@@ -11459,7 +11634,7 @@ msgid "Previous Message"
 msgstr "上一封邮件"
 
 #. interface
-#: crates/ui-egui/src/date_picker.rs
+#: crates/ui-egui/src/date_picker.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Previous Month"
 msgstr "上个月"
@@ -11662,7 +11837,7 @@ msgid "Re-classify sender"
 msgstr ""
 
 #. interface
-#: crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/notes_view.rs
+#: crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/notes_view.rs
 #, fuzzy
 msgid "Read"
 msgstr "已读"
@@ -12375,6 +12550,11 @@ msgstr ""
 msgid "Reset View"
 msgstr "重置视图"
 
+#. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Resolve Journal Page"
+msgstr ""
+
 #. command label, ribbon, ribbon location
 #: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar/meeting.rs crates/engine/src/cmd/calendar/share.rs crates/engine/src/cmd/compose.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -12771,6 +12951,11 @@ msgid "Save Draft"
 msgstr "保存草稿"
 
 #. command label
+#: crates/engine/src/cmd/diary.rs
+msgid "Save Journal Page"
+msgstr ""
+
+#. command label
 #: crates/engine/src/cmd/file.rs
 #, fuzzy
 msgid "Save Mailbox"
@@ -12876,6 +13061,11 @@ msgid "Saved Text"
 msgstr "已保存的文本"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Saved here, not yet in your account"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/calendar_sync.rs
 #, fuzzy
 msgid "Saved on this computer only: this item is not in your Outlook calendar"
@@ -12892,6 +13082,11 @@ msgstr "已将邮件保存到 {name}"
 #, fuzzy
 msgid "Saved to Drafts"
 msgstr "已保存到草稿"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Saved to your account"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/files.rs
@@ -13156,6 +13351,11 @@ msgstr "搜索联系人"
 #, fuzzy
 msgid "Search time zones"
 msgstr "搜索时区"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Search your journal"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mail_view/server_rows.rs
@@ -14553,6 +14753,11 @@ msgid "Some of the search was checked on this computer"
 msgstr "部分搜索结果已在本机检查"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Some pages were encrypted with another password. Enter that one."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Somebody"
@@ -14575,6 +14780,11 @@ msgstr "此会议由其他人组织，会保留在收到邀请的日历中。"
 #, fuzzy
 msgid "Something did not go through, or did not arrive as it was sent. The steps below say what."
 msgstr "某些操作未完成，或者收到的内容与发送的不一致。下方步骤说明了具体情况。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Something small that went well…"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/credits.rs
@@ -14636,6 +14846,11 @@ msgid "Start again from the details"
 msgstr "返回详细信息重新开始"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Start anywhere…"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Start date"
@@ -14658,6 +14873,11 @@ msgstr "重新开始"
 #, fuzzy
 msgid "Start time:"
 msgstr "开始时间："
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Start writing"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/sync_panel.rs
@@ -15794,6 +16014,11 @@ msgid "The conversations' messages in other folders stay where they are."
 msgstr "这些会话在其他文件夹中的邮件仍保留在原处。"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "The dates of your pages stay visible, and copies your provider already has may stay readable."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "The day after"
@@ -15991,6 +16216,16 @@ msgstr "界面字体为 Inter、Source Sans 3 和 JetBrains Mono（SIL Open Font
 #, fuzzy
 msgid "The invitation doesn't say who to answer."
 msgstr "邀请未说明应向谁回复。"
+
+#. interface
+#: crates/ui-egui/src/lib.rs
+msgid "The journal is in the desktop app."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "The journal needs an IMAP account. Add one to begin; other kinds of account can't keep it yet."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/merge_contacts.rs
@@ -16851,6 +17086,11 @@ msgid "The to-dos sent couldn't be noted: {error}"
 msgstr "无法记录发送的待办事项：{error}"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "The two passwords differ."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
 msgid "The user name is too long or has a character in it that a name can't have"
@@ -17275,6 +17515,11 @@ msgstr "此计算机不信任 {host} 服务器提供的证书。如果这是您�
 #, fuzzy
 msgid "This computer's certification authorities haven't been read yet: the signature is checked again when they are."
 msgstr "尚未读取此计算机的证书颁发机构列表；读取后将重新检查签名。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "This computer's credential store remembers it, as it does your sign-ins."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/zones.rs
@@ -17769,6 +18014,11 @@ msgid "This message's Digital signature can't be checked."
 msgstr "无法验证此邮件的数字签名。"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "This page was changed on two computers"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/view.rs
 #, fuzzy
 msgid "This picture couldn't be downloaded: {why}."
@@ -17986,6 +18236,11 @@ msgstr "时区"
 msgid "Title"
 msgstr "标题"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Title (optional)"
+msgstr ""
+
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MessageHeader.kt crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/compose.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/meeting_dialogs/share.rs
 #, fuzzy
@@ -18131,7 +18386,7 @@ msgid "To: {names}"
 msgstr "收件人：{names}"
 
 #. android, command label, interface, name, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarSpeech.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/time/src/lib.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/date_picker.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarSpeech.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/time/src/lib.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/date_picker.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
 #, fuzzy
 msgid "Today"
 msgstr "今天"
@@ -18346,7 +18601,7 @@ msgid "Underline"
 msgstr "下划线"
 
 #. android, command label, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MailListScreen.kt crates/engine/src/cmd/edit.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/send_later.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MailListScreen.kt crates/engine/src/cmd/edit.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/send_later.rs
 #, fuzzy
 msgid "Undo"
 msgstr "撤销"
@@ -18844,6 +19099,16 @@ msgid "What MailCraft sends, and to whom"
 msgstr "MailCraft 发送什么内容，发送给谁"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What did you notice today?"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What do you want to remember about today?"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/report_problem.rs
 #, fuzzy
 msgid "What happened"
@@ -18898,10 +19163,20 @@ msgid "What to do next"
 msgstr "接下来做什么"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What was on your mind this morning?"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/graph_fetch.rs
 #, fuzzy
 msgid "What was waiting for the form to be closed was called off: another download took its place."
 msgstr "等待表单关闭后执行的操作已取消：另一项下载取代了它。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What would you tell a friend about today?"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -18932,6 +19207,11 @@ msgstr "您所写的内容已从此窗口中清除。"
 #, fuzzy
 msgid "What you wrote is too long for a link to GitHub: shorten it, and add the rest on GitHub"
 msgstr "您输入的内容太长，无法放入 GitHub 链接。请缩短内容，并在 GitHub 上补充其余部分。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What you wrote last isn't saved yet. It is saved once the journal is open."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -19002,6 +19282,11 @@ msgstr "是否在线举行由组织者决定。"
 #, fuzzy
 msgid "Which keys your GnuPG trusts fully, last read: {when}. It is read again when Corre comes back to the front, and by Refresh."
 msgstr "GnuPG 完全信任的密钥，上次读取时间：{when}。Corre 重新回到前台时以及点击“刷新”时会重新读取。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Who did you talk to, and what stayed with you?"
+msgstr ""
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -19159,6 +19444,11 @@ msgstr "工作时间"
 msgid "Working offline: mail you send waits in the Outbox"
 msgstr "离线工作：您发送的邮件会在发件箱中等待"
 
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Write"
+msgstr ""
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -19182,6 +19472,11 @@ msgstr "输入您的邮件"
 #, fuzzy
 msgid "Write your signature"
 msgstr "输入您的签名"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Writing…"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/munki.rs
@@ -19212,8 +19507,8 @@ msgstr "Yahoo Mail"
 msgid "Yes"
 msgstr "是"
 
-#. name
-#: crates/time/src/lib.rs
+#. interface, name
+#: crates/time/src/lib.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Yesterday"
 msgstr "昨天"
@@ -19391,6 +19686,16 @@ msgstr "您域名的 DNS 没有指定自动设置所用的服务器。Corre 仍�
 #, fuzzy
 msgid "Your domain's DNS points its autodiscover name at {host}, but doesn't name it in the record for Exchange's automatic setup. It may be a web host rather than your organisation's mail server."
 msgstr "您域名的 DNS 将其 autodiscover 名称指向 {host}，但在 Exchange 自动设置的记录中没有指定它。它可能是一台网站主机，而不是您组织的邮件服务器。"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Your journal is encrypted"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Your journal lives in your own mail account, so it is there on every computer you use Corre on."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -19825,6 +20130,11 @@ msgid "a folder needs a name"
 msgstr "文件夹必须有名称"
 
 #. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "a journal entry holds 1 MB of text at most"
+msgstr ""
+
+#. what a command says
 #: crates/model/src/rich.rs crates/model/src/rich/body.rs
 #, fuzzy
 msgid "a link goes to an address like https://..., mailto:... or ms-settings:..., never javascript:, vbscript:, data: or file:"
@@ -20096,6 +20406,11 @@ msgstr "已取消"
 #, fuzzy
 msgid "choose a time within a year"
 msgstr "请选择一年以内的时间"
+
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "choose the account the journal is kept in first"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/mail.rs
@@ -20598,7 +20913,7 @@ msgid "no account with id {account}"
 msgstr "没有 ID 为 {account} 的账户"
 
 #. what a command says
-#: crates/engine/src/cmd/account.rs crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/dav_account.rs crates/engine/src/cmd/ews_mail.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/graph_mail.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/graph_switch.rs crates/engine/src/cmd/jmap_mail.rs crates/engine/src/cmd/offline.rs crates/engine/src/cmd/remote.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/shared.rs crates/engine/src/cmd/signature.rs
+#: crates/engine/src/cmd/account.rs crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/dav_account.rs crates/engine/src/cmd/diary.rs crates/engine/src/cmd/ews_mail.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/graph_mail.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/graph_switch.rs crates/engine/src/cmd/jmap_mail.rs crates/engine/src/cmd/offline.rs crates/engine/src/cmd/remote.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/search_server.rs crates/engine/src/cmd/shared.rs crates/engine/src/cmd/signature.rs
 #, fuzzy
 msgid "no account with id {id}"
 msgstr "没有 ID 为 {id} 的账户"
@@ -20766,10 +21081,20 @@ msgid "no such attachment"
 msgstr "没有此附件"
 
 #. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "no such journal entry"
+msgstr ""
+
+#. what a command says
 #: crates/model/src/rich.rs
 #, fuzzy
 msgid "no such paragraph"
 msgstr "没有此段落"
+
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "no such version of the journal entry"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/tasks/status.rs
@@ -21120,6 +21445,11 @@ msgid "that isn't on the list"
 msgstr "不在列表中"
 
 #. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "that isn't the journal's password"
+msgstr ""
+
+#. what a command says
 #: crates/engine/src/import_pst.rs
 #, fuzzy
 msgid "that isn't the password of this .pst file: nothing was imported"
@@ -21214,6 +21544,11 @@ msgstr "尚未读取此账户的收件箱"
 #, fuzzy
 msgid "the OpenPGP key is larger than a Public key is kept"
 msgstr "OpenPGP 密钥超过公钥可保存的大小上限"
+
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "the account has no Journal folder"
+msgstr ""
 
 #. why a mail server couldn't be used
 #: crates/net/src/sync.rs
@@ -21478,6 +21813,26 @@ msgstr "没有可供导入邮件的目标文件夹"
 #, fuzzy
 msgid "the import was stopped"
 msgstr "导入已停止"
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "the journal couldn't be encrypted"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "the journal is locked: open it with its password in Corre"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "the journal page couldn't be encrypted"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "the journal's pages couldn't be read"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/keys.rs
@@ -22277,6 +22632,16 @@ msgstr "此文件包含私钥，无法作为公钥导入：请在文件 › 选�
 msgid "this isn't a .pst file"
 msgstr "这不是 .pst 文件"
 
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "this journal page is damaged"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "this journal page was encrypted with another password"
+msgstr ""
+
 #. name
 #: crates/model/src/sync.rs
 #, fuzzy
@@ -22379,6 +22744,11 @@ msgstr "输入地址，例如 someone@example.org；或输入域，例如 @examp
 #, fuzzy
 msgid "unexpected server response: {reason}"
 msgstr "意外的服务器响应：{reason}"
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "use at least 8 characters"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -22515,6 +22885,16 @@ msgstr "此 Corre 副本并非通过安装程序（.msi）安装，因此 Window
 #, fuzzy
 msgid "working offline"
 msgstr "脱机工作"
+
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "write something first"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "written"
+msgstr ""
 
 #. name
 #: crates/model/src/calendar.rs
@@ -23038,6 +23418,11 @@ msgstr "{name} 不是共享邮箱：使用 account.remove 将其删除"
 #, fuzzy
 msgid "{name} isn't an Exchange server account"
 msgstr "{name} 不是 Exchange 服务器账户"
+
+#. what a command says
+#: crates/engine/src/cmd/diary.rs
+msgid "{name} isn't an IMAP account, and the journal is kept in one"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/graph_mail.rs

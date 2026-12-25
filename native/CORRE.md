@@ -19,6 +19,14 @@ under `MunkiMail` in the system's credential store are copied under `Corre` (the
 entries are left, so an older build still works). Mail already carrying `X-MunkiMail-…`
 or `X-MailCraft-…` notes is read as before.
 
+## Omarchy theme
+
+On an Omarchy desktop, File › Options › Interface theme (and the ribbon's theme menu) offers
+Follow Omarchy. Corre then takes its colours from the desktop's current theme
+(`~/.local/state/omarchy/current/theme/colors.toml`) and changes with it within a second. Colours
+too close to read are moved apart. The Accent and Dark theme options wait meanwhile; High contrast
+keeps its own colours. Elsewhere the choice isn't shown.
+
 ## Mail organisation
 
 - MeBox: Inbox mail from senders approved for MeBox.
@@ -41,6 +49,33 @@ OAuth needs this fork's provider registrations, supplied in account settings or
 through `MAILCRAFT_MS_CLIENT_ID`, `MAILCRAFT_GOOGLE_CLIENT_ID` and
 `MAILCRAFT_GOOGLE_CLIENT_SECRET`. Upstream registration and report-relay defaults
 are cleared. Upstream update checking and installation are disabled.
+
+## Journal
+
+The Journal button opens today's page: type, and it is saved. Pages live in one IMAP account the
+owner picks, as ordinary plain-text (Markdown) messages in a folder named `Journal`, so
+Send/Receive keeps them in step on every computer. The mail provider can read them unless the
+journal is encrypted (below). Other kinds of account can't keep the journal yet.
+
+An edit is a new message whose `References` name what it replaces; the old one is deleted only
+once the new one is on the server. A page changed on two computers shows both versions until the
+owner keeps one or both. Deleted pages go to Deleted Items. The download limit does not apply to
+the folder. Format: `crates/model/src/diary.rs`; commands: `diary.*`. Text only, no attachments.
+On Gmail, pages also show in All Mail.
+
+**Encryption** is optional: **Encrypt with a password…** when the journal is begun, or
+**More › Encrypt journal…** later, which replaces the pages already there. Each page is then an
+OpenPGP message (RFC 9580: Argon2, AES-256 with OCB; `crates/openpgp/src/password.rs`), its title
+inside, its subject only "Journal", here and on the server. The password is asked for once on each
+computer and kept in the system's credential store when sign-ins are remembered; it is never in the
+mailbox file or a command (`Session::open_diary`). While the journal is locked nothing is written
+to it. What it doesn't do:
+
+- A forgotten password can't be recovered, and neither can the pages.
+- Dates, sizes and times of edits stay visible to the provider.
+- Copies made before (Deleted Items, Gmail's All Mail, a provider's backups) may stay readable.
+- While it is open, whatever may use Corre's commands (an agent the owner lets in) reads it.
+- There is no change of password and no way back to unencrypted pages yet.
 
 ## Vault notes
 

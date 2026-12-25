@@ -15,6 +15,8 @@ mailcraft-names = { workspace = true }
 # rPGP's generation of RustCrypto (the workspace's `sha2` is 0.11, for S/MIME).
 sha2 = { version = "0.10", default-features = false }
 sha3 = { workspace = true }
+# The random numbers rPGP 0.21 takes (0.8, in the tree through it), for the journal's key (`password`).
+rand = { version = "0.8", default-features = false, features = ["std", "getrandom"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 # Random numbers in the browser, which rPGP's dependencies ask for even when it only checks.
@@ -22,7 +24,7 @@ pgp = { workspace = true, features = ["wasm"] }
 
 [dev-dependencies]
 proptest = { workspace = true }
-# Keys and signatures made in the tests, from a seed: the random numbers rPGP 0.21 takes.
+# Keys and signatures made in the tests, from a seed.
 rand = { version = "0.8", default-features = false, features = ["std", "std_rng"] }
 sha1 = { workspace = true }
 ed25519-dalek = { workspace = true }

@@ -747,7 +747,7 @@ fn exchange<'a>(run: &mut Run<'a>, sent: &[Message], host: Host) -> Option<Imap<
         let gmail = host.gmail && kind == FolderKind::Inbox;
         let status = statuses.get(&remote).copied();
         if let (Some(state), Some(status)) = (state, status)
-            && unchanged(state, status, request.max_per_folder)
+            && unchanged(state, status, state.limit(request.max_per_folder))
             && arrived.is_empty()
             && !touched.contains(remote.as_str())
         {
@@ -760,7 +760,7 @@ fn exchange<'a>(run: &mut Run<'a>, sent: &[Message], host: Host) -> Option<Imap<
             remote,
             kind,
             state,
-            max_new: request.max_per_folder as usize,
+            max_new: state.map_or(request.max_per_folder, |state| state.limit(request.max_per_folder)) as usize,
             arrived,
             place: (at + 1, count),
             gmail,
