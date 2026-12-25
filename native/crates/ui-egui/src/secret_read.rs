@@ -94,6 +94,10 @@ impl MailApp {
                 })
             })
             .collect();
+        // The journal's password, when it is encrypted.
+        let mailbox = &self.session.mailbox;
+        let journal = mailbox.diary_account().filter(|_| mailbox.diary_sealed()).and_then(|a| mailbox.account(a));
+        asks.extend(journal.map(|a| Ask { key: Self::diary_secret_key(a), old: None }));
         // The addresses of the calendars subscribed to, which may hold a secret (#209): kept like a password.
         let subscribed = self
             .session

@@ -15,6 +15,7 @@
 //! - [`keys_in_message`] reads the keys a message carries: attached `application/pgp-keys`
 //!   parts and the `Autocrypt:` header (Autocrypt Level 1), for the caller to keep by address
 //!   (R9). Nothing is fetched or sent.
+//! - [`password`] encrypts the owner's journal with a password, and opens it.
 //!
 //! The cryptography is rPGP's (`pgp`, MIT OR Apache-2.0); the MIME around it, the armour and the
 //! Cleartext Signature Framework are read here, from RFC 2045/2046, RFC 3156 and RFC 9580, so
@@ -28,6 +29,7 @@ mod autocrypt;
 mod check;
 mod keys;
 mod mime;
+pub mod password;
 pub mod secret;
 
 #[cfg(test)]
@@ -43,6 +45,8 @@ mod fixtures;
 mod keys_tests;
 #[cfg(test)]
 mod mime_tests;
+#[cfg(test)]
+mod password_tests;
 #[cfg(test)]
 mod prop_tests;
 #[cfg(test)]

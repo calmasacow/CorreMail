@@ -3161,6 +3161,17 @@ impl MailApp {
         }
         let Some(account) = self.session.mailbox.account(account) else { return };
         let key = Self::secret_key(kind, account);
+        self.keep_secret(key, secret);
+    }
+
+    /// The name the journal's password is kept under: the account's address alone. It opens the
+    /// pages here and is given to no server, so it stays when the account's servers change.
+    fn diary_secret_key(a: &mailcraft_model::Account) -> String {
+        format!("journal:{}", a.email.trim().to_ascii_lowercase())
+    }
+
+    /// Put a secret in the operating system's credential store, and note its name.
+    fn keep_secret(&mut self, key: String, secret: &str) {
         let Some(store) = &self.services.secrets else { return };
         match store.set(&key, secret) {
             Ok(()) => {
@@ -3195,6 +3206,7 @@ impl MailApp {
                 keys.extend(Self::secret_keys_of(kind, a));
             }
             keys.extend(Self::dav_secret_keys(a));
+            keys.push(Self::diary_secret_key(a));
         }
         keys.sort();
         keys.dedup();
@@ -3249,6 +3261,8 @@ impl MailApp {
         let mut gone = Vec::new();
         let dav = if with_dav { Self::dav_secret_keys(a) } else { Vec::new() };
         let named = ["password", "refresh"].into_iter().flat_map(|kind| Self::secret_keys_of(kind, a)).chain(dav);
+        // (`with_dav`: the account goes, and the journal in it.)
+        let named = named.chain(with_dav.then(|| Self::diary_secret_key(a)));
         for key in named {
             store.delete(&key);
             if store.get(&key).is_none() {

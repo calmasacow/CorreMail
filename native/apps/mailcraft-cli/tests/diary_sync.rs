@@ -181,3 +181,37 @@ fn every_entry_comes_down_whatever_the_limit() {
     b.ok();
     assert_eq!(b.run("diary.list", json!({}))["total"], 12);
 }
+
+#[test]
+fn an_encrypted_journal_opens_on_the_other_computer_with_its_password() {
+    use mailcraft_engine::cmd::diary_lock::DiaryLock;
+    const PHRASE: &str = "an invented phrase";
+    let imap = server(true);
+    let (mut a, mut b) = (Computer::new(&imap), Computer::new(&imap));
+    let entry = a.write("Readable words");
+    a.ok();
+    b.ok();
+    a.s.open_diary(PHRASE).unwrap();
+    for _ in 0..3 {
+        a.ok();
+        b.ok();
+    }
+    let on_server = |imap: &FakeImap| {
+        let mut world = imap.world();
+        let left = world.mailbox("Journal").messages.iter().filter(|m| !m.has("\\Deleted"));
+        left.map(|m| String::from_utf8_lossy(&m.body).into_owned()).collect::<Vec<String>>()
+    };
+    let raw = on_server(&imap);
+    assert!(raw.len() == 1 && raw[0].contains("BEGIN PGP MESSAGE") && !raw[0].contains("Readable"), "{raw:?}");
+    assert_eq!(b.s.diary_lock(), DiaryLock::Locked);
+    b.s.open_diary(PHRASE).unwrap();
+    assert_eq!(b.says(&entry), one("Readable words"));
+    let long = "Grüße from the ridge.\n\n    From here ".to_string() + &"and on ".repeat(3000) + "end";
+    b.edit(&entry, &long);
+    for _ in 0..3 {
+        b.ok();
+        a.ok();
+    }
+    assert_eq!((a.says(&entry), there(&imap)), (one(&long), 1));
+    assert!(!on_server(&imap)[0].contains("ridge"));
+}

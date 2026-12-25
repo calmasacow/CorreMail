@@ -1237,6 +1237,8 @@ pub struct Session {
     /// The Digital signatures checked, and the certificates they are checked against
     /// ([`Session::digital_signature`], #30). Never saved.
     pub(crate) signatures: crate::digital_signature::SignatureChecks,
+    /// The journal's password, once given ([`Session::open_diary`]). Never saved.
+    pub(crate) diary_sealer: Option<Arc<mailcraft_openpgp::password::Sealer>>,
     /// Where the content that isn't in memory comes from ([`Session::content`]). `None`: the
     /// content folder beside the mailbox file, where there is one (the desktop); the browser,
     /// which keeps everything in memory, never asks.
@@ -1400,6 +1402,7 @@ impl Session {
             opened: None,
             sender_checks: Default::default(),
             signatures: Default::default(),
+            diary_sealer: None,
             content_source: None,
             loads: 0,
             unsearched: 0,
@@ -3237,6 +3240,7 @@ impl Session {
         }
         // (The trust anchors stay: they are this computer's, not the mailbox's.)
         self.signatures.forget_messages();
+        self.diary_sealer = None;
         self.graph_swept.clear();
         self.graph_listed_short.clear();
         self.jmap_read.clear();

@@ -21,6 +21,8 @@ pub const FOLDER: &str = "Journal";
 pub const MAX_REFERENCES: usize = 50;
 const PREFIX: &str = "corre-journal.";
 const DOMAIN: &str = "@corre.invalid";
+/// Of a revision encrypted with the owner's password: a Corre that can't read one leaves it alone.
+const SEALED: &str = "@sealed.corre.invalid";
 const TOKEN: usize = 32;
 
 fn is_token(s: &str) -> bool {
@@ -39,14 +41,22 @@ pub fn token(salt: u64) -> String {
     format!("{:016x}{:016x}", half(1), half(2))
 }
 
-/// The `Message-ID` of a new revision of `entry`.
-pub fn revision_id(entry: &str, salt: u64) -> String {
-    format!("{PREFIX}{entry}.{}{DOMAIN}", token(salt))
+/// The `Message-ID` of a new revision of `entry`, encrypted (`sealed`) or not.
+pub fn revision_id(entry: &str, salt: u64, sealed: bool) -> String {
+    format!("{PREFIX}{entry}.{}{}", token(salt), if sealed { SEALED } else { DOMAIN })
+}
+
+/// Whether a `Message-ID` names an encrypted revision.
+pub fn is_sealed(message_id: &str) -> bool {
+    message_id.ends_with(SEALED) && entry_of(message_id).is_some()
 }
 
 /// The entry a `Message-ID` names a revision of.
 pub fn entry_of(message_id: &str) -> Option<&str> {
-    let (entry, nonce) = message_id.strip_prefix(PREFIX)?.strip_suffix(DOMAIN)?.split_once('.')?;
+    let (entry, nonce) = {
+        let rest = message_id.strip_prefix(PREFIX)?;
+        rest.strip_suffix(DOMAIN).or_else(|| rest.strip_suffix(SEALED))?.split_once('.')?
+    };
     (is_token(entry) && is_token(nonce)).then_some(entry)
 }
 
@@ -144,6 +154,13 @@ impl Mailbox {
     pub fn diary_entries(&self) -> Vec<Entry<'_>> {
         let folder = self.diary_account().and_then(|a| self.diary_folder(a));
         folder.map(|f| entries(self.messages_in(f).map(|m| m.as_ref()))).unwrap_or_default()
+    }
+
+    /// Whether the journal is encrypted: the owner said so here, or a page of it is. Nothing is
+    /// written to such a journal unencrypted.
+    pub fn diary_sealed(&self) -> bool {
+        let folder = self.diary_account().and_then(|a| self.diary_folder(a));
+        self.journal_sealed || folder.is_some_and(|f| self.messages_in(f).any(|m| is_sealed(&m.message_id)))
     }
 
     /// Have the account's next Send/Receive put revision `id` on the server. One the server won't

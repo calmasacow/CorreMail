@@ -41,6 +41,9 @@ mod device_limits_relist_tests;
 #[cfg(test)]
 mod device_limits_tests;
 pub mod diary;
+pub mod diary_lock;
+#[cfg(test)]
+mod diary_lock_tests;
 #[cfg(test)]
 mod diary_tests;
 pub mod edit;

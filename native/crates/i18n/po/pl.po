@@ -2582,7 +2582,7 @@ msgid "Can't sign"
 msgstr "Nie można podpisać"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountDialogs.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/chrome.rs crates/ui-egui/src/close_to_tray.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/import_pst.rs crates/ui-egui/src/import_tree.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/security.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountDialogs.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/chrome.rs crates/ui-egui/src/close_to_tray.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/import_pst.rs crates/ui-egui/src/import_tree.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/report_problem.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Cancel"
 msgstr "Anuluj"
@@ -4565,6 +4565,11 @@ msgid "Discard edits and reload"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Discard it"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/notes_view.rs
 msgid "Discard unsaved edits and reload this note?"
 msgstr ""
@@ -5188,6 +5193,31 @@ msgid "Enable Rule"
 msgstr "Włącz regułę"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypt"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypt journal…"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypt with a password…"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypt your journal"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Encrypted with another password"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "End"
@@ -5241,6 +5271,11 @@ msgstr "Wpisz datę i godzinę."
 #. interface
 #: crates/ui-egui/src/notes_view.rs
 msgid "Enter a note name"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Enter the password you chose for it."
 msgstr ""
 
 #. ribbon
@@ -5308,6 +5343,11 @@ msgstr "Co miesiąc"
 #, fuzzy
 msgid "Every other time that was proposed for this meeting."
 msgstr "Każdy inny termin zaproponowany dla tego spotkania."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Every page is encrypted before it leaves this computer, those already written too."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarMapping.kt
@@ -6891,6 +6931,11 @@ msgid "If you don't, nothing is sent, and you can change the servers in Server s
 msgstr "Jeśli się nie zgodzisz, nic nie zostanie wysłane, a serwery możesz zmienić w ustawieniach serwera."
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "If you forget the password, your pages are lost: nobody can bring them back. A long phrase is best."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "If you go on, your user name and password are sent to {hosts}. Go on only if you know it is your provider's."
@@ -6913,6 +6958,11 @@ msgstr "Jeśli masz własne konto administratora, pierwszy wybór pozwala zalogo
 #, fuzzy
 msgid "If you have one, paste its application (client) ID here. It comes from a Microsoft Entra app registration: a public client with the redirect URI http://localhost, for accounts in any directory and personal accounts."
 msgstr "Jeśli go masz, wklej tutaj jego identyfikator aplikacji (klienta). Pochodzi on z rejestracji aplikacji w Microsoft Entra: klient publiczny z identyfikatorem URI przekierowania http://localhost, dla kont w dowolnym katalogu i kont osobistych."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "If your journal is encrypted on another computer already, use the same password."
+msgstr ""
 
 #. ribbon, ribbon location
 #: crates/engine/src/cmd/picture.rs crates/ui-egui/src/ribbon.rs
@@ -10726,7 +10776,7 @@ msgid "Only while Corre isn't the window in front, and only for the Inboxes of y
 msgstr "Tylko gdy Corre nie jest oknem na wierzchu i tylko dla skrzynek odbiorczych Twoich własnych kont."
 
 #. android, interface, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/reading.rs crates/ui-egui/src/ribbon.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/journal_view.rs crates/ui-egui/src/reading.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Open"
 msgstr "Otwórz"
@@ -11251,7 +11301,7 @@ msgstr "Strona {page} z {pages}"
 
 #. interface
 #: crates/ui-egui/src/journal_view.rs
-msgid "Pages are kept as ordinary messages in a folder named Journal. They aren't encrypted: your mail provider can read them."
+msgid "Pages are kept as messages in a folder named Journal. Your mail provider can read them unless you encrypt them with a password."
 msgstr ""
 
 #. android, interface
@@ -11296,10 +11346,15 @@ msgid "Part of your mailbox is damaged"
 msgstr "Część Twojej skrzynki pocztowej jest uszkodzona"
 
 #. interface
-#: crates/ui-egui/src/account_setup.rs
+#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/journal_view.rs
 #, fuzzy
 msgid "Password"
 msgstr "Hasło"
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Password again"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -14753,6 +14808,11 @@ msgid "Some of the search was checked on this computer"
 msgstr "Część wyszukiwania sprawdzono na tym komputerze"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Some pages were encrypted with another password. Enter that one."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/meeting_dialogs.rs crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Somebody"
@@ -16009,6 +16069,11 @@ msgid "The conversations' messages in other folders stay where they are."
 msgstr "Wiadomości konwersacji w innych folderach pozostają tam, gdzie są."
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "The dates of your pages stay visible, and copies your provider already has may stay readable."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "The day after"
@@ -17078,6 +17143,11 @@ msgid "The to-dos sent couldn't be noted: {error}"
 msgstr "Nie można zapisać informacji o wysłanych zadaniach do wykonania: {error}"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "The two passwords differ."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
 msgid "The user name is too long or has a character in it that a name can't have"
@@ -17502,6 +17572,11 @@ msgstr "Ten komputer nie ufa certyfikatowi przedstawionemu przez serwer {host}. 
 #, fuzzy
 msgid "This computer's certification authorities haven't been read yet: the signature is checked again when they are."
 msgstr "Urzędy certyfikacji tego komputera nie zostały jeszcze odczytane: podpis zostanie sprawdzony ponownie, gdy to nastąpi."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "This computer's credential store remembers it, as it does your sign-ins."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/zones.rs
@@ -19209,6 +19284,11 @@ msgid "What you wrote is too long for a link to GitHub: shorten it, and add the 
 msgstr "To, co napisano, jest za długie na łącze do GitHub: skróć to, a resztę dodaj w GitHub"
 
 #. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "What you wrote last isn't saved yet. It is saved once the journal is open."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "What {domain} publishes for mail programs names {hosts} as its mail server, which isn't in your address's own domain."
@@ -19681,6 +19761,11 @@ msgstr "DNS Twojej domeny nie wskazuje serwera do automatycznej konfiguracji. Co
 #, fuzzy
 msgid "Your domain's DNS points its autodiscover name at {host}, but doesn't name it in the record for Exchange's automatic setup. It may be a web host rather than your organisation's mail server."
 msgstr "DNS Twojej domeny kieruje nazwę autodiscover na {host}, ale nie wskazuje go w rekordzie automatycznej konfiguracji Exchange. Może to być host WWW, a nie serwer poczty Twojej organizacji."
+
+#. interface
+#: crates/ui-egui/src/journal_view.rs
+msgid "Your journal is encrypted"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/journal_view.rs
@@ -21441,6 +21526,11 @@ msgid "that isn't on the list"
 msgstr "tego nie ma na liście"
 
 #. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "that isn't the journal's password"
+msgstr ""
+
+#. what a command says
 #: crates/engine/src/import_pst.rs
 #, fuzzy
 msgid "that isn't the password of this .pst file: nothing was imported"
@@ -21804,6 +21894,26 @@ msgstr "import nie ma folderu, do którego można włożyć pocztę"
 #, fuzzy
 msgid "the import was stopped"
 msgstr "import został zatrzymany"
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "the journal couldn't be encrypted"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "the journal is locked: open it with its password in Corre"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "the journal page couldn't be encrypted"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "the journal's pages couldn't be read"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/keys.rs
@@ -22603,6 +22713,16 @@ msgstr "ten plik zawiera klucz prywatny, który nie jest importowany jako klucz 
 msgid "this isn't a .pst file"
 msgstr "to nie jest plik .pst"
 
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "this journal page is damaged"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "this journal page was encrypted with another password"
+msgstr ""
+
 #. name
 #: crates/model/src/sync.rs
 #, fuzzy
@@ -22707,6 +22827,11 @@ msgstr "wpisz adres, na przykład ktos@example.org, lub domenę, na przykład @e
 #, fuzzy
 msgid "unexpected server response: {reason}"
 msgstr "nieoczekiwana odpowiedź serwera: {reason}"
+
+#. what a command says
+#: crates/engine/src/cmd/diary_lock.rs
+msgid "use at least 8 characters"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs

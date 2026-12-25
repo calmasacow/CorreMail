@@ -20,8 +20,12 @@ send ([Problem reports](#problem-reports)).
   operating system's user account (and its disk encryption, where you have that on). Mail travels
   between your computer and your provider only over encrypted connections.
 - **Your journal**, if you use it, is kept in the IMAP account you choose, as ordinary messages in a
-  folder named Journal, and on this computer with the rest of the mailbox. Its pages are not
-  encrypted: your mail provider, and any program signed in to that account, can read them.
+  folder named Journal, and on this computer with the rest of the mailbox. Unless you
+  encrypt them with a password, your mail provider, and any program signed in to that account, can
+  read them. Encrypted, their text and titles can't be read without the password, but their dates,
+  sizes and the times you changed them still show, and copies made before you encrypted them may
+  remain. The password is remembered as your sign-ins are (below) and sent to nobody; without it
+  the pages can't be recovered.
 - **Passwords and sign-in tokens** are kept in memory while the program runs. When you let the
   program remember a sign-in, the password or the refresh token goes to your operating system's
   credential store (Windows Credential Manager, the macOS keychain, or on Linux and FreeBSD the

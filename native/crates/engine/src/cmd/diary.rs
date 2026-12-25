@@ -13,7 +13,7 @@ use mailcraft_model::{Body, FolderKind, Id, Mailbox, Message};
 use mailcraft_time::DateTime;
 use serde_json::{Value, json};
 
-use super::{bad, fail};
+use super::{bad, diary_lock, fail};
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};
 
 /// Most bytes of an entry's text.
@@ -30,7 +30,7 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("diary.setup", "Keep Journal In", "Journal", setup)
             .pure()
-            .params(r#"{"account": number} — an IMAP account. Entries are ordinary messages there, which the mail provider can read"#),
+            .params(r#"{"account": number} — an IMAP account. Entries are ordinary messages there, which the mail provider can read unless the owner has the journal encrypted in the window"#),
         CommandSpec::new("diary.list", "List Journal Pages", "Journal", list).reads().params(LIST),
         CommandSpec::new("diary.get", "Get Journal Page", "Journal", get).reads().params(GET),
         CommandSpec::new("diary.save", "Save Journal Page", "Journal", save).pure().params(SAVE),
@@ -87,9 +87,13 @@ fn tidy(text: &str) -> String {
 }
 
 pub fn page(s: &Session, m: &Message) -> Result<Page, CmdError> {
+    let date = s.local(m.date);
+    if diary::is_sealed(&m.message_id) {
+        let (title, text) = diary_lock::open(s, m)?;
+        return Ok(Page { revision: m.message_id.clone(), date, title, text });
+    }
     let whole = s.loaded_message_where(m.id, |_| false)?;
     let text = tidy(&whole.body.text);
-    let date = s.local(m.date);
     let title = if m.subject == untitled(&text, date) { String::new() } else { m.subject.clone() };
     Ok(Page { revision: m.message_id.clone(), date, title, text })
 }
@@ -106,6 +110,11 @@ fn state(e: &Entry<'_>) -> &'static str {
     }
 }
 
+/// What a page goes by in a list.
+fn name(page: &Page) -> String {
+    if page.title.is_empty() { untitled(&page.text, page.date) } else { page.title.clone() }
+}
+
 fn list(s: &mut Session, v: &Value) -> CmdResult {
     let words: Vec<String> = p::str(v, "query").unwrap_or_default().to_lowercase().split_whitespace().map(str::to_string).collect();
     let (from, to) = (p::date(v, "from")?, p::date(v, "to")?);
@@ -117,7 +126,9 @@ fn list(s: &mut Session, v: &Value) -> CmdResult {
             continue;
         }
         // One whose text can't be read just now is listed all the same.
-        let page = page(s, head).unwrap_or_else(|_| Page {
+        let read = page(s, head);
+        let locked = read.is_err() && diary::is_sealed(&head.message_id);
+        let page = read.unwrap_or_else(|_| Page {
             revision: head.message_id.clone(),
             date: s.local(head.date),
             title: head.subject.clone(),
@@ -126,7 +137,10 @@ fn list(s: &mut Session, v: &Value) -> CmdResult {
         let all = format!("{}\n{}", page.title, page.text).to_lowercase();
         if words.iter().all(|w| all.contains(w)) {
             let snippet: String = page.text.chars().take(SNIPPET).collect();
-            let row = json!({"entry": e.key, "date": stamp(page.date), "subject": head.subject, "title": page.title, "snippet": snippet, "state": state(&e)});
+            let mut row = json!({"entry": e.key, "date": stamp(page.date), "subject": name(&page), "title": page.title, "snippet": snippet, "state": state(&e)});
+            if locked {
+                row["locked"] = json!(true);
+            }
             found.push((std::cmp::Reverse((head.date, head.id)), row));
         }
     }
@@ -150,14 +164,19 @@ fn get(s: &mut Session, v: &Value) -> CmdResult {
     let versions = e
         .heads
         .iter()
-        .map(|m| page(s, m).map(|x| json!({"revision": x.revision, "date": stamp(x.date), "title": x.title, "subject": m.subject, "body": x.text})))
+        .map(|m| page(s, m).map(|x| json!({"revision": x.revision, "date": stamp(x.date), "title": x.title, "subject": name(&x), "body": x.text})))
         .collect::<Result<Vec<_>, _>>()?;
     Ok(json!({"entry": key, "state": state(e), "versions": versions}))
 }
 
 /// Add a revision of `key` that replaces `replaces` (and what those replaced).
-fn write(s: &mut Session, key: &str, page: &Page, replaces: &[String]) -> Result<String, CmdError> {
+pub(super) fn write(s: &mut Session, key: &str, page: &Page, replaces: &[String]) -> Result<String, CmdError> {
     let (account, folder) = folder(s)?;
+    // Encrypted, or not written at all.
+    let (subject, text) = match diary_lock::sealer(s)? {
+        Some(sealer) => (FOLDER.to_string(), diary_lock::seal(&sealer, page)?),
+        None => (name(page), page.text.clone()),
+    };
     let address = s.mailbox.account(account).map(|a| a.address()).unwrap_or_default();
     let here: HashMap<&str, &Message> = s.mailbox.messages_in(folder).map(|m| (m.message_id.as_str(), m.as_ref())).collect();
     let mut references: Vec<String> = Vec::new();
@@ -173,17 +192,17 @@ fn write(s: &mut Session, key: &str, page: &Page, replaces: &[String]) -> Result
     // Never sent: nothing but this computer has them.
     let unsent: Vec<Id> = references.iter().filter_map(|r| here.get(r.as_str())).filter(|m| m.uid == 0 && m.synced.is_none()).map(|m| m.id).collect();
     let date = s.instant_of(page.date);
-    let message_id = diary::revision_id(key, s.rev() ^ date.unsigned_abs());
+    let message_id = diary::revision_id(key, s.rev() ^ date.unsigned_abs(), s.mailbox.diary_sealed());
     let id = s.mailbox.add_message(Message {
         folder,
         message_id: message_id.clone(),
         references,
         from: address.clone(),
         to: vec![address],
-        subject: if page.title.is_empty() { untitled(&page.text, page.date) } else { page.title.clone() },
+        subject,
         date,
         received: date,
-        body: Body { text: page.text.clone(), html: None },
+        body: Body { text, html: None },
         read: true,
         ..Default::default()
     })?;
@@ -201,7 +220,7 @@ fn save(s: &mut Session, v: &Value) -> CmdResult {
     }
     let text = tidy(text);
     let given = v.get("entry").filter(|x| !x.is_null()).map(|_| named(v)).transpose()?;
-    if given.is_some_and(|key| diary::entry_of(&diary::revision_id(key, 0)) != Some(key)) {
+    if given.is_some_and(|key| diary::entry_of(&diary::revision_id(key, 0, false)) != Some(key)) {
         return Err(bad("`entry` is one that diary.list named"));
     }
     let base = p::str(v, "base");

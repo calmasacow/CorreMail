@@ -7,9 +7,11 @@
 
 use egui::text::{CCursor, CCursorRange, LayoutJob};
 use egui::{Align2, Color32, Id, Key, Modifiers, Rect, Sense, Stroke, Ui, pos2, vec2};
+use mailcraft_engine::cmd::diary_lock::DiaryLock;
 use mailcraft_model::Id as AccountId;
 use mailcraft_time::{Date, DateTime, Weekday};
 use serde_json::{Value, json};
+use zeroize::Zeroizing;
 
 use crate::theme::{Tokens, bold, medium, regular, semibold};
 use crate::widgets::{icon_button, plain_button, primary_button};
@@ -40,6 +42,8 @@ struct Row {
     snippet: String,
     waiting: bool,
     conflict: bool,
+    /// Encrypted with a password other than the one given.
+    locked: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -49,8 +53,33 @@ struct Version {
     words: Words,
 }
 
+/// What the page that asks for the password is there for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Ask {
+    /// A password for a journal that has none, or none that can be checked yet.
+    New,
+    /// The password of the pages there are.
+    Open,
+}
+
+/// The journal's password being asked for. In memory only, and only until it is right.
+#[derive(Default)]
+struct Lock {
+    /// How the journal stood, as of a revision of the mailbox.
+    seen: Option<(u64, DiaryLock)>,
+    /// Asked for by the owner: to encrypt the journal, or for pages of another password.
+    ask: Option<Ask>,
+    password: Zeroizing<String>,
+    again: Zeroizing<String>,
+    shown: bool,
+    /// The remembered one was tried.
+    tried: bool,
+    error: Option<String>,
+}
+
 #[derive(Default)]
 pub struct State {
+    lock: Lock,
     /// The day in view; `None` until the journal is first opened.
     day: Option<Date>,
     month: Option<Date>,
@@ -103,6 +132,7 @@ fn rows(app: &mut MailApp, query: &str) -> Vec<Row> {
             snippet: said(v, "snippet"),
             waiting: v["state"] == "waiting",
             conflict: v["state"] == "conflict",
+            locked: v["locked"] == true,
         })
     };
     got["entries"].as_array().into_iter().flatten().filter_map(row).collect()
@@ -124,6 +154,7 @@ impl State {
             rows: std::mem::take(&mut self.rows),
             found: std::mem::take(&mut self.found),
             seen: self.seen.take(),
+            lock: std::mem::take(&mut self.lock),
             ..Default::default()
         };
     }
@@ -200,7 +231,37 @@ impl State {
         }
     }
 
+    /// What has to be asked before anything of the journal shows.
+    fn asks(&mut self, app: &MailApp) -> Option<Ask> {
+        let rev = app.session.rev();
+        let stands = match self.lock.seen {
+            Some((at, stands)) if at == rev => stands,
+            _ => app.session.diary_lock(),
+        };
+        self.lock.seen = Some((rev, stands));
+        match stands {
+            DiaryLock::Locked => Some(Ask::Open),
+            DiaryLock::Unset => Some(Ask::New),
+            DiaryLock::Off | DiaryLock::Open => self.lock.ask,
+        }
+    }
+
+    /// Open the journal with `password`, or encrypt it.
+    fn unlock(&mut self, app: &mut MailApp, password: &str) -> bool {
+        if let Err(e) = app.session.open_diary(password) {
+            self.lock.error = Some(e.to_string());
+            return false;
+        }
+        self.lock = Lock { tried: true, ..Default::default() };
+        (self.seen, self.error, self.focus) = (None, None, !self.reading);
+        true
+    }
+
     fn open(&mut self, app: &mut MailApp, entry: &str) {
+        if self.rows.iter().any(|r| r.entry == entry && r.locked) {
+            self.lock.ask = Some(Ask::Open);
+            return;
+        }
         if self.entry.as_deref() == Some(entry) || !self.write(app) {
             return;
         }
@@ -312,6 +373,12 @@ pub fn keys(app: &mut MailApp, ctx: &egui::Context) {
         || !crate::keys::takes_commands(app)
         || egui::Popup::is_any_open(ctx)
     {
+        return;
+    }
+    // (Nothing turns behind the page that asks for the password.)
+    let mut asks = false;
+    with(app, |s, app| asks = s.asks(app).is_some());
+    if asks {
         return;
     }
     let hit = |m: Modifiers, k: Key| ctx.input_mut(|i| i.consume_key(m, k));
@@ -470,6 +537,18 @@ pub fn show(app: &mut MailApp, ui: &mut Ui) {
         return;
     }
     with(app, |s, app| {
+        if let Some(ask) = s.asks(app) {
+            // Remembered on this computer: nothing to ask.
+            let kept = if s.lock.ask.is_none() && !s.lock.tried { app.remembered_diary_password() } else { None };
+            let opened = kept.is_some_and(|kept| {
+                s.lock.tried = true;
+                s.unlock(app, &kept)
+            });
+            if !opened {
+                password_page(s, app, ui, ask);
+                return;
+            }
+        }
         if s.day.is_none() {
             s.go(app, app.session.today());
         }
@@ -550,14 +629,119 @@ fn welcome(app: &mut MailApp, ui: &mut Ui) {
             if primary_button(ui, tl!("Start writing"), true).clicked() {
                 let _ = app.run("diary.setup", json!({"account": chosen}));
             }
+            ui.add_space(8.0);
+            if plain_button(ui, tl!("Encrypt with a password…")).clicked() && app.run("diary.setup", json!({"account": chosen})).is_ok() {
+                app.journal.lock.ask = Some(Ask::New);
+            }
             ui.add_space(18.0);
             line(
                 ui,
-                tl!("Pages are kept as ordinary messages in a folder named Journal. They aren't encrypted: your mail provider can read them."),
+                tl!(
+                    "Pages are kept as messages in a folder named Journal. Your mail provider can read them unless you encrypt them with a password."
+                ),
                 12.5,
             );
         });
     });
+}
+
+/// The journal's password: a new one, given twice, or the one its pages have.
+fn password_page(s: &mut State, app: &mut MailApp, ui: &mut Ui, ask: Ask) {
+    let t = Tokens::get(ui.ctx());
+    ui.painter().rect_filled(ui.max_rect(), 0.0, t.surface);
+    let width = 420.0f32.min(ui.available_width() - 40.0).max(200.0);
+    let top = ((ui.available_height() - 400.0) / 2.0).max(16.0);
+    let watch = app.secret_watch();
+    let (mut submit, mut cancel) = (false, false);
+    egui::ScrollArea::vertical().id_salt("journal_password_page").auto_shrink(false).show(ui, |ui| {
+        ui.add_space(top);
+        ui.vertical_centered(|ui| {
+            ui.set_max_width(width);
+            let (r, _) = ui.allocate_exact_size(vec2(56.0, 56.0), Sense::hover());
+            icons::paint(ui.painter(), r, "journal", t.accent_text, t.accent);
+            ui.add_space(12.0);
+            let title = if ask == Ask::New { tl!("Encrypt your journal") } else { tl!("Your journal is encrypted") };
+            ui.label(egui::RichText::new(title).font(semibold(24.0)).color(t.text));
+            ui.add_space(8.0);
+            let line = |ui: &mut Ui, text: &str, size: f32| {
+                ui.add(egui::Label::new(egui::RichText::new(text).font(regular(size)).line_height(Some(size * 1.5)).color(t.text_dim)).wrap());
+            };
+            match ask {
+                Ask::New => line(ui, tl!("Every page is encrypted before it leaves this computer, those already written too."), 14.0),
+                Ask::Open if s.lock.ask.is_some() => line(ui, tl!("Some pages were encrypted with another password. Enter that one."), 14.0),
+                Ask::Open => line(ui, tl!("Enter the password you chose for it."), 14.0),
+            }
+            ui.add_space(18.0);
+            let room = egui::Margin::symmetric(10, 7);
+            let lock = &mut s.lock;
+            let mut field = |ui: &mut Ui, text: &mut String, id: &str, hint: &str| {
+                let id = Id::unique(id);
+                let resp = crate::secret_field::field(ui, text, &mut lock.shown, watch, room, |edit| {
+                    edit.id(id).char_limit(1000).hint_text(hint.to_owned())
+                });
+                resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::TextInput, true, hint));
+                if resp.changed() {
+                    lock.error = None;
+                }
+                let entered = resp.lost_focus() && crate::keys::enter(ui.ctx(), ui.layer_id());
+                (resp, entered)
+            };
+            let (first, entered) = field(ui, &mut lock.password, "journal_password", tl!("Password"));
+            if ui.memory(|m| m.focused().is_none()) && !entered {
+                first.request_focus();
+            }
+            submit |= entered;
+            if ask == Ask::New {
+                ui.add_space(8.0);
+                submit |= field(ui, &mut lock.again, "journal_password_again", tl!("Password again")).1;
+            }
+            if let Some(e) = &s.lock.error {
+                ui.add_space(8.0);
+                ui.add(egui::Label::new(egui::RichText::new(e).color(t.red)).wrap());
+            }
+            ui.add_space(14.0);
+            let label = if ask == Ask::New { tl!("Encrypt") } else { tl!("Open") };
+            submit |= primary_button(ui, label, !s.lock.password.is_empty()).clicked();
+            if s.lock.ask.is_some() {
+                ui.add_space(8.0);
+                cancel = plain_button(ui, tl!("Cancel")).clicked();
+            }
+            ui.add_space(18.0);
+            if ask == Ask::New {
+                line(ui, tl!("If you forget the password, your pages are lost: nobody can bring them back. A long phrase is best."), 13.0);
+                ui.add_space(8.0);
+                line(ui, tl!("The dates of your pages stay visible, and copies your provider already has may stay readable."), 12.5);
+                ui.add_space(8.0);
+                line(ui, tl!("If your journal is encrypted on another computer already, use the same password."), 12.5);
+                ui.add_space(8.0);
+            }
+            if app.ui.remember_sign_in && app.services.secrets.is_some() {
+                line(ui, tl!("This computer's credential store remembers it, as it does your sign-ins."), 12.5);
+            }
+            if s.dirty() {
+                ui.add_space(12.0);
+                line(ui, tl!("What you wrote last isn't saved yet. It is saved once the journal is open."), 12.5);
+                ui.add_space(8.0);
+                if plain_button(ui, tl!("Discard it")).clicked() {
+                    let day = s.day.unwrap_or_else(|| app.session.today());
+                    s.blank(day);
+                }
+            }
+        });
+    });
+    if cancel {
+        s.lock = Lock { tried: true, ..Default::default() };
+        s.focus = !s.reading;
+    } else if submit && !s.lock.password.is_empty() {
+        if ask == Ask::New && s.lock.password != s.lock.again {
+            s.lock.error = Some(tl!("The two passwords differ.").into());
+            return;
+        }
+        let password = s.lock.password.clone();
+        if s.unlock(app, &password) {
+            app.remember_diary_password(&password);
+        }
+    }
 }
 
 fn side(s: &mut State, app: &mut MailApp, ui: &mut Ui, narrow: bool) {
@@ -658,6 +842,10 @@ fn entry_row(ui: &mut Ui, t: &Tokens, row: &Row, selected: bool) -> bool {
         job.wrap.max_rows = rows;
         ui.fonts_mut(|f| f.layout_job(job))
     };
+    if row.locked {
+        ui.painter().galley(pos2(x, r.min.y + 9.0), line(tl!("Encrypted with another password"), medium(13.5), t.text_dim, 2), t.text_dim);
+        return resp.clicked();
+    }
     ui.painter().galley(pos2(x, r.min.y + 9.0), line(&row.subject, medium(13.5), t.text, 1), t.text);
     // The first line is the name already, for a page without one.
     let words = row.snippet.lines().map(|l| l.trim_start_matches(['#', '>', '-', ' ']).replace('*', "")).filter(|l| !l.trim().is_empty());
@@ -770,6 +958,9 @@ fn page(s: &mut State, app: &mut MailApp, ui: &mut Ui, narrow: bool) {
                             move_to(s, app, app.session.today());
                         }
                         ui.separator();
+                        if matches!(s.lock.seen, Some((_, DiaryLock::Off))) && ui.button(tl!("Encrypt journal…")).clicked() && s.write(app) {
+                            s.lock.ask = Some(Ask::New);
+                        }
                         if ui.add_enabled(s.entry.is_some() || s.dirty(), egui::Button::new(tl!("Delete page"))).clicked() {
                             s.delete(app);
                         }
@@ -1046,6 +1237,27 @@ fn on_this_day(s: &mut State, app: &mut MailApp, ui: &mut Ui, day: Date, t: &Tok
             s.open(app, &r.entry);
             s.month = s.day.map(Date::start_of_month);
         }
+    }
+}
+
+impl MailApp {
+    /// What this computer remembers as the journal's password.
+    fn remembered_diary_password(&self) -> Option<Zeroizing<String>> {
+        if !self.ui.remember_sign_in || self.unconfirmed {
+            return None;
+        }
+        let account = self.session.mailbox.account(self.session.mailbox.diary_account()?)?;
+        self.secret_cache.get(&Self::diary_secret_key(account)).cloned().map(Zeroizing::new)
+    }
+
+    /// Have the operating system remember the journal's password, when the owner lets sign-ins be.
+    fn remember_diary_password(&mut self, password: &str) {
+        if !self.ui.remember_sign_in || self.data_removed || self.unconfirmed {
+            return;
+        }
+        let mailbox = &self.session.mailbox;
+        let Some(key) = mailbox.diary_account().and_then(|a| mailbox.account(a)).map(Self::diary_secret_key) else { return };
+        self.keep_secret(key, password);
     }
 }
 

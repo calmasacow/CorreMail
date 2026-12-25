@@ -1,1 +1,1 @@
-- A journal: the Journal button opens today's page, ready to write on. Pages are saved as you type and kept in an IMAP account you choose, so they are on every computer you use Corre on. They are ordinary, unencrypted messages there.
+- A journal: the Journal button opens today's page, ready to write on. Pages are saved as you type and kept in an IMAP account you choose, so they are on every computer you use Corre on. Your mail provider can read them unless you encrypt them with a password; a forgotten password can't be recovered.
