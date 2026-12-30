@@ -3,7 +3,7 @@
 //! The attachment verdict by file name (AU3-V3, AU3-V4): one table of names and what is done
 //! with them, so that the lists in `opening` can't drift from what is tested.
 
-use crate::opening::{BLOCKED, Verdict, verdict};
+use crate::opening::{BLOCKED, Verdict, is_mismatched, is_windows_program, verdict};
 use Verdict::{Blocked, Macros, Open, Scripts};
 
 /// (name, verdict). Every `BLOCKED` entry has a row of its own.
@@ -40,6 +40,7 @@ const TABLE: &[(&str, Verdict)] = &[
     ("a.osd", Blocked),
     ("a.gadget", Blocked),
     ("a.xbap", Blocked),
+    ("a.xaml", Blocked),
     ("a.xll", Blocked),
     ("a.diagcab", Blocked),
     ("a.msc", Blocked),
@@ -284,5 +285,64 @@ fn every_blocked_kind_is_in_the_table() {
     for ext in BLOCKED {
         let name = format!("a.{ext}");
         assert!(TABLE.iter().any(|(n, v)| *n == name && *v == Blocked), "{name} has no row in TABLE");
+    }
+}
+
+#[test]
+fn a_windows_program_is_told_by_what_is_in_it() {
+    let mut program = b"MZ\x90\0\x03\0".to_vec();
+    program.resize(200, 0);
+    let mut shortcut = b"L\0\0\0\x01\x14\x02\0\0\0\0\0\xc0\0\0\0\0\0\0F".to_vec();
+    shortcut.resize(76, 0);
+    for bytes in [&program[..], &shortcut, b"[InternetShortcut]\r\nURL=file://x", b"\xef\xbb\xbf\r\n[INTERNETSHORTCUT]"] {
+        assert!(is_windows_program(bytes), "{bytes:?}");
+    }
+    let others: [&[u8]; 8] = [b"", b"M", b"MZ", b"MZ Mueller wrote:\n", b"%PDF-1.7\0", b"PK\x03\x04\0\0", b"L\0\0\0", b"See [InternetShortcut]"];
+    for bytes in others {
+        assert!(!is_windows_program(bytes), "{bytes:?}");
+    }
+}
+
+#[test]
+fn a_file_that_is_not_what_its_name_says_is_told() {
+    let ole: &[u8] = &[0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1, 0];
+    let png: &[u8] = b"\x89PNG\r\n\x1a\n\0";
+    let zip: &[u8] = b"PK\x03\x04\0";
+    let mut late_pdf = vec![b' '; 900];
+    late_pdf.extend(b"%PDF-1.4");
+    let right: [(&str, &[u8]); 14] = [
+        ("a.pdf", b"%PDF-1.7"),
+        ("a.PDF", &late_pdf),
+        ("a.docx", zip),
+        // One with a password.
+        ("a.xlsx", ole),
+        ("a.odt", zip),
+        ("a.zip", b"PK\x05\x06\0"),
+        ("a.png", png),
+        // One kind of picture under another's name.
+        ("a.jpg", png),
+        ("a.jpeg", b"\0\0\0\x18ftypheic"),
+        ("a.webp", b"RIFF\0\0\0\0WEBPVP8 "),
+        // Kinds with no mark, or that aren't judged.
+        ("a.txt", ole),
+        ("a.doc", b"<html>"),
+        ("a.qzx", b"x"),
+        ("a", b""),
+    ];
+    for (name, bytes) in right {
+        assert!(!is_mismatched(name, bytes), "{name}");
+    }
+    let wrong: [(&str, &[u8]); 8] = [
+        ("a.pdf", b"<html>"),
+        ("a.pdf", b""),
+        ("a.docx", b"%PDF-1.7"),
+        ("a.zip", ole),
+        ("a.png", b"\0\0\0\x18ftypisom"),
+        ("a.webp", b"RIFF\0\0\0\0WAVE"),
+        ("a.jpg", b"RIFF"),
+        ("../a.pdf ", zip),
+    ];
+    for (name, bytes) in wrong {
+        assert!(is_mismatched(name, bytes), "{name}");
     }
 }

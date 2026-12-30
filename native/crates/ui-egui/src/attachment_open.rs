@@ -33,17 +33,27 @@ fn target(app: &MailApp, p: &Value) -> Result<(Id, usize, String), String> {
     Ok((id, index, a.name.clone()))
 }
 
-/// What the owner is asked before an Office file with macros or a web page is opened; `None`
+/// What the owner is asked before an Office file with macros, a web page, or a file whose content
+/// isn't what its name says is opened; `None`
 /// for everything else (it opens, or it is refused, without a question).
 pub(crate) fn question(app: &MailApp, p: &Value) -> Option<(String, String, String)> {
-    let (_, _, name) = target(app, p).ok()?;
+    let (message, index, name) = target(app, p).ok()?;
     let shown = opening::file_name(&name);
     let why = match opening::verdict(&name) {
         Verdict::Macros => tl!("Files like this can carry macros, which run as programs do. Open it only if you know who sent it and expect it."),
         Verdict::Scripts => {
             tl!("Pages like this open in the browser, where scripts in them run. Open it only if you know who sent it and expect it.")
         }
-        Verdict::Open | Verdict::Blocked => return None,
+        Verdict::Open => {
+            // Content that isn't there is said by the command itself.
+            let bytes = app.session.content(message, mailcraft_engine::Part::Attachment(index)).ok()?;
+            if opening::is_refused_content(&bytes) || !opening::is_mismatched(&name, &bytes) {
+                return None;
+            }
+            let text = tl!("The content type of {name} does not match its extension. Open it anyway?");
+            return Some((tl!("Suspicious File Detected").to_string(), crate::i18n::fmt(text, &[("name", &shown)]), tl!("Open").to_string()));
+        }
+        Verdict::Blocked => return None,
     };
     let text = crate::i18n::fmt(tl!("Open {name}? {why}"), &[("name", &shown), ("why", why)]);
     Some((tl!("Opening Mail Attachment").to_string(), text, tl!("Open").to_string()))

@@ -12605,6 +12605,11 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+msgid "Suspicious File Detected"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 msgid "Swipe actions"
@@ -13344,6 +13349,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/merge_contacts.rs
 msgid "The contacts you picked"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+msgid "The content type of {name} does not match its extension. Open it anyway?"
 msgstr ""
 
 #. interface

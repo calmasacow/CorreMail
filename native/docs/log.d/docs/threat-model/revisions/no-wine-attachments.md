@@ -1,0 +1,1 @@
+| 2026-12-30 | minor | Linux and the BSDs: an attachment is opened by the kind its name says, never by what is in it, and never with Wine; the owner picks the program otherwise; Windows programs and shortcuts are refused under any name |

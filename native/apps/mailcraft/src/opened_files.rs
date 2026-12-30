@@ -23,8 +23,10 @@
 //!   (quarantined), so the program that opens it treats it as it treats a download (Office's
 //!   Protected View, Gatekeeper); see `mailcraft_engine::mark`.
 //! - **Opened without a shell:** the system's own opener started as a program (Explorer on
-//!   Windows, `open` on macOS, `xdg-open` and the like elsewhere; `file_launcher.rs`), with the
-//!   file's whole absolute path as the one argument.
+//!   Windows, `open` on macOS; `file_launcher.rs`), with the file's whole absolute path as the
+//!   one argument. On Linux and the BSDs the default program for the kind the name says, never
+//!   Wine, or else the one the owner picks (`desktop_open.rs`); a Windows program or shortcut is
+//!   refused there whatever its name says.
 //! - **Tidied:** the run's folder goes when Corre quits; what an earlier run left (it was
 //!   killed, the file was still open) goes at the next start once it is a day old.
 
@@ -76,8 +78,13 @@ impl Opened {
 
     /// Write `bytes` as an attachment called `name` and open it with the system's program.
     pub fn open(&self, name: &str, bytes: &[u8]) -> Result<(), String> {
+        #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd", target_os = "dragonfly"))]
+        use crate::desktop_open::open as start;
+        #[cfg(not(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd", target_os = "dragonfly")))]
+        use crate::file_launcher::open_detached as start;
+
         let path = self.write(name, bytes)?;
-        crate::file_launcher::open_detached(&path).map_err(|e| {
+        start(&path).map_err(|e| {
             log::warn!("couldn't open an attachment with the system's program ({:?})", e.kind());
             "No program could be started to open the attachment: save it with Save As instead.".to_string()
         })
@@ -88,6 +95,9 @@ impl Opened {
     pub fn write(&self, name: &str, bytes: &[u8]) -> Result<PathBuf, String> {
         if opening::verdict(name) == Verdict::Blocked {
             return Err(opening::blocked_message(name));
+        }
+        if opening::is_refused_content(bytes) {
+            return Err(opening::disguised_message(name));
         }
         let failed = |e: std::io::Error| {
             log::warn!("couldn't write an attachment to open it ({:?})", e.kind());
@@ -269,6 +279,8 @@ mod tests {
         // Programs are refused here too, whatever the window did.
         assert!(opened.write("setup.exe", b"MZ").is_err());
         assert!(opened.write("noextension", b"x").is_err());
+        #[cfg(all(unix, not(target_os = "macos")))]
+        assert!(opened.write("invoice.pdf", b"MZ\x90\0\x03\0").is_err());
         opened.clear();
         assert!(!a.exists() && !b.exists());
         assert_eq!(fs::read_dir(&base).unwrap().count(), 0);

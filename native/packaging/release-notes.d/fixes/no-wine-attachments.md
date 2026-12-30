@@ -1,0 +1,2 @@
+- On Linux, opening an attachment never starts Wine: a Windows program or shortcut is refused even when it is named like a document, and you pick the program for a kind of file that has none of its own.
+- Opening an attachment whose content does not match its extension (a "PDF" that is something else) asks first.

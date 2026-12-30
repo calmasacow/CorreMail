@@ -327,6 +327,14 @@ An `.eml`, `.mbox`, `.ics`, `.vcf` or `.mailcraft` file from somewhere else.
 - A `.mailcraft` attachment is never opened from a message: it can only be saved
   (`crates/engine/src/opening.rs`), so a sender cannot put a mailbox with accounts of their
   choosing in front of the owner with one click.
+- On Linux and the BSDs the desktop never guesses what an attachment is from its content
+  (`apps/mailcraft/src/desktop_open.rs`): the kind its name says decides, the default program for
+  that kind is started itself, and it is never Wine; otherwise the owner picks the program in the
+  desktop's chooser, whose list is the desktop's (Wine can be in it). A Windows program, shortcut or
+  Internet shortcut is refused under any name (`opening::is_windows_program`). Not told by content:
+  a batch file and an `.msi` under another name.
+- A PDF, zip, Office or picture attachment whose content does not start as its extension says is
+  asked about first (`opening::is_mismatched`). It is a warning, not a verdict: a harmful PDF is a PDF.
 - The passwords and sign-ins held in memory belong to the mailbox they were given for: any
   mailbox that takes its place (File › Open, File › New) drops them all, since a file chooses its
   accounts' ids and servers (`MailApp::drop_secrets_if_replaced`).
