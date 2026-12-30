@@ -18,12 +18,21 @@ type Opened = Arc<Mutex<Vec<(String, Vec<u8>)>>>;
 
 /// The sample mailbox with a message carrying `names`, and a host that notes what it is asked to
 /// open. The message's id comes back too.
+/// What a file of this name starts with, so that nothing is asked about it; "hello" for the rest.
+fn content(name: &str) -> Vec<u8> {
+    match name.rsplit('.').next() {
+        Some("pdf") => b"%PDF-hello".to_vec(),
+        Some("jpg") => b"\xff\xd8\xffhello".to_vec(),
+        _ => b"hello".to_vec(),
+    }
+}
+
 fn app(names: &[&str]) -> (MailApp, u64, Opened) {
     let mut app = MailApp::new(Session::at(mailcraft_engine::sample::mailbox(NOW, 0), NOW, 0), Services::default());
     app.autosave = false;
     let id = app.session.rows().first().map(|r| r.id).unwrap();
     let m = app.session.mailbox.message_mut(id).unwrap();
-    m.attachments = names.iter().map(|n| Attachment::new(*n, "application/octet-stream", b"hello".to_vec())).collect();
+    m.attachments = names.iter().map(|n| Attachment::new(*n, "application/octet-stream", content(n))).collect();
     app.run("mail.select", json!({"id": id})).unwrap();
     let opened: Opened = Default::default();
     let sink = opened.clone();
@@ -39,7 +48,7 @@ fn an_ordinary_file_is_opened_under_a_safe_name() {
     let (mut a, id, opened) = app(&["../../report.pdf"]);
     let r = a.run("mail.openAttachment", json!({"id": id, "index": 0})).unwrap();
     assert_eq!((r["name"].as_str(), r["opened"].as_bool()), (Some("report.pdf"), Some(true)));
-    assert_eq!(*opened.lock().unwrap(), vec![("report.pdf".to_string(), b"hello".to_vec())]);
+    assert_eq!(*opened.lock().unwrap(), vec![("report.pdf".to_string(), content("report.pdf"))]);
 }
 
 #[test]
@@ -110,4 +119,31 @@ fn junk_params_are_refused() {
         let _ = a.execute("mail.openAttachment", p);
     }
     assert!(opened.lock().unwrap().is_empty());
+}
+
+#[test]
+fn a_file_that_is_not_what_its_name_says_is_asked_about() {
+    // "hello" in both: no zip, and a text may hold anything.
+    let (mut a, id, opened) = app(&["letter.docx", "notes.txt"]);
+    let r = a.run("mail.openAttachment", json!({"id": id, "index": 0})).unwrap();
+    assert_eq!(r["pending"], "confirm");
+    let Some(crate::dialogs::Dialog::Confirm { ask, .. }) = &a.dialog else { panic!("no question") };
+    assert_eq!(ask.title, "Suspicious File Detected");
+    assert!(ask.text.contains("letter.docx"), "{}", ask.text);
+    a.dialog = None;
+    assert!(opened.lock().unwrap().is_empty());
+    a.run("mail.openAttachment", json!({"id": id, "index": 1})).unwrap();
+    a.run("mail.openAttachment", json!({"id": id, "index": 0, "confirmed": true})).unwrap();
+    assert_eq!(opened.lock().unwrap().len(), 2);
+}
+
+/// Where Wine may be, a disguised Windows program goes to the host, which refuses it, without a
+/// question that would promise to open it.
+#[test]
+#[cfg(all(unix, not(target_os = "macos")))]
+fn a_disguised_windows_program_is_not_offered_to_be_opened() {
+    let (mut a, id, _) = app(&["report.pdf"]);
+    let m = a.session.mailbox.message_mut(id).unwrap();
+    m.attachments = vec![Attachment::new("report.pdf", "application/pdf", b"MZ\x90\0\x03\0".to_vec())];
+    assert!(super::question(&a, &json!({"id": id, "index": 0})).is_none());
 }

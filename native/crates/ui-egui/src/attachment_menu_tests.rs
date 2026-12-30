@@ -28,7 +28,7 @@ fn window_with(a_files: &[&str]) -> (Window, Opened) {
     let mut h = testing::window("view.mail");
     let app = h.state_mut();
     let _ = app.execute("ui.dismissReminder", json!({"all": true}));
-    let file = |name: &str, bytes: &[u8]| Attachment::new(name, "application/pdf", bytes.to_vec());
+    let file = |name: &str, bytes: &[u8]| Attachment::new(name, "application/pdf", [b"%PDF-", bytes].concat());
     app.session.mailbox.message_mut(A).unwrap().attachments = a_files.iter().enumerate().map(|(i, n)| file(n, format!("a{i}").as_bytes())).collect();
     app.session.mailbox.message_mut(B).unwrap().attachments = vec![file("other.pdf", b"b0")];
     let opened: Opened = Default::default();
@@ -126,7 +126,7 @@ fn a_double_click_on_the_chip_opens_the_file_and_on_the_arrow_does_not() {
     key(&mut h, Key::Escape);
     let at = chip(&h, A, 1).center();
     click(&mut h, at, PointerButton::Primary, 2);
-    assert_eq!(opened(&o), vec![("second.pdf".to_string(), b"a1".to_vec())]);
+    assert_eq!(opened(&o), vec![("second.pdf".to_string(), b"%PDF-a1".to_vec())]);
 }
 
 #[test]
@@ -135,7 +135,7 @@ fn open_from_the_arrow_opens_that_file() {
     let at = arrow(&h, A, 1).center();
     click(&mut h, at, PointerButton::Primary, 1);
     choose(&mut h, "Open");
-    assert_eq!(opened(&o), vec![("second.pdf".to_string(), b"a1".to_vec())]);
+    assert_eq!(opened(&o), vec![("second.pdf".to_string(), b"%PDF-a1".to_vec())]);
     assert!(!egui::Popup::is_any_open(&h.ctx), "the menu closed");
 }
 
@@ -150,7 +150,7 @@ fn one_menu_at_a_time() {
     click(&mut h, second, PointerButton::Primary, 1);
     assert_eq!(menus(&h), 1, "the second ▾'s menu, in place of the first's");
     choose(&mut h, "Open");
-    assert_eq!(opened(&o), vec![("second.pdf".to_string(), b"a1".to_vec())]);
+    assert_eq!(opened(&o), vec![("second.pdf".to_string(), b"%PDF-a1".to_vec())]);
 }
 
 #[test]
@@ -192,7 +192,7 @@ fn the_keyboard_moves_into_the_menu_and_enter_opens_the_file() {
     assert!(focused(&h, "Open"), "Up comes back");
     assert!(opened(&o).is_empty(), "moving opens nothing");
     key(&mut h, Key::Enter);
-    assert_eq!(opened(&o), vec![("second.pdf".to_string(), b"a1".to_vec())]);
+    assert_eq!(opened(&o), vec![("second.pdf".to_string(), b"%PDF-a1".to_vec())]);
     assert!(!egui::Popup::is_any_open(&h.ctx), "the menu closed");
 }
 
@@ -218,7 +218,7 @@ fn the_pane_and_a_window_each_have_their_own_arrow() {
     click(&mut h, in_window.center(), PointerButton::Primary, 1);
     assert_eq!(menus(&h), 1);
     choose(&mut h, "Open");
-    assert_eq!(opened(&o), vec![("other.pdf".to_string(), b"b0".to_vec())]);
+    assert_eq!(opened(&o), vec![("other.pdf".to_string(), b"%PDF-b0".to_vec())]);
 
     // The message in the pane in a window too.
     let w2 = h.state_mut().run("ui.openWindow", json!({"message": A})).unwrap()["window"].as_u64().unwrap();
@@ -227,7 +227,7 @@ fn the_pane_and_a_window_each_have_their_own_arrow() {
     click(&mut h, in_window.center(), PointerButton::Primary, 1);
     assert_eq!(menus(&h), 1, "only the window's menu");
     choose(&mut h, "Open");
-    assert_eq!(opened(&o).last(), Some(&("notes.pdf".to_string(), b"a0".to_vec())));
+    assert_eq!(opened(&o).last(), Some(&("notes.pdf".to_string(), b"%PDF-a0".to_vec())));
 }
 
 /// Remove Attachment is greyed in the `▾`'s menu exactly when it is in the right-click menu.
@@ -347,7 +347,7 @@ fn without_a_helper_single_click_keeps_the_message_and_open_still_works() {
     click(&mut h, menu, PointerButton::Primary, 1);
     assert!(entry_nodes(&h, "Preview Attachment").next().is_none());
     choose(&mut h, "Open");
-    assert_eq!(opened(&opened_files), vec![("notes.pdf".into(), b"a0".to_vec())]);
+    assert_eq!(opened(&opened_files), vec![("notes.pdf".into(), b"%PDF-a0".to_vec())]);
 }
 
 #[test]

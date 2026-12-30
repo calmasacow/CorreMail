@@ -15114,6 +15114,11 @@ msgstr "V"
 msgid "Sunday"
 msgstr "vasárnap"
 
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+msgid "Suspicious File Detected"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 #, fuzzy
@@ -16007,6 +16012,11 @@ msgstr "A kontaktlencséket nem lehetett felvenni: {error}"
 #, fuzzy
 msgid "The contacts you picked"
 msgstr "A kapcsolatok, amiket választottál"
+
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+msgid "The content type of {name} does not match its extension. Open it anyway?"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs

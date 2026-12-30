@@ -12,7 +12,8 @@
 //! - **macOS:** `open -- <path>` (Launch Services); `--` ends the options.
 //! - **Linux, FreeBSD and the like:** `xdg-open <path>` (the desktop's opener), or where it isn't
 //!   installed (it comes with `xdg-utils`), `gio open -- <path>` or else `kde-open -- <path>`
-//!   (#445).
+//!   (#445). For folders only: an attachment goes through `desktop_open.rs`, as these may choose
+//!   the program by what is in the file.
 //!
 //! The path must be absolute, so it can never be read as an option (a Unix path starts with `/`,
 //! a Windows one with a drive letter and `:\` or with `\\`), and nothing in it is looked at by a

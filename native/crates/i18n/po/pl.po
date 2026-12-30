@@ -15168,6 +15168,11 @@ msgstr "niedz."
 msgid "Sunday"
 msgstr "niedziela"
 
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+msgid "Suspicious File Detected"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
 #, fuzzy
@@ -16061,6 +16066,11 @@ msgstr "Nie udało się wczytać kontaktów: {error}"
 #, fuzzy
 msgid "The contacts you picked"
 msgstr "Wybrane kontakty"
+
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+msgid "The content type of {name} does not match its extension. Open it anyway?"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs

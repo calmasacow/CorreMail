@@ -70,6 +70,7 @@ pub const BLOCKED: &[&str] = &[
     "osd",
     "gadget",
     "xbap",
+    "xaml",
     "xll",
     "diagcab",
     "msc",
@@ -345,6 +346,60 @@ pub fn blocked_message(name: &str) -> String {
     format!(
         "Corre doesn't open {shown}: a program, a script or a file of no known kind sent in mail can harm the computer. If you trust it, save it with Save As."
     )
+}
+
+/// Whether `bytes` are a Windows program (or library), a Windows shortcut or an Internet
+/// shortcut, whatever the file is called. A program starts with `MZ` and has a zero byte in its
+/// 64-byte header, which a text that starts with those letters doesn't.
+// ponytail: batch files (plain text) and .msi (an OLE file, as old Office's are) aren't told by
+// content; their names are blocked, and Corre never chooses Wine for them under another name.
+pub fn is_windows_program(bytes: &[u8]) -> bool {
+    const SHORTCUT: &[u8] = &[0x4c, 0, 0, 0, 0x01, 0x14, 0x02, 0, 0, 0, 0, 0, 0xc0, 0, 0, 0, 0, 0, 0, 0x46];
+    const INTERNET_SHORTCUT: &[u8] = b"[internetshortcut";
+    if bytes.starts_with(SHORTCUT) {
+        return true;
+    }
+    if bytes.starts_with(b"MZ") || bytes.starts_with(b"ZM") {
+        return bytes.iter().take(64).any(|b| *b == 0);
+    }
+    let text = bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(bytes).trim_ascii_start();
+    text.get(..INTERNET_SHORTCUT.len()).is_some_and(|start| start.eq_ignore_ascii_case(INTERNET_SHORTCUT))
+}
+
+/// Whether an attachment of these `bytes` is refused under any name: a Windows program where Wine
+/// may be installed. (Windows and macOS check a marked download themselves.)
+pub fn is_refused_content(bytes: &[u8]) -> bool {
+    cfg!(all(unix, not(target_os = "macos"))) && is_windows_program(bytes)
+}
+
+/// Whether `bytes` can't be what the kind of `name` says: only kinds that start with a mark of
+/// their own are judged. A picture is any kind of picture (a `.jpg` that is a PNG is common and
+/// harmless), and an Office file with a password is an OLE file, not a zip.
+pub fn is_mismatched(name: &str, bytes: &[u8]) -> bool {
+    let zip = || bytes.starts_with(b"PK\x03\x04") || bytes.starts_with(b"PK\x05\x06");
+    let ole = || bytes.starts_with(&[0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+    let at = |from: usize, mark: &[u8]| bytes.get(from..).is_some_and(|rest| rest.starts_with(mark));
+    let picture = || {
+        let starts: [&[u8]; 6] = [b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF8", b"BM", b"II*\0", b"MM\0*"];
+        starts.iter().any(|s| bytes.starts_with(s))
+            || (at(0, b"RIFF") && at(8, b"WEBP"))
+            || (at(4, b"ftyp") && [b"heic", b"heix", b"mif1", b"avif"].iter().any(|kind| at(8, *kind)))
+    };
+    match extension(&file_name(name)).as_str() {
+        // Readers take a PDF whose mark is within its first kilobyte.
+        "pdf" => !bytes.windows(5).take(1024).any(|w| w == b"%PDF-"),
+        "docx" | "xlsx" | "pptx" => !zip() && !ole(),
+        "odt" | "ods" | "odp" | "zip" => !zip(),
+        "png" | "jpg" | "jpeg" | "gif" | "webp" | "bmp" => !picture(),
+        _ => false,
+    }
+}
+
+/// What the owner is told when an attachment [is a Windows program](is_windows_program) under
+/// another name.
+pub fn disguised_message(name: &str) -> String {
+    let shown: String = file_name(name).chars().take(60).collect();
+    format!("Corre doesn't open {shown}: it is a Windows program or shortcut, whatever its name says, and can harm the computer.")
 }
 
 /// The name an attachment is written under to be opened: only the last part of a path the
